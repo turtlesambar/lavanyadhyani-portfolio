@@ -1,0 +1,210 @@
+<!-- ===== Conversational UX Audit (start) =====
+     Self-contained: every class is prefixed .cxa so nothing leaks into the rest of the site.
+     Uses the portfolio's Urbanist type and neutral ink colours. No JavaScript. -->
+<style>
+.cxa {
+  --cxa-ink: #1a1a1a;
+  --cxa-ink-2: #4f4d48;
+  --cxa-ink-3: #77746d;
+  --cxa-line: #e6e2d8;
+  --cxa-surface: #ffffff;
+  --cxa-head: #f4f2ec;
+  --cxa-star: #1a1a1a;
+  --cxa-star-empty: #b9b4a8;
+  color-scheme: light;
+  font-family: "Urbanist", system-ui, -apple-system, "Segoe UI", sans-serif;
+  color: var(--cxa-ink);
+  margin: 1.5rem 0 0;
+}
+.cxa *, .cxa *::before, .cxa *::after { box-sizing: border-box; }
+.cxa-desc {
+  margin: 0 0 1.5rem;
+  max-width: 46rem;
+  color: var(--cxa-ink-2);
+  font-size: 1rem;
+  line-height: 1.6;
+}
+.cxa-scroll {
+  overflow-x: auto;
+  border: 1px solid var(--cxa-line);
+  border-radius: 14px;
+  background: var(--cxa-surface);
+  scrollbar-width: thin;
+  scrollbar-color: #cfcabe transparent;
+}
+.cxa-scroll:focus-visible { outline: 2px solid #c43d83; outline-offset: 3px; }
+.cxa-scroll::-webkit-scrollbar { height: 8px; }
+.cxa-scroll::-webkit-scrollbar-thumb { background: #d6d1c5; border-radius: 999px; }
+.cxa-table {
+  width: 100%;
+  min-width: 640px;
+  border-collapse: collapse;
+  font-size: 0.95rem;
+}
+.cxa-table caption {
+  position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap;
+}
+.cxa-table thead th {
+  background: var(--cxa-head);
+  font-weight: 700;
+  font-size: 0.95rem;
+  text-align: center;
+  padding: 0.9rem 1rem;
+  border-bottom: 1px solid var(--cxa-line);
+  white-space: nowrap;
+}
+.cxa-table thead th:first-child { text-align: left; color: var(--cxa-ink-3); font-weight: 600; }
+.cxa-table tbody th {
+  text-align: left;
+  font-weight: 500;
+  padding: 0.8rem 1rem;
+  white-space: nowrap;
+}
+.cxa-table td {
+  text-align: center;
+  padding: 0.8rem 1rem;
+  white-space: nowrap;
+}
+.cxa-table tbody tr + tr > * { border-top: 1px solid var(--cxa-line); }
+/* Keep the criterion column readable while the ratings scroll on small screens */
+.cxa-table th[scope="row"], .cxa-table thead th:first-child {
+  position: sticky; left: 0; z-index: 1;
+}
+.cxa-table th[scope="row"] { background: var(--cxa-surface); }
+.cxa-table thead th:first-child { background: var(--cxa-head); }
+.cxa-stars {
+  display: inline-block;
+  letter-spacing: 0.12em;
+  font-size: 1.05rem;
+  line-height: 1;
+}
+.cxa-stars .on { color: var(--cxa-star); }
+.cxa-stars .off { color: var(--cxa-star-empty); }
+.cxa-na { color: var(--cxa-ink-3); font-weight: 600; }
+.cxa-note {
+  margin: 0.75rem 0 0;
+  font-size: 0.85rem;
+  color: var(--cxa-ink-3);
+}
+.cxa-take {
+  margin-top: 2rem;
+  padding-top: 1.5rem;
+  border-top: 1px solid var(--cxa-line);
+}
+.cxa-take h4 {
+  margin: 0 0 0.9rem;
+  font-size: 1.15rem;
+  font-weight: 700;
+}
+.cxa-take ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  display: grid;
+  gap: 0.6rem 2rem;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 26rem), 1fr));
+}
+.cxa-take li {
+  position: relative;
+  padding-left: 1.1rem;
+  color: var(--cxa-ink-2);
+  line-height: 1.5;
+}
+.cxa-take li::before {
+  content: "";
+  position: absolute; left: 0; top: 0.6em;
+  width: 6px; height: 6px; border-radius: 50%;
+  background: var(--cxa-ink);
+}
+</style>
+
+<div class="cxa">
+  <p class="cxa-desc">I tested publicly available healthcare conversational systems to understand how they handle
+    conversation, guidance, errors, context and patient control.</p>
+
+  <div class="cxa-scroll" role="region" aria-label="Conversational UX audit ratings, scroll sideways to see all products" tabindex="0">
+    <table class="cxa-table">
+      <caption>Ratings of four healthcare conversational systems across eleven UX criteria, from one to five stars</caption>
+      <thead>
+        <tr>
+          <th scope="col">UX criterion</th>
+          <th scope="col">QIXS</th>
+          <th scope="col">MedCalls</th>
+          <th scope="col">NHS 111</th>
+          <th scope="col">Buoy</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr><th scope="row">Conversation &amp; naturalness</th>
+          <td><span class="cxa-stars" role="img" aria-label="2 out of 5 stars"><span class="on">★★</span><span class="off">☆☆☆</span></span></td>
+          <td><span class="cxa-stars" role="img" aria-label="5 out of 5 stars"><span class="on">★★★★★</span></span></td>
+          <td><span class="cxa-stars" role="img" aria-label="2 out of 5 stars"><span class="on">★★</span><span class="off">☆☆☆</span></span></td>
+          <td><span class="cxa-stars" role="img" aria-label="2 out of 5 stars"><span class="on">★★</span><span class="off">☆☆☆</span></span></td></tr>
+        <tr><th scope="row">Guidance &amp; helpfulness</th>
+          <td><span class="cxa-stars" role="img" aria-label="2 out of 5 stars"><span class="on">★★</span><span class="off">☆☆☆</span></span></td>
+          <td><span class="cxa-stars" role="img" aria-label="5 out of 5 stars"><span class="on">★★★★★</span></span></td>
+          <td><span class="cxa-stars" role="img" aria-label="5 out of 5 stars"><span class="on">★★★★★</span></span></td>
+          <td><span class="cxa-stars" role="img" aria-label="4 out of 5 stars"><span class="on">★★★★</span><span class="off">☆</span></span></td></tr>
+        <tr><th scope="row">Context &amp; memory</th>
+          <td><span class="cxa-stars" role="img" aria-label="2 out of 5 stars"><span class="on">★★</span><span class="off">☆☆☆</span></span></td>
+          <td><span class="cxa-stars" role="img" aria-label="2 out of 5 stars"><span class="on">★★</span><span class="off">☆☆☆</span></span></td>
+          <td><span class="cxa-stars" role="img" aria-label="4 out of 5 stars"><span class="on">★★★★</span><span class="off">☆</span></span></td>
+          <td><span class="cxa-stars" role="img" aria-label="4 out of 5 stars"><span class="on">★★★★</span><span class="off">☆</span></span></td></tr>
+        <tr><th scope="row">Error / recovery handling</th>
+          <td><span class="cxa-stars" role="img" aria-label="1 out of 5 stars"><span class="on">★</span><span class="off">☆☆☆☆</span></span></td>
+          <td><span class="cxa-stars" role="img" aria-label="3 out of 5 stars"><span class="on">★★★</span><span class="off">☆☆</span></span></td>
+          <td><span class="cxa-stars" role="img" aria-label="5 out of 5 stars"><span class="on">★★★★★</span></span></td>
+          <td><span class="cxa-stars" role="img" aria-label="3 out of 5 stars"><span class="on">★★★</span><span class="off">☆☆</span></span></td></tr>
+        <tr><th scope="row">Clarity of next steps</th>
+          <td><span class="cxa-stars" role="img" aria-label="2 out of 5 stars"><span class="on">★★</span><span class="off">☆☆☆</span></span></td>
+          <td><span class="cxa-stars" role="img" aria-label="5 out of 5 stars"><span class="on">★★★★★</span></span></td>
+          <td><span class="cxa-stars" role="img" aria-label="5 out of 5 stars"><span class="on">★★★★★</span></span></td>
+          <td><span class="cxa-stars" role="img" aria-label="4 out of 5 stars"><span class="on">★★★★</span><span class="off">☆</span></span></td></tr>
+        <tr><th scope="row">Information presentation</th>
+          <td><span class="cxa-stars" role="img" aria-label="2 out of 5 stars"><span class="on">★★</span><span class="off">☆☆☆</span></span></td>
+          <td><span class="cxa-stars" role="img" aria-label="2 out of 5 stars"><span class="on">★★</span><span class="off">☆☆☆</span></span></td>
+          <td><span class="cxa-stars" role="img" aria-label="5 out of 5 stars"><span class="on">★★★★★</span></span></td>
+          <td><span class="cxa-stars" role="img" aria-label="3 out of 5 stars"><span class="on">★★★</span><span class="off">☆☆</span></span></td></tr>
+        <tr><th scope="row">Progress / transparency</th>
+          <td><span class="cxa-stars" role="img" aria-label="2 out of 5 stars"><span class="on">★★</span><span class="off">☆☆☆</span></span></td>
+          <td><span class="cxa-stars" role="img" aria-label="3 out of 5 stars"><span class="on">★★★</span><span class="off">☆☆</span></span></td>
+          <td><span class="cxa-stars" role="img" aria-label="5 out of 5 stars"><span class="on">★★★★★</span></span></td>
+          <td><span class="cxa-stars" role="img" aria-label="5 out of 5 stars"><span class="on">★★★★★</span></span></td></tr>
+        <tr><th scope="row">Flexibility / user control</th>
+          <td><span class="cxa-stars" role="img" aria-label="1 out of 5 stars"><span class="on">★</span><span class="off">☆☆☆☆</span></span></td>
+          <td><span class="cxa-stars" role="img" aria-label="3 out of 5 stars"><span class="on">★★★</span><span class="off">☆☆</span></span></td>
+          <td><span class="cxa-stars" role="img" aria-label="5 out of 5 stars"><span class="on">★★★★★</span></span></td>
+          <td><span class="cxa-stars" role="img" aria-label="3 out of 5 stars"><span class="on">★★★</span><span class="off">☆☆</span></span></td></tr>
+        <tr><th scope="row">Speed / efficiency</th>
+          <td><span class="cxa-stars" role="img" aria-label="1 out of 5 stars"><span class="on">★</span><span class="off">☆☆☆☆</span></span></td>
+          <td><span class="cxa-stars" role="img" aria-label="4 out of 5 stars"><span class="on">★★★★</span><span class="off">☆</span></span></td>
+          <td><span class="cxa-stars" role="img" aria-label="2 out of 5 stars"><span class="on">★★</span><span class="off">☆☆☆</span></span></td>
+          <td><span class="cxa-stars" role="img" aria-label="3 out of 5 stars"><span class="on">★★★</span><span class="off">☆☆</span></span></td></tr>
+        <tr><th scope="row">Safety / escalation</th>
+          <td><span class="cxa-na" aria-label="Not tested or not applicable">—</span></td>
+          <td><span class="cxa-na" aria-label="Not tested or not applicable">—</span></td>
+          <td><span class="cxa-stars" role="img" aria-label="5 out of 5 stars"><span class="on">★★★★★</span></span></td>
+          <td><span class="cxa-stars" role="img" aria-label="4 out of 5 stars"><span class="on">★★★★</span><span class="off">☆</span></span></td></tr>
+        <tr><th scope="row">Multilingual support</th>
+          <td><span class="cxa-stars" role="img" aria-label="5 out of 5 stars"><span class="on">★★★★★</span></span></td>
+          <td><span class="cxa-na" aria-label="Not tested or not applicable">—</span></td>
+          <td><span class="cxa-na" aria-label="Not tested or not applicable">—</span></td>
+          <td><span class="cxa-na" aria-label="Not tested or not applicable">—</span></td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p class="cxa-note">— Not tested / not applicable</p>
+
+  <div class="cxa-take">
+    <h4>Key Takeaways</h4>
+    <ul>
+      <li>Keep it conversational, not form-like.</li>
+      <li>Ask only what’s necessary, while asking enough to get the right outcome.</li>
+      <li>Remember what the patient has already told you.</li>
+      <li>Always make the next step clear.</li>
+      <li>Give users control to correct, change, or exit.</li>
+      <li>Prioritise speed, accessibility, and human help.</li>
+    </ul>
+  </div>
+</div>
+<!-- ===== Conversational UX Audit (end) ===== -->

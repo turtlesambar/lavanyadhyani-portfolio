@@ -1,0 +1,1239 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>MEDNET Kiosk — UX Case Study | Lavanya Dhyani</title>
+  <meta name="description"
+    content="A UX case study on designing a self-service hospital front desk kiosk: face check-in, ID-based registration, symptom-led doctor booking and billing, built for every patient.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Urbanist:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="./css/style.css">
+  <link rel="stylesheet" href="./css/kiosk.css">
+
+</head>
+
+<body>
+
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+  <div class="dot-grid-bg" aria-hidden="true"></div>
+
+  <!-- ============ HEADER / NAV (fixed on every breakpoint) ============ -->
+  <header class="site-header" id="top">
+    <div class="nav-pill">
+
+      <a class="logo" href="index.html" aria-label="Lavanya, back to top of page">
+        <svg class="logo-icon" viewBox="0 0 32 32" aria-hidden="true" focusable="false">
+          <img src="assets/images/logo.svg" alt="hand caricature that waves at you">
+        </svg>
+        <span class="logo-text">Lavanya</span>
+      </a>
+
+      <nav class="primary-nav" aria-label="Primary">
+        <ul>
+          <li><a href="index.html#ux-design">Ux Design</a></li>
+          <li><a href="index.html#creative-lab">Creative lab</a></li>
+          <li><a href="index.html#about">About me</a></li>
+          <li><a href="index.html#contact-me">Contact me</a></li>
+        </ul>
+      </nav>
+
+      <button type="button" class="menu-toggle" id="menu-toggle" aria-expanded="false" aria-controls="mobile-menu"
+        aria-label="Open menu">
+        <span class="hamburger-icon" aria-hidden="true">
+          <span></span><span></span><span></span>
+        </span>
+      </button>
+
+    </div>
+  </header>
+
+  <!-- ============ MOBILE / TABLET SLIDE-IN MENU ============ -->
+  <div class="mobile-menu" id="mobile-menu" role="dialog" aria-modal="true" aria-label="Site navigation"
+    aria-hidden="true">
+    <div class="mobile-menu-inner">
+      <div class="mobile-menu-header">
+        <a class="logo logo--light" href="index.html" aria-label="Lavanya, back to homepage">
+          <svg class="logo-icon" viewBox="0 0 32 32" aria-hidden="true" focusable="false">
+            <img src="assets/images/logo.svg" alt="hand caricature that waves at you">
+          </svg>
+          <span class="logo-text">Lavanya</span>
+        </a>
+        <button type="button" class="menu-close" id="menu-close" aria-label="Close menu">
+          <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+            <path d="M5 5L19 19M19 5L5 19" stroke="currentColor" stroke-width="2" stroke-linecap="round" />
+          </svg>
+        </button>
+      </div>
+
+      <nav aria-label="Mobile">
+        <ul class="mobile-nav-list">
+          <li><a href="index.html#ux-design">Ux Design</a></li>
+          <li><a href="index.html#creative-lab">Creative lab</a></li>
+          <li><a href="index.html#about">About me</a></li>
+          <li><a href="index.html#contact-me">Contact me</a></li>
+        </ul>
+      </nav>
+    </div>
+  </div>
+
+  <main id="main-content">
+
+    <!-- ===== HERO ===== -->
+    <section class="cs-hero">
+      <div class="cs-hero-inner">
+
+        <div class="cs-hero-text">
+          <a class="cs-back" href="index.html" aria-label="Back to portfolio">
+            <svg width="14" height="14" viewBox="0 0 14 14" aria-hidden="true" focusable="false" fill="none">
+              <path d="M9 2L4 7l5 5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"
+                stroke-linejoin="round" />
+            </svg>
+            Back
+          </a>
+          <h1 class="hero-reveal">Because patients come for care, not queues.</h1>
+          <ul class="cs-meta-list-case">
+            <li><span class="meta-label-case">Role:</span> UX/UI Design, User Flows, Conversation Design</li>
+            <li><span class="meta-label-case">Duration:</span> 3 Weeks</li>
+            <li><span class="meta-label-case">Team:</span> Siddharth Nakade (Project Lead &amp; Founder), Mukta Deshpande (QA Lead) and Subodh Bopche (Development Lead) at MEDNET, with Conversive for the voice bot and AI</li>
+          </ul>
+        </div>
+
+        <div class="cs-hero-img-wrap">
+          <picture>
+            <source srcset="./assets/images/Kiosk/kiosk-hero-still.webp" media="(prefers-reduced-motion: reduce)">
+            <img class="kiosk-hero-img" src="./assets/images/Kiosk/kiosk-hero.webp" width="760" height="1239"
+              alt="The MEDNET reception kiosk: the top screen shows the animated welcome screen with the Med-co assistant waving, and the bottom screen asks patients to stand in front of the camera to begin, in English and Hindi"
+              loading="eager">
+          </picture>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- ===== PROJECT BACKGROUND ===== -->
+    <section class="cs-section" aria-labelledby="background-heading">
+      <div class="cs-inner">
+        <h2 id="background-heading">Project Background</h2>
+        <p class="cs-desc">MEDNET builds hospital information management software (HIMS). Some of their clients are
+          large hospitals that see <b>over 1,500 outpatients a day</b>, and most of those patients start their visit at
+          the same reception counter.</p>
+        <p class="cs-desc">MEDNET wanted an AI kiosk that could take that load off reception: recognise patients by
+          their face, register new ones from their ID, book a doctor, and take payment, all through a conversation
+          with an on-screen assistant called Med-co.</p>
+        <p class="cs-desc">The brief was simple: <b>if the kiosk isn't faster than the queue, it has failed.</b></p>
+        <p class="cs-desc">As the UX designer, I designed the <b>user flows</b>, the <b>kiosk's conversations</b>
+          (including how it should behave in edge cases), and the <b>UI</b> for every screen.</p>
+      </div>
+    </section>
+
+    <!-- ===== WHERE IS THE FRICTION ===== -->
+    <section class="cs-section" aria-labelledby="friction-heading">
+      <div class="cs-inner">
+        <div class="cs-goals-grid">
+          <div>
+            <h2 id="friction-heading">Where is the friction?</h2>
+            <p>MEDNET partnered with Conversive, an AI appointment-booking company, for the kiosk's voice and AI. Conversive
+              already ran a phone booking bot for other hospitals, so I tested it the way a patient would: calling in
+              and trying to book across different scenarios.</p>
+            <p>The bot assumed the caller already understood how a hospital works. It expected an exact department,
+              doctor, date and time, in English. Edge cases weren't considered, and that rigidity takes away the whole
+              point of having an AI to talk to.</p>
+          </div>
+          <div>
+            <h2>Why should the hospital care?</h2>
+            <p>A kiosk that feels like that phone call would make reception slower, not faster. The kiosk needed to:
+            </p>
+            <ul class="cs-goal-list">
+              <li><b>Shorten the reception queue</b> by letting patients check in, register and pay on their own.</li>
+              <li>Recognise <b>returning patients</b> so they don't repeat their history every visit.</li>
+              <li>Make sure <b>pending tests and older dues</b> from earlier visits don't get forgotten.</li>
+              <li>Work for <b>every patient</b>, whatever their language, age or comfort with technology.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== WHAT TESTING CHANGED ===== -->
+    <section class="cs-section" aria-labelledby="fixes-heading">
+      <div class="cs-inner">
+        <h2 id="fixes-heading">From the phone bot test to the kiosk</h2>
+        <p class="cs-desc">Before drawing a single screen, I turned every problem I found in the phone bot into a rule
+          for the kiosk.</p>
+        <div class="kiosk-fixes-wrap">
+          <table class="kiosk-fixes">
+            <thead>
+              <tr><th scope="col">What went wrong on the phone bot</th><th scope="col">What the kiosk does instead</th></tr>
+            </thead>
+            <tbody>
+              <tr><td>Couldn't ask for the earliest slot</td><td>Offers the closest free time when the one you asked for is taken</td></tr>
+              <tr><td>Couldn't choose a doctor by symptom</td><td>"Help me choose" matches symptoms to a department and doctors</td></tr>
+              <tr><td>"Whenever works" wasn't understood</td><td>Accepts natural answers like "tomorrow at half past ten"</td></tr>
+              <tr><td>No language choice</td><td>Language is the very first question</td></tr>
+              <tr><td>Repeated the whole question when interrupted</td><td>Asks again in a shorter form when it doesn't catch an answer</td></tr>
+              <tr><td>Offered a callback instead of a person</td><td>"Call a staff member" is always available</td></tr>
+              <tr><td>No confirmation after booking</td><td>Sends the booking and receipt on WhatsApp and SMS, and prints a token</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== HOW DID I DESIGN IT: PROCESS ===== -->
+    <section class="cs-section" aria-labelledby="process-heading">
+      <div class="cs-inner">
+        <h2 id="process-heading">How did I design it?</h2>
+        <p class="cs-desc">I worked in five steps: mapping the journeys, auditing similar products, a first design
+          pass, a second pass, and finally high-fidelity HTML prototypes. In practice, the first pass came before the
+          audit, which taught me my first lesson on this project.</p>
+
+        <!-- (i) Mapping journeys -->
+        <h3 class="kiosk-step"><span>01</span> Mapping the journeys</h3>
+        <p class="cs-desc">The kiosk first works out who is standing in front of it. From there, I mapped the journeys
+          that cover most people walking up to reception.</p>
+<!-- ===== Kiosk journey map section (start) =====
+     Paste this block where "Draft note: the full journey map (HTML) will be embedded here." sits.
+     Everything is scoped under .jm so it won't clash with the rest of the page. -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Urbanist:wght@400;500;600;700;800&display=swap">
+<style>
+.jm{
+  --jm-ink:#141a1f; --jm-ink-2:#4a555e; --jm-ink-3:#78848c; --jm-line:#e1e5ea; --jm-surface:#ffffff; --jm-tint:#f6f8fa;
+  --jm-exit:#f24822;
+  font-family:"Urbanist",system-ui,-apple-system,"Segoe UI",Arial,sans-serif;
+  color:var(--jm-ink); font-size:16px; line-height:1.55;
+  border:1px solid var(--jm-line); border-radius:16px; background:var(--jm-surface); overflow:hidden;
+  margin:24px 0;
+}
+.jm *{box-sizing:border-box}
+.jm-tabs{display:flex;gap:6px;padding:12px;border-bottom:1px solid var(--jm-line);background:var(--jm-tint);overflow-x:auto;scrollbar-width:thin}
+.jm-tab{font:inherit;font-size:14.5px;font-weight:700;white-space:nowrap;border:1px solid transparent;background:transparent;color:var(--jm-ink-2);border-radius:999px;padding:7px 14px 7px 10px;cursor:pointer;display:inline-flex;align-items:center;gap:8px;transition:background .15s,color .15s,border-color .15s}
+.jm-tab i{font-style:normal;width:22px;height:22px;border-radius:50%;display:inline-grid;place-items:center;font-size:12px;font-weight:800;background:var(--c);color:var(--on)}
+.jm-tab:hover{background:#fff;color:var(--jm-ink)}
+.jm-tab[aria-selected="true"]{background:#fff;color:var(--jm-ink);border-color:var(--jm-line);box-shadow:0 1px 2px rgba(20,26,31,.06)}
+.jm-tab:focus-visible,.jm-cta:focus-visible{outline:2px solid #1f5f8b;outline-offset:2px}
+.jm-panel{display:flex;flex-direction:column;gap:14px;padding:20px 22px 18px}
+.jm-panel[hidden]{display:none}
+.jm-body{overflow-y:auto;overscroll-behavior:contain;scrollbar-width:thin}
+.jm-body:focus-visible{outline:2px solid #1f5f8b;outline-offset:-2px}
+.jm-copy{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:8px 32px;align-items:start}
+.jm-copy h4{grid-column:1;font-size:20px;font-weight:800;line-height:1.2;margin:0 0 6px;letter-spacing:-.01em}
+.jm-copy p{grid-column:1;margin:0;color:var(--jm-ink-2);font-size:15.5px}
+.jm-copy ul{grid-column:2;grid-row:1 / span 2;margin:4px 0 0;padding:0;list-style:none;display:flex;flex-direction:column;gap:8px}
+.jm-copy li{font-size:14.5px;color:var(--jm-ink-2);padding-left:14px;position:relative}
+.jm-copy li::before{content:"";position:absolute;left:0;top:.62em;width:6px;height:6px;border-radius:50%;background:var(--c)}
+.jm-fig{margin:0;overflow-x:auto;-webkit-overflow-scrolling:touch}
+.jm-fig svg{display:block;width:100%;height:auto}
+.jm-foot{display:flex;flex-wrap:wrap;align-items:center;gap:8px 16px;padding:12px 22px;border-top:1px solid var(--jm-line);background:var(--jm-tint);font-size:13.5px;color:var(--jm-ink-3)}
+.jm-key{display:inline-flex;align-items:center;gap:6px}
+.jm-key b{display:inline-block;width:14px;height:10px;border-radius:3px}
+.jm-key b.d{width:9px;height:9px;transform:rotate(45deg);border-radius:1px;background:#fff;border:1.5px solid var(--jm-ink-3)}
+.jm-key b.s{background:#fff;border:1.5px solid #c8d0d6}
+.jm-cta{margin-left:auto;font-weight:700;font-size:14.5px;color:#fff;background:var(--jm-ink);text-decoration:none;padding:9px 16px;border-radius:999px;white-space:nowrap}
+.jm-cta:hover{background:#000}
+@media (max-width:820px){
+  .jm-panel{padding:18px 16px 14px}
+  .jm-copy{grid-template-columns:1fr}
+  .jm-copy ul{grid-column:1;grid-row:auto}
+  .jm-foot{padding:12px 16px}
+  .jm-cta{margin-left:0}
+}
+@media (prefers-reduced-motion:reduce){.jm-tab{transition:none}}
+</style>
+
+<section class="jm" aria-label="Kiosk journey map">
+  <div class="jm-tabs" role="tablist" aria-label="Journeys">
+    <button class="jm-tab" role="tab" id="jm-t0" aria-controls="jm-p0" aria-selected="true" style="--c:#141a1f;--on:#fff"><i aria-hidden="true">•</i>Overview</button>
+    <button class="jm-tab" role="tab" id="jm-t1" aria-controls="jm-p1" aria-selected="false" tabindex="-1" style="--c:#ff9e42;--on:#3a1d00"><i>1</i>Check-in</button>
+    <button class="jm-tab" role="tab" id="jm-t2" aria-controls="jm-p2" aria-selected="false" tabindex="-1" style="--c:#5ad8cc;--on:#04312d"><i>2</i>New patient</button>
+    <button class="jm-tab" role="tab" id="jm-t3" aria-controls="jm-p3" aria-selected="false" tabindex="-1" style="--c:#f849c1;--on:#fff"><i>3</i>Returning patient</button>
+    <button class="jm-tab" role="tab" id="jm-t4" aria-controls="jm-p4" aria-selected="false" tabindex="-1" style="--c:#b9a2ff;--on:#1f1240"><i>4</i>Visitor</button>
+    <button class="jm-tab" role="tab" id="jm-t5" aria-controls="jm-p5" aria-selected="false" tabindex="-1" style="--c:#66d575;--on:#08310f"><i>5</i>Billing</button>
+  </div>
+
+  <div class="jm-body" id="jm-body" tabindex="0" aria-label="Journey details, scrolls if taller than the card">
+  <div class="jm-panel" role="tabpanel" id="jm-p0" aria-labelledby="jm-t0" style="--c:#141a1f">
+    <div class="jm-copy"><h4>One scan, five ways through</h4>
+      <p>Everyone starts at the same face scan. The kiosk branches by who you are, then brings patients back together at booking and payment.</p>
+      <ul><li>Click a journey above to see its steps</li><li>Red marks where a staff member takes over</li></ul></div>
+    <figure class="jm-fig"><svg id="jm-d0" role="img" aria-label="Overview: greeting and face scan, then new patient, returning patient or visitor. Patients go on to find a doctor, book and pay, then billing after the consultation."></svg></figure>
+  </div>
+
+  <div class="jm-panel" role="tabpanel" id="jm-p1" aria-labelledby="jm-t1" hidden style="--c:#ff9e42">
+    <div class="jm-copy"><h4>Check-in</h4>
+      <p>Greet, choose a language, then find exactly one face.</p>
+      <ul><li>One polite retry if no face, or several faces, are seen</li><li>Phone number as the fallback when the face never resolves</li><li>"Is this you?" before any record is opened</li></ul></div>
+    <figure class="jm-fig"><svg id="jm-d1" role="img" aria-label="Check-in: greet, scan face, confirm. If no single face is found, one retry, then phone number or staff."></svg></figure>
+  </div>
+
+  <div class="jm-panel" role="tabpanel" id="jm-p2" aria-labelledby="jm-t2" hidden style="--c:#5ad8cc">
+    <div class="jm-copy"><h4>New patient</h4>
+      <p>Register from an ID, then confirm a phone booking or find a doctor by symptoms.</p>
+      <ul><li>Aadhaar, licence or passport fills the form</li><li>"Help me choose" or browse departments yourself</li><li>Edit slot, details or doctor before paying</li></ul></div>
+    <figure class="jm-fig"><svg id="jm-d2a" role="img" aria-label="Registration: scan ID, fall back to retry, manual entry or staff; choose payment mode; review details; check for a booking made by phone."></svg>
+      <svg id="jm-d2b" role="img" aria-label="Finding a doctor: describe symptoms or browse departments, pick a doctor and slot, review the fee and pay, receive a token." style="margin-top:14px"></svg></figure>
+  </div>
+
+  <div class="jm-panel" role="tabpanel" id="jm-p3" aria-labelledby="jm-t3" hidden style="--c:#f849c1">
+    <div class="jm-copy"><h4>Returning patient</h4>
+      <p>Greeted by name, asked who the visit is for, and reminded of anything left unfinished.</p>
+      <ul><li>Loose ends in order: payments, feedback, requests</li><li>Deal with them now or after today's visit</li><li>Booking reuses the new-patient flow</li></ul></div>
+    <figure class="jm-fig"><svg id="jm-d3" role="img" aria-label="Returning patient: greeted by name, asked who the visit is for, pending items surfaced, then today's appointment or a new booking."></svg></figure>
+  </div>
+
+  <div class="jm-panel" role="tabpanel" id="jm-p4" aria-labelledby="jm-t4" hidden style="--c:#b9a2ff">
+    <div class="jm-copy"><h4>Visitor</h4>
+      <p>Find the patient, check visiting rules, and issue a pass.</p>
+      <ul><li>Adapts to hospitals with or without physical passes</li><li>Digital pass by SMS, valid for one hour</li><li>Every "no" comes with a next step</li></ul></div>
+    <figure class="jm-fig"><svg id="jm-d4" role="img" aria-label="Visitor: patient's name, visitor ID, relationship, then a digital pass, a visiting-hours message, or an SMS when visits open."></svg></figure>
+  </div>
+
+  <div class="jm-panel" role="tabpanel" id="jm-p5" aria-labelledby="jm-t5" hidden style="--c:#66d575">
+    <div class="jm-copy"><h4>Billing</h4>
+      <p>After the consultation, pick which requested services to do today and pay.</p>
+      <ul><li>Tick services, total updates live</li><li>Cross-consults book through the same flow</li><li>Directions to the lab by SMS</li></ul></div>
+    <figure class="jm-fig"><svg id="jm-d5" role="img" aria-label="Billing: fetch requests, tick services, pay and get a receipt, then book a cross-consult or get directions to the lab."></svg></figure>
+  </div>
+
+  </div>
+
+  <div class="jm-foot">
+    <span class="jm-key"><span style="font-size:11px;font-weight:800;border:1.4px solid var(--jm-ink-3);border-radius:999px;padding:0 6px;color:var(--jm-ink-2)">2.4</span>Step number</span>
+    <span class="jm-key"><b class="d"></b>Decision</span>
+    <span class="jm-key"><b class="s"></b>Kiosk prompt or fallback</span>
+    <span class="jm-key"><b style="background:var(--jm-exit)"></b>Staff takes over</span>
+    <span class="jm-key"><b style="background:var(--jm-ink)"></b>End or hand-off to another journey</span>
+  </div>
+</section>
+
+<script>
+(function(){
+  /* Tiny diagram renderer: nodes on a grid, orthogonal edges with labels. */
+  const CW = 178, RH = 104, PADX = 20, PADY = 24, FONT = 'Urbanist, system-ui, sans-serif';
+  const INK = {1:'#a85400',2:'#0b7168',3:'#a4127a',4:'#5b3fb8',5:'#1d7a2b',0:'#141a1f'};
+  const COLOR = {1:['#ff9e42','#3a1d00'],2:['#5ad8cc','#04312d'],3:['#f849c1','#fff'],4:['#b9a2ff','#1f1240'],5:['#66d575','#08310f'],0:['#e9edf0','#141a1f']};
+  function wrap(text, max){ const words = text.split(' '), lines = []; let cur = '';
+    words.forEach(w => { if ((cur + ' ' + w).trim().length > max) { lines.push(cur.trim()); cur = w; } else cur += ' ' + w; });
+    if (cur.trim()) lines.push(cur.trim()); return lines; }
+  function size(n){ const L = wrap(n.l, n.t==='dec' ? 15 : 20).length; return n.t==='dec' ? [128,80] : n.t==='end' ? [140,Math.max(50, L*15+18)] : [140,Math.max(56, L*15+18)]; }
+  function draw(id, spec){
+    const svg = document.getElementById(id); if (!svg) return; const NS = 'http://www.w3.org/2000/svg';
+    const cols = Math.max(...spec.n.map(n => n.c)) + 1, rows = Math.max(...spec.n.map(n => n.r)) + 1;
+    const W = cols * CW + PADX * 2 - (CW - 150), H = rows * RH + PADY * 2 - (RH - 84);
+    svg.setAttribute('viewBox', `0 0 ${W} ${H}`); svg.style.minWidth = Math.round(W * 0.62) + 'px';
+    const by = {}; spec.n.forEach(n => { const [w,h] = size(n); by[n.id] = {...n, w, h, x: PADX + n.c * CW + 75, y: PADY + n.r * RH + 40}; });
+    const mk = (tag, a, parent = svg) => { const e = document.createElementNS(NS, tag); for (const k in a) e.setAttribute(k, a[k]); parent.appendChild(e); return e; };
+    const defs = mk('defs', {});
+    [['a','#5b6670'],['ar','#d0391b']].forEach(([i,c]) => { const m = mk('marker', {id: id+i, viewBox:'0 0 10 10', refX:9, refY:5, markerWidth:7, markerHeight:7, orient:'auto-start-reverse'}, defs); mk('path', {d:'M0,0 L10,5 L0,10 z', fill:c}, m); });
+    const gE = mk('g', {}), gN = mk('g', {}), gL = mk('g', {}), gB = mk('g', {});
+    spec.e.forEach(([f, t, lab, o = {}]) => {
+      const a = by[f], b = by[t]; const red = o.red, dash = o.dash; let pts, lx, ly;
+      if (o.loop) { const y2 = Math.max(a.y + a.h/2, b.y + b.h/2) + 22; pts = [[a.x, a.y + a.h/2], [a.x, y2], [b.x, y2], [b.x, b.y + b.h/2]]; lx = (a.x + b.x)/2; ly = y2 + 15; }
+      else if (o.hvh) { const sx = b.x > a.x ? 1 : -1, mx = b.x - sx*(b.w/2 + 20); pts = [[a.x + sx*a.w/2, a.y], [mx, a.y], [mx, b.y], [b.x - sx*b.w/2, b.y]]; lx = (a.x + mx)/2; ly = a.y - 9; }
+      else if (a.r === b.r) { const s = b.x > a.x ? 1 : -1; pts = [[a.x + s*a.w/2, a.y], [b.x - s*b.w/2, b.y]]; lx = (pts[0][0]+pts[1][0])/2; ly = a.y - 9; }
+      else if (a.c === b.c) { const s = b.y > a.y ? 1 : -1; pts = [[a.x, a.y + s*a.h/2], [b.x, b.y - s*b.h/2]]; lx = a.x + 8; ly = (pts[0][1]+pts[1][1])/2 + 4; o.anchor = 'start'; }
+      else if (o.vh) { const s = b.y > a.y ? 1 : -1, sx = b.x > a.x ? 1 : -1; pts = [[a.x, a.y + s*a.h/2], [a.x, b.y], [b.x - sx*b.w/2, b.y]]; lx = a.x + 8; ly = (a.y + s*a.h/2 + b.y)/2 + 4; o.anchor = 'start'; }
+      else { const sx = b.x > a.x ? 1 : -1, s = b.y > a.y ? 1 : -1; pts = [[a.x + sx*a.w/2, a.y], [b.x, a.y], [b.x, b.y - s*b.h/2]]; lx = (a.x + sx*a.w/2 + b.x)/2; ly = a.y - 9; }
+      if (o.lx) lx += o.lx; if (o.ly) ly += o.ly;
+      mk('path', {d: 'M' + pts.map(p => p.join(',')).join(' L'), fill:'none', stroke: red ? '#d0391b' : '#5b6670', 'stroke-width': 1.6, 'stroke-dasharray': dash ? '5 4' : 'none', 'marker-end': `url(#${id}${red ? 'ar' : 'a'})`}, gE);
+      if (lab) { const tx = mk('text', {x: lx, y: ly, 'text-anchor': o.anchor || 'middle', 'font-size': 12.5, 'font-weight': 600, 'font-family': FONT, fill: red ? '#b2321a' : '#47525b', 'paint-order':'stroke', stroke:'#fff', 'stroke-width':4, 'stroke-linejoin':'round'}, gL); tx.textContent = lab; }
+    });
+    Object.values(by).forEach(n => {
+      let fill, ink, stroke = 'none';
+      if (n.t === 'exit') { fill = '#f24822'; ink = '#fff'; }
+      else if (n.t === 'end') { fill = '#141a1f'; ink = '#fff'; }
+      else if (n.t === 'dec') { fill = '#fff'; ink = '#141a1f'; stroke = COLOR[n.s ?? spec.s][0]; }
+      else if (n.t === 'soft') { fill = '#fff'; ink = '#141a1f'; stroke = '#c8d0d6'; }
+      else { [fill, ink] = COLOR[n.s ?? spec.s]; }
+      if (n.t === 'dec') mk('polygon', {points: `${n.x},${n.y-n.h/2} ${n.x+n.w/2},${n.y} ${n.x},${n.y+n.h/2} ${n.x-n.w/2},${n.y}`, fill, stroke, 'stroke-width': 2.2}, gN);
+      else mk('rect', {x: n.x-n.w/2, y: n.y-n.h/2, width: n.w, height: n.h, rx: n.t === 'end' ? 25 : 8, fill, stroke, 'stroke-width': 1.5}, gN);
+      const lines = wrap(n.l, n.t === 'dec' ? 15 : 20), lh = 15;
+      lines.forEach((ln, i) => { const tx = mk('text', {x: n.x, y: n.y + (i - (lines.length-1)/2) * lh + 4.5, 'text-anchor':'middle', 'font-size': n.t==='dec' ? 12.5 : 13.5, 'font-weight': 700, 'font-family': FONT, fill: ink}, gN); tx.textContent = ln; });
+      if (n.no) {   /* step number badge, top-left */
+        const sec = n.s ?? spec.s, ring = n.t === 'exit' ? '#d0391b' : n.t === 'end' ? '#141a1f' : COLOR[sec][0];
+        const txt = n.t === 'exit' ? '#b2321a' : n.t === 'end' ? '#141a1f' : INK[sec];
+        const bw = 12 + n.no.length * 6.6, bh = 19;
+        const bx = n.x - n.w/2 + (n.t === 'dec' ? 0 : 8), by = n.t === 'dec' ? n.y - n.h/2 : n.y - n.h/2 - bh/2 - 1;
+        mk('rect', {x: bx, y: by, width: bw, height: bh, rx: bh/2, fill: '#fff', stroke: ring, 'stroke-width': 1.4}, gB);
+        const tx = mk('text', {x: bx + bw/2, y: by + bh/2 + 4, 'text-anchor':'middle', 'font-size': 11, 'font-weight': 800, 'font-family': FONT, fill: txt, 'font-variant-numeric':'tabular-nums'}, gB); tx.textContent = n.no;
+      }
+    });
+  }
+
+  draw('jm-d0', {s:0, n:[
+    {id:'a', no:'1.1–1.2', c:0, r:1, t:'step', s:1, l:'Greeting & language'},
+    {id:'b', no:'1.3', c:1, r:1, t:'step', s:1, l:'Face scan'},
+    {id:'c', no:'1.6', c:2, r:1, t:'dec', s:1, l:'Who is this?'},
+    {id:'n', no:'2', c:3, r:0, t:'step', s:2, l:'New patient: scan ID & register'},
+    {id:'x', no:'3', c:3, r:1, t:'step', s:3, l:'Returning patient: pending items first'},
+    {id:'v', no:'4', c:3, r:2, t:'step', s:4, l:'Visitor: find patient, issue pass'},
+    {id:'k', no:'2.5', c:4, r:1, t:'step', s:2, l:'Find a doctor & book'},
+    {id:'p', no:'2.6', c:5, r:1, t:'step', s:2, l:'Pay & get token'},
+    {id:'bl', no:'5', c:6, r:1, t:'step', s:5, l:'Billing: choose services, pay'},
+    {id:'z', no:'5.7–5.8', c:6, r:2, t:'end', l:'Directions & close'},
+    {id:'f', no:'1.4.1.2', c:1, r:2, t:'exit', l:'Hand-off to staff'}
+  ], e:[
+    ['a','b'],['b','c'],['c','n','New',{vh:1}],['c','x','Returning'],['c','v','Visitor',{vh:1}],
+    ['n','k'],['x','k'],['k','p'],['p','bl','later'],['bl','z'],
+    ['b','f','Can\'t identify',{red:1}]
+  ]});
+
+  draw('jm-d1', {s:1, n:[
+    {id:'g', no:'1.1–1.2', c:0, r:0, t:'step', l:'Walk up, greet & choose language'},
+    {id:'s', no:'1.3', c:1, r:0, t:'step', l:'Scan face'},
+    {id:'d', no:'1.4', c:2, r:0, t:'dec', l:'Exactly one face?'},
+    {id:'ok', no:'1.5', c:3, r:0, t:'step', l:'"Is this you?" confirm'},
+    {id:'ne', no:'1.6', c:4, r:0, t:'dec', l:'New or existing?'},
+    {id:'out', c:5, r:0, t:'end', l:'Continue as new or returning patient'},
+    {id:'re', no:'1.4.1', c:2, r:1, t:'soft', l:'Ask to step closer or step forward alone'},
+    {id:'off', no:'1.4.1.1', c:2, r:2, t:'step', l:'Offer phone number or staff'},
+    {id:'ph', no:'1.4.1.3', c:4, r:2, t:'step', l:'Look up by phone number'},
+    {id:'st', no:'1.4.1.2', c:1, r:2, t:'exit', l:'Staff re-scans or adds number'}
+  ], e:[
+    ['g','s'],['s','d'],['d','ok','Yes'],['ok','ne'],['ne','out'],
+    ['d','re','No / several',{red:1}],['re','s','Retry once',{dash:1}],
+    ['re','off','Still failing',{red:1}],['off','ph','Phone number'],['ph','ne'],['off','st','Staff',{red:1}]
+  ]});
+
+  draw('jm-d2a', {s:2, n:[
+    {id:'a', no:'2.1', c:0, r:0, t:'step', l:'"Visiting for the first time"'},
+    {id:'b', no:'2.4', c:1, r:0, t:'step', l:'Scan ID: Aadhaar, licence, passport'},
+    {id:'d', no:'2.4.1', c:2, r:0, t:'dec', l:'Scan worked?'},
+    {id:'p', no:'2.4.4', c:3, r:0, t:'step', l:'Pay: cash, corporate, TPA, insurance'},
+    {id:'r', no:'2.4.5', c:4, r:0, t:'step', l:'Review & confirm details'},
+    {id:'q', no:'2.5', c:5, r:0, t:'dec', l:'Booked on call?'},
+    {id:'y', no:'2.5.1', c:6, r:0, t:'end', l:'Confirm & pay'},
+    {id:'nb', no:'2.5.2', c:6, r:1, t:'end', l:'Find a doctor (below)'},
+    {id:'m', no:'2.4.2', c:2, r:1, t:'soft', l:'Scan again or enter manually'},
+    {id:'x', no:'2.4.3', c:1, r:1, t:'exit', l:'Ask staff for help'},
+    {id:'h', no:'2.3', c:0, r:1, t:'soft', l:'"Been here before" but no record found'}
+  ], e:[
+    ['a','b'],['b','d'],['d','p','Yes'],['p','r'],['r','q'],['q','y','Yes'],['q','nb','No',{vh:1}],
+    ['d','m','No',{red:1}],['m','p','Manual entry',{}],['m','x','',{red:1}],['h','x','',{red:1}]
+  ]});
+
+  draw('jm-d2b', {s:2, n:[
+    {id:'a', no:'2.5.2', c:0, r:1, t:'step', l:'"I need to see a doctor"'},
+    {id:'d', no:'2.5.2.1', c:1, r:1, t:'dec', l:'Help me choose?'},
+    {id:'s', no:'2.5.2.2', c:2, r:1, t:'step', l:'Describe symptoms (text or speech)'},
+    {id:'rc', no:'2.5.2.3', c:3, r:1, t:'step', l:'Kiosk recommends a department'},
+    {id:'doc', no:'2.5.2.5', c:4, r:1, t:'step', l:'Pick doctor & time slot'},
+    {id:'f', no:'2.5.2.7', c:5, r:1, t:'step', l:'Review fee, edit, pay by SMS link or QR'},
+    {id:'t', no:'2.6', c:6, r:1, t:'end', l:'Token, room & SMS'},
+    {id:'self', no:'2.5.2.4', c:2, r:2, t:'soft', l:'Browse departments myself'},
+    {id:'none', no:'2.5.2.6', c:4, r:0, t:'soft', l:'No doctor today: book another day'}
+  ], e:[
+    ['a','d'],['d','s','Get help'],['s','rc'],['rc','doc'],['doc','f'],['f','t'],
+    ['d','self','Choose myself',{vh:1}],['self','doc'],['doc','none','None free',{red:1}],
+    ['rc','s','Add symptoms',{loop:1, dash:1}]
+  ]});
+
+  draw('jm-d3', {s:3, n:[
+    {id:'a', no:'3.1', c:0, r:0, t:'step', l:'"Good morning, Ms. Kohli"'},
+    {id:'w', no:'3.1.1', c:1, r:0, t:'dec', l:'Who is it for?'},
+    {id:'p', no:'3.3', c:2, r:0, t:'dec', l:'Anything pending?'},
+    {id:'ap', no:'3.5', c:3, r:0, t:'dec', l:'Booked for today?'},
+    {id:'c', no:'3.5.1', c:4, r:0, t:'step', l:'Confirm, pick one, or reschedule'},
+    {id:'n', no:'3.6', c:5, r:0, t:'end', l:'Next steps, as for new patients'},
+    {id:'pd', no:'3.4', c:2, r:1, t:'soft', l:'Payments → feedback → requests. Now or later'},
+    {id:'fu', no:'3.5.2', c:4, r:1, t:'step', l:'Suggest follow-up or book as new patient'},
+    {id:'vis', no:'4', c:0, r:1, t:'end', l:'Visitor journey'},
+    {id:'se', no:'3.2', c:1, r:2, t:'step', l:'Scan their ID'},
+    {id:'reg', no:'3.2.1', c:2, r:2, t:'dec', l:'Already registered?'},
+    {id:'cn', no:'3.2.2', c:3, r:2, t:'step', l:'Confirm name or register with relation'},
+    {id:'pb', no:'3.2.3', c:4, r:2, t:'step', l:'Pay & book'}
+  ], e:[
+    ['a','w'],['w','p','Myself'],['p','ap','No'],['ap','c','Yes'],['c','n'],
+    ['p','pd','Yes'],['pd','ap','',{hvh:1, dash:1}],['ap','fu','No',{vh:1}],['fu','n','',{}],
+    ['w','vis','Visiting',{vh:1}],['w','se','Someone else',{ly:20}],['se','reg'],['reg','cn'],['cn','pb'],['pb','n','',{}]
+  ]});
+
+  draw('jm-d4', {s:4, n:[
+    {id:'a', no:'4.1', c:0, r:0, t:'step', l:'"I am a visitor"'},
+    {id:'d', no:'4.2', c:1, r:0, t:'dec', l:'Physical passes?'},
+    {id:'n', no:'4.3', c:2, r:0, t:'step', l:'Patient\'s name (text or speech)'},
+    {id:'id', no:'4.4', c:3, r:0, t:'step', l:'Scan visitor\'s ID'},
+    {id:'rel', no:'4.5', c:4, r:0, t:'step', l:'Relationship to patient'},
+    {id:'ok', no:'4.6', c:5, r:0, t:'dec', l:'Visits allowed now?'},
+    {id:'pass', no:'4.7', c:6, r:0, t:'end', l:'Digital pass, 1 hour'},
+    {id:'hrs', no:'4.6.1', c:6, r:1, t:'soft', l:'Outside 3–7 PM: come back then'},
+    {id:'sms', no:'4.6.2', c:6, r:2, t:'soft', l:'Not yet: SMS when visits open'},
+    {id:'man', no:'4.4.1', c:3, r:1, t:'soft', l:'Scanner down: type name, phone, relation'},
+    {id:'rcp', no:'4.2.1', c:1, r:1, t:'exit', l:'Reception counter'}
+  ], e:[
+    ['a','d'],['d','n','No'],['n','id'],['id','rel'],['rel','ok'],['ok','pass','Yes'],
+    ['ok','hrs','Outside hours',{vh:1, red:1}],['ok','sms','Not allowed',{vh:1, red:1}],
+    ['d','rcp','Yes',{red:1}],['id','man','',{dash:1}],['man','rel','',{}]
+  ]});
+
+  draw('jm-d5', {s:5, n:[
+    {id:'a', no:'5.1', c:0, r:0, t:'step', l:'Recognise patient after consultation'},
+    {id:'f', no:'5.2', c:1, r:0, t:'step', l:'Fetch requests from the visit'},
+    {id:'t', no:'5.3', c:2, r:0, t:'step', l:'Tick services, live total'},
+    {id:'p', no:'5.4', c:3, r:0, t:'step', l:'Pay by SMS link or QR, get receipt'},
+    {id:'d', no:'5.5', c:4, r:0, t:'dec', l:'What next?'},
+    {id:'cc', no:'5.6', c:5, r:0, t:'step', s:2, l:'Book cross-consult (same flow)'},
+    {id:'lab', no:'5.7', c:5, r:1, t:'step', l:'Directions to lab, by SMS'},
+    {id:'z', no:'5.8', c:6, r:1, t:'end', l:'Close conversation'},
+    {id:'h', no:'5.3.1', c:2, r:1, t:'soft', l:'"Something else": main menu'}
+  ], e:[
+    ['a','f'],['f','t'],['t','p'],['p','d'],['d','cc','Book'],['d','lab','Tests',{vh:1}],['lab','z'],['cc','z','',{}],
+    ['t','h','Help',{}]
+  ]});
+
+  /* Tabs: click, arrow keys, Home/End */
+  const tabs = [...document.querySelectorAll('.jm-tab')];
+  const body = document.getElementById('jm-body');
+  /* Card height = the Returning patient view; taller tabs scroll inside */
+  function fit(){
+    const ref = document.getElementById('jm-p3'), was = ref.hidden;
+    body.style.height = 'auto'; ref.hidden = false;
+    const h = ref.offsetHeight;
+    ref.hidden = was;
+    body.style.height = h + 'px';
+  }
+  fit();
+  addEventListener('resize', fit);
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(fit);
+  function select(i, focus){
+    tabs.forEach((t, k) => { const on = k === i; t.setAttribute('aria-selected', on); t.tabIndex = on ? 0 : -1;
+      document.getElementById(t.getAttribute('aria-controls')).hidden = !on; });
+    body.scrollTop = 0;
+    if (focus) tabs[i].focus();
+  }
+  tabs.forEach((t, i) => {
+    t.addEventListener('click', () => select(i));
+    t.addEventListener('keydown', e => {
+      const k = {ArrowRight: i + 1, ArrowLeft: i - 1, Home: 0, End: tabs.length - 1}[e.key];
+      if (k === undefined) return; e.preventDefault(); select((k + tabs.length) % tabs.length, true);
+    });
+  });
+})();
+</script>
+<!-- ===== Kiosk journey map section (end) ===== -->
+
+        <!-- (ii) Conversational UX audit -->
+        <h3 class="kiosk-step"><span>02</span> Conversational UX Audit</h3>
+<!-- ===== Conversational UX Audit (start) =====
+     Self-contained: every class is prefixed .cxa so nothing leaks into the rest of the site.
+     Uses the portfolio's Urbanist type and neutral ink colours. No JavaScript. -->
+<style>
+.cxa {
+  --cxa-ink: #1a1a1a;
+  --cxa-ink-2: #4f4d48;
+  --cxa-ink-3: #77746d;
+  --cxa-line: #e6e2d8;
+  --cxa-surface: #ffffff;
+  --cxa-head: #f4f2ec;
+  --cxa-star: #1a1a1a;
+  --cxa-star-empty: #b9b4a8;
+  color-scheme: light;
+  font-family: "Urbanist", system-ui, -apple-system, "Segoe UI", sans-serif;
+  color: var(--cxa-ink);
+  margin: 1.5rem 0 0;
+}
+.cxa *, .cxa *::before, .cxa *::after { box-sizing: border-box; }
+.cxa-desc {
+  margin: 0 0 1.5rem;
+  max-width: 46rem;
+  color: var(--cxa-ink-2);
+  font-size: 1rem;
+  line-height: 1.6;
+}
+.cxa-scroll {
+  overflow-x: auto;
+  border: 1px solid var(--cxa-line);
+  border-radius: 14px;
+  background: var(--cxa-surface);
+  scrollbar-width: thin;
+  scrollbar-color: #cfcabe transparent;
+}
+.cxa-scroll:focus-visible { outline: 2px solid #c43d83; outline-offset: 3px; }
+.cxa-scroll::-webkit-scrollbar { height: 8px; }
+.cxa-scroll::-webkit-scrollbar-thumb { background: #d6d1c5; border-radius: 999px; }
+.cxa-table {
+  width: 100%;
+  min-width: 640px;
+  border-collapse: collapse;
+  font-size: 0.95rem;
+}
+.cxa-table caption {
+  position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap;
+}
+.cxa-table thead th {
+  background: var(--cxa-head);
+  font-weight: 700;
+  font-size: 0.95rem;
+  text-align: center;
+  padding: 0.9rem 1rem;
+  border-bottom: 1px solid var(--cxa-line);
+  white-space: nowrap;
+}
+.cxa-table thead th:first-child { text-align: left; color: var(--cxa-ink-3); font-weight: 600; }
+.cxa-table tbody th {
+  text-align: left;
+  font-weight: 500;
+  padding: 0.8rem 1rem;
+  white-space: nowrap;
+}
+.cxa-table td {
+  text-align: center;
+  padding: 0.8rem 1rem;
+  white-space: nowrap;
+}
+.cxa-table tbody tr + tr > * { border-top: 1px solid var(--cxa-line); }
+/* Keep the criterion column readable while the ratings scroll on small screens */
+.cxa-table th[scope="row"], .cxa-table thead th:first-child {
+  position: sticky; left: 0; z-index: 1;
+}
+.cxa-table th[scope="row"] { background: var(--cxa-surface); }
+.cxa-table thead th:first-child { background: var(--cxa-head); }
+.cxa-stars {
+  display: inline-block;
+  letter-spacing: 0.12em;
+  font-size: 1.05rem;
+  line-height: 1;
+}
+.cxa-stars .on { color: var(--cxa-star); }
+.cxa-stars .off { color: var(--cxa-star-empty); }
+.cxa-na { color: var(--cxa-ink-3); font-weight: 600; }
+.cxa-note {
+  margin: 0.75rem 0 0;
+  font-size: 0.85rem;
+  color: var(--cxa-ink-3);
+}
+.cxa-take {
+  margin-top: 2rem;
+  padding-top: 1.5rem;
+  border-top: 1px solid var(--cxa-line);
+}
+.cxa-take h4 {
+  margin: 0 0 0.9rem;
+  font-size: 1.15rem;
+  font-weight: 700;
+}
+.cxa-take ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  display: grid;
+  gap: 0.6rem 2rem;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 26rem), 1fr));
+}
+.cxa-take li {
+  position: relative;
+  padding-left: 1.1rem;
+  color: var(--cxa-ink-2);
+  line-height: 1.5;
+}
+.cxa-take li::before {
+  content: "";
+  position: absolute; left: 0; top: 0.6em;
+  width: 6px; height: 6px; border-radius: 50%;
+  background: var(--cxa-ink);
+}
+</style>
+
+<div class="cxa">
+  <p class="cxa-desc">I tested publicly available healthcare conversational systems to understand how they handle
+    conversation, guidance, errors, context and patient control.</p>
+
+  <div class="cxa-scroll" role="region" aria-label="Conversational UX audit ratings, scroll sideways to see all products" tabindex="0">
+    <table class="cxa-table">
+      <caption>Ratings of four healthcare conversational systems across eleven UX criteria, from one to five stars</caption>
+      <thead>
+        <tr>
+          <th scope="col">UX criterion</th>
+          <th scope="col">QIXS</th>
+          <th scope="col">MedCalls</th>
+          <th scope="col">NHS 111</th>
+          <th scope="col">Buoy</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr><th scope="row">Conversation &amp; naturalness</th>
+          <td><span class="cxa-stars" role="img" aria-label="2 out of 5 stars"><span class="on">★★</span><span class="off">☆☆☆</span></span></td>
+          <td><span class="cxa-stars" role="img" aria-label="5 out of 5 stars"><span class="on">★★★★★</span></span></td>
+          <td><span class="cxa-stars" role="img" aria-label="2 out of 5 stars"><span class="on">★★</span><span class="off">☆☆☆</span></span></td>
+          <td><span class="cxa-stars" role="img" aria-label="2 out of 5 stars"><span class="on">★★</span><span class="off">☆☆☆</span></span></td></tr>
+        <tr><th scope="row">Guidance &amp; helpfulness</th>
+          <td><span class="cxa-stars" role="img" aria-label="2 out of 5 stars"><span class="on">★★</span><span class="off">☆☆☆</span></span></td>
+          <td><span class="cxa-stars" role="img" aria-label="5 out of 5 stars"><span class="on">★★★★★</span></span></td>
+          <td><span class="cxa-stars" role="img" aria-label="5 out of 5 stars"><span class="on">★★★★★</span></span></td>
+          <td><span class="cxa-stars" role="img" aria-label="4 out of 5 stars"><span class="on">★★★★</span><span class="off">☆</span></span></td></tr>
+        <tr><th scope="row">Context &amp; memory</th>
+          <td><span class="cxa-stars" role="img" aria-label="2 out of 5 stars"><span class="on">★★</span><span class="off">☆☆☆</span></span></td>
+          <td><span class="cxa-stars" role="img" aria-label="2 out of 5 stars"><span class="on">★★</span><span class="off">☆☆☆</span></span></td>
+          <td><span class="cxa-stars" role="img" aria-label="4 out of 5 stars"><span class="on">★★★★</span><span class="off">☆</span></span></td>
+          <td><span class="cxa-stars" role="img" aria-label="4 out of 5 stars"><span class="on">★★★★</span><span class="off">☆</span></span></td></tr>
+        <tr><th scope="row">Error / recovery handling</th>
+          <td><span class="cxa-stars" role="img" aria-label="1 out of 5 stars"><span class="on">★</span><span class="off">☆☆☆☆</span></span></td>
+          <td><span class="cxa-stars" role="img" aria-label="3 out of 5 stars"><span class="on">★★★</span><span class="off">☆☆</span></span></td>
+          <td><span class="cxa-stars" role="img" aria-label="5 out of 5 stars"><span class="on">★★★★★</span></span></td>
+          <td><span class="cxa-stars" role="img" aria-label="3 out of 5 stars"><span class="on">★★★</span><span class="off">☆☆</span></span></td></tr>
+        <tr><th scope="row">Clarity of next steps</th>
+          <td><span class="cxa-stars" role="img" aria-label="2 out of 5 stars"><span class="on">★★</span><span class="off">☆☆☆</span></span></td>
+          <td><span class="cxa-stars" role="img" aria-label="5 out of 5 stars"><span class="on">★★★★★</span></span></td>
+          <td><span class="cxa-stars" role="img" aria-label="5 out of 5 stars"><span class="on">★★★★★</span></span></td>
+          <td><span class="cxa-stars" role="img" aria-label="4 out of 5 stars"><span class="on">★★★★</span><span class="off">☆</span></span></td></tr>
+        <tr><th scope="row">Information presentation</th>
+          <td><span class="cxa-stars" role="img" aria-label="2 out of 5 stars"><span class="on">★★</span><span class="off">☆☆☆</span></span></td>
+          <td><span class="cxa-stars" role="img" aria-label="2 out of 5 stars"><span class="on">★★</span><span class="off">☆☆☆</span></span></td>
+          <td><span class="cxa-stars" role="img" aria-label="5 out of 5 stars"><span class="on">★★★★★</span></span></td>
+          <td><span class="cxa-stars" role="img" aria-label="3 out of 5 stars"><span class="on">★★★</span><span class="off">☆☆</span></span></td></tr>
+        <tr><th scope="row">Progress / transparency</th>
+          <td><span class="cxa-stars" role="img" aria-label="2 out of 5 stars"><span class="on">★★</span><span class="off">☆☆☆</span></span></td>
+          <td><span class="cxa-stars" role="img" aria-label="3 out of 5 stars"><span class="on">★★★</span><span class="off">☆☆</span></span></td>
+          <td><span class="cxa-stars" role="img" aria-label="5 out of 5 stars"><span class="on">★★★★★</span></span></td>
+          <td><span class="cxa-stars" role="img" aria-label="5 out of 5 stars"><span class="on">★★★★★</span></span></td></tr>
+        <tr><th scope="row">Flexibility / user control</th>
+          <td><span class="cxa-stars" role="img" aria-label="1 out of 5 stars"><span class="on">★</span><span class="off">☆☆☆☆</span></span></td>
+          <td><span class="cxa-stars" role="img" aria-label="3 out of 5 stars"><span class="on">★★★</span><span class="off">☆☆</span></span></td>
+          <td><span class="cxa-stars" role="img" aria-label="5 out of 5 stars"><span class="on">★★★★★</span></span></td>
+          <td><span class="cxa-stars" role="img" aria-label="3 out of 5 stars"><span class="on">★★★</span><span class="off">☆☆</span></span></td></tr>
+        <tr><th scope="row">Speed / efficiency</th>
+          <td><span class="cxa-stars" role="img" aria-label="1 out of 5 stars"><span class="on">★</span><span class="off">☆☆☆☆</span></span></td>
+          <td><span class="cxa-stars" role="img" aria-label="4 out of 5 stars"><span class="on">★★★★</span><span class="off">☆</span></span></td>
+          <td><span class="cxa-stars" role="img" aria-label="2 out of 5 stars"><span class="on">★★</span><span class="off">☆☆☆</span></span></td>
+          <td><span class="cxa-stars" role="img" aria-label="3 out of 5 stars"><span class="on">★★★</span><span class="off">☆☆</span></span></td></tr>
+        <tr><th scope="row">Safety / escalation</th>
+          <td><span class="cxa-na" aria-label="Not tested or not applicable">—</span></td>
+          <td><span class="cxa-na" aria-label="Not tested or not applicable">—</span></td>
+          <td><span class="cxa-stars" role="img" aria-label="5 out of 5 stars"><span class="on">★★★★★</span></span></td>
+          <td><span class="cxa-stars" role="img" aria-label="4 out of 5 stars"><span class="on">★★★★</span><span class="off">☆</span></span></td></tr>
+        <tr><th scope="row">Multilingual support</th>
+          <td><span class="cxa-stars" role="img" aria-label="5 out of 5 stars"><span class="on">★★★★★</span></span></td>
+          <td><span class="cxa-na" aria-label="Not tested or not applicable">—</span></td>
+          <td><span class="cxa-na" aria-label="Not tested or not applicable">—</span></td>
+          <td><span class="cxa-na" aria-label="Not tested or not applicable">—</span></td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p class="cxa-note">— Not tested / not applicable</p>
+
+  <div class="cxa-take">
+    <h4>Key Takeaways</h4>
+    <ul>
+      <li>Keep it conversational, not form-like.</li>
+      <li>Ask only what’s necessary, while asking enough to get the right outcome.</li>
+      <li>Remember what the patient has already told you.</li>
+      <li>Always make the next step clear.</li>
+      <li>Give users control to correct, change, or exit.</li>
+      <li>Prioritise speed, accessibility, and human help.</li>
+    </ul>
+  </div>
+</div>
+<!-- ===== Conversational UX Audit (end) ===== -->
+
+        <!-- (iii) First pass -->
+        <h3 class="kiosk-step"><span>03</span> First pass of design</h3>
+        <p class="cs-desc">I designed the first pass before doing the competitor audit. The core flow worked: touch to
+          begin, choose a language, face scan, ID scan and registration. But the feedback was clear: the UI looked
+          <b>outdated</b>.</p>
+
+        <div class="kiosk-pair kiosk-firstpass">
+          <figure>
+            <img class="kiosk-shot" src="assets/images/Kiosk/v1-welcome.jpg" alt="First pass welcome screen: bright blue gradient, robot, and a touch to begin prompt" loading="lazy">
+            <figcaption>Welcome: touch the screen to begin.</figcaption>
+          </figure>
+          <figure>
+            <img class="kiosk-shot" src="assets/images/Kiosk/v1-language.jpg" alt="First pass language pop-up over the camera view, with English, Hindi, Marathi and Telugu buttons" loading="lazy">
+            <figcaption>Language chosen in a pop-up after starting.</figcaption>
+          </figure>
+          <figure>
+            <img class="kiosk-shot" src="assets/images/Kiosk/v1-chat.jpg" alt="First pass chat screen with outlined answer buttons on a saturated blue background" loading="lazy">
+            <figcaption>Med-co asks why the patient is here.</figcaption>
+          </figure>
+          <figure>
+            <img class="kiosk-shot" src="assets/images/Kiosk/v1-form.jpg" alt="First pass registration form with an empty payment method field flagged in red" loading="lazy">
+            <figcaption>Registration form, with missing fields flagged.</figcaption>
+          </figure>
+        </div>
+
+        <aside class="kiosk-learning" aria-label="Learning">
+          <p class="kiosk-learning-label">Learning #1</p>
+          <p class="kiosk-learning-text">Study the competitors before designing.</p>
+          <p>Designing before auditing meant my first pass missed patterns that were already working in other
+            products, and the UI ended up feeling outdated.</p>
+        </aside>
+
+        <!-- (iv) Second pass -->
+        <h3 class="kiosk-step"><span>04</span> Second pass of design</h3>
+        <p class="cs-desc">The second pass is where most of the conversation design happened. The happy path is the
+          easy part; most of my time went into what Med-co says, what a patient can say back, and what happens when
+          the answer isn't one we planned for.</p>
+      </div>
+    </section>
+
+    <section class="friction-section friction-section--tight">
+
+      <!-- POINT 1 -->
+      <div class="friction-item friction-item--wide">
+        <div class="friction-images">
+          <img class="kiosk-shot" src="assets/images/Kiosk/kiosk-welcome.jpg"
+            alt="Welcome screen with a scrolling list of languages: English, Hindi, Marathi and Telugu" loading="lazy">
+        </div>
+        <div class="friction-divider">
+          <div class="friction-dot"></div>
+        </div>
+        <div class="friction-content">
+          <blockquote class="Friction-quote">Language comes first</blockquote>
+          <ul>
+            <li>The very first thing the kiosk asks is which language you'd like to speak in, before anything else.
+            </li>
+            <li>The welcome is shown in English and Hindi together, so nobody has to read past a language they don't
+              know to find their own.</li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- POINT 2 -->
+      <div class="friction-item friction-item--wide">
+        <div class="friction-images">
+          <img class="kiosk-shot" src="assets/images/Kiosk/kiosk-facescan.jpg"
+            alt="Face scan screen with a 3, 2, 1 countdown inside a circle and an instruction to hold still"
+            loading="lazy">
+          <img class="kiosk-shot" src="assets/images/Kiosk/kiosk-is-this-you.jpg"
+            alt="Confirmation screen showing the captured photo and asking Is this you, with options to confirm or scan again"
+            loading="lazy">
+        </div>
+        <div class="friction-divider">
+          <div class="friction-dot"></div>
+        </div>
+        <div class="friction-content">
+          <blockquote class="Friction-quote">Check in by looking at the camera</blockquote>
+          <ul>
+            <li>A countdown tells people exactly when the photo will be taken, so it never feels like a surprise.</li>
+            <li>"Is this you?" gives patients a chance to confirm or rescan before anything is linked to their
+              record.</li>
+            <li>Once a face is linked, the next visit starts with just a glance at the camera.</li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- POINT 3 -->
+      <div class="friction-item friction-item--wide">
+        <div class="friction-images">
+          <img class="kiosk-shot" src="assets/images/Kiosk/kiosk-id-scan.jpg"
+            alt="ID scan screen showing a frame to hold an Aadhaar card, driving licence or passport inside"
+            loading="lazy">
+          <img class="kiosk-shot" src="assets/images/Kiosk/kiosk-id-details.jpg"
+            alt="Med-co reading back name, date of birth, sex and masked ID number for the patient to confirm"
+            loading="lazy">
+        </div>
+        <div class="friction-divider">
+          <div class="friction-dot"></div>
+        </div>
+        <div class="friction-content">
+          <blockquote class="Friction-quote">Your ID fills in the form for you</blockquote>
+          <ul>
+            <li>New patients hold an Aadhaar card, driving licence or passport up to the scanner instead of typing.
+            </li>
+            <li>Med-co reads the details back in plain sentences, one question at a time, so they're easy to check.
+            </li>
+            <li>The full registration form only appears at the end, already filled in, for a final review.</li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- POINT 4 -->
+      <div class="friction-item friction-item--wide">
+        <div class="friction-images">
+          <img class="kiosk-shot" src="assets/images/Kiosk/kiosk-no-id.jpg"
+            alt="Patient chooses I don't have an ID, and Med-co replies that it will take a few details instead, starting with their full name"
+            loading="lazy">
+        </div>
+        <div class="friction-divider">
+          <div class="friction-dot"></div>
+        </div>
+        <div class="friction-content">
+          <blockquote class="Friction-quote">A way through when something is missing</blockquote>
+          <ul>
+            <li>Not everyone carries an ID. "I don't have an ID" is always an option, and Med-co asks for a few
+              details by voice or typing instead.</li>
+            <li>The registration still goes through, with the ID marked to be verified at the front desk later.</li>
+            <li>If Med-co doesn't catch an answer, it says so and asks again in a shorter form instead of repeating
+              the whole question.</li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- POINT 5 -->
+      <div class="friction-item friction-item--wide">
+        <div class="friction-images">
+          <img class="kiosk-shot" src="assets/images/Kiosk/kiosk-symptoms.jpg"
+            alt="Med-co asks what symptoms the patient has, with quick suggestion chips like back pain, knee pain, fever and cough, skin rash"
+            loading="lazy">
+          <img class="kiosk-shot" src="assets/images/Kiosk/kiosk-recommendation.jpg"
+            alt="Med-co recommends physiotherapy for back pain and lists three physiotherapists"
+            loading="lazy">
+        </div>
+        <div class="friction-divider">
+          <div class="friction-dot"></div>
+        </div>
+        <div class="friction-content">
+          <blockquote class="Friction-quote">"Help me choose a doctor"</blockquote>
+          <ul>
+            <li>Most new patients don't know which department or doctor they need. They know what hurts.</li>
+            <li>Patients can describe their symptoms by tapping a suggestion, typing, or speaking, and Med-co
+              recommends the right department and its doctors.</li>
+            <li>People who already know who they want can skip straight to choosing themselves.</li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- POINT 6 -->
+      <div class="friction-item friction-item--wide">
+        <div class="friction-images">
+          <img class="kiosk-shot" src="assets/images/Kiosk/kiosk-book-doctor.jpg"
+            alt="Booking panel with doctor cards on the left, a row of dates and a grid of time slots with taken slots crossed out"
+            loading="lazy">
+        </div>
+        <div class="friction-divider">
+          <div class="friction-dot"></div>
+        </div>
+        <div class="friction-content">
+          <blockquote class="Friction-quote">Book in one screen</blockquote>
+          <ul>
+            <li>Doctor, date and time sit together on one panel, with each doctor's languages, experience and room
+              shown up front.</li>
+            <li>Taken slots are crossed out, not just greyed, so they don't rely on colour alone.</li>
+            <li>Patients can also just say a time, like "tomorrow at half past ten", and Med-co offers the closest
+              free slot if that one is taken.</li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- POINT 7 -->
+      <div class="friction-item friction-item--wide">
+        <div class="friction-images">
+          <img class="kiosk-shot" src="assets/images/Kiosk/kiosk-pending-tests.jpg"
+            alt="Med-co tells a returning patient their doctor asked for two tests last visit, shows the prices, and asks if they want them done today"
+            loading="lazy">
+          <img class="kiosk-shot" src="assets/images/Kiosk/kiosk-tests-reason.jpg"
+            alt="After the patient says not today, Med-co asks why, with options like had them done elsewhere, too expensive, another day, or rather not say"
+            loading="lazy">
+        </div>
+        <div class="friction-divider">
+          <div class="friction-dot"></div>
+        </div>
+        <div class="friction-content">
+          <blockquote class="Friction-quote">Returning patients pick up where they left off</blockquote>
+          <ul>
+            <li>Med-co greets returning patients by name and brings up any tests their doctor asked for last time,
+              with the cost shown before they decide.</li>
+            <li>If they say "not today", Med-co asks why, with "I'd rather not say" as an option, and passes the reason
+              on to their doctor.</li>
+            <li>"Same doctor as last time?" and "Pay the same way?" turn the usual questions into one tap each.</li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- POINT 8 -->
+      <div class="friction-item friction-item--wide">
+        <div class="friction-images">
+          <img class="kiosk-shot" src="assets/images/Kiosk/kiosk-bill.jpg"
+            alt="Itemised bill showing today's consultation, dressing and medicines, plus an older pending test, with a total due"
+            loading="lazy">
+          <img class="kiosk-shot" src="assets/images/Kiosk/kiosk-bill-help.jpg"
+            alt="Patient says something's not right with my bill, and Med-co replies that a staff member is coming to go through it with them"
+            loading="lazy">
+        </div>
+        <div class="friction-divider">
+          <div class="friction-dot"></div>
+        </div>
+        <div class="friction-content">
+          <blockquote class="Friction-quote">Bills you can actually read</blockquote>
+          <ul>
+            <li>Today's charges and older dues are listed separately, so nothing is hidden inside one total.</li>
+            <li>Patients can pay everything, or only today's bill.</li>
+            <li>"Something's not right with my bill" calls a staff member over instead of leaving the patient stuck
+              at the screen.</li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- POINT 9 -->
+      <div class="friction-item friction-item--wide">
+        <div class="friction-images">
+          <img class="kiosk-shot" src="assets/images/Kiosk/kiosk-payment.jpg"
+            alt="Payment screen with a QR code to scan, the amount, and the booking summary, with a note that a payment link was also sent to the patient's phone"
+            loading="lazy">
+          <img class="kiosk-shot" src="assets/images/Kiosk/kiosk-receipt.jpg"
+            alt="Receipt card with bill number and amount paid, and a prompt to collect the printed receipt from the tray below"
+            loading="lazy">
+        </div>
+        <div class="friction-divider">
+          <div class="friction-dot"></div>
+        </div>
+        <div class="friction-content">
+          <blockquote class="Friction-quote">Pay, collect, and go</blockquote>
+          <ul>
+            <li>Patients pay by scanning a QR code, or with a payment link sent to their phone.</li>
+            <li>A bouncing arrow points to the tray, like an ATM reminding you to take your card, so the token or
+              receipt isn't left behind.</li>
+            <li>The same details are sent on WhatsApp and SMS, so nobody has to remember a room number.</li>
+          </ul>
+        </div>
+      </div>
+
+    </section>
+
+    <!-- ===== (v) HTML PROTOTYPE ===== -->
+    <section class="cs-section" aria-labelledby="prototype-heading">
+      <div class="cs-inner">
+        <h3 class="kiosk-step" id="prototype-heading"><span>05</span> High-fidelity HTML prototype</h3>
+        <p class="cs-desc">I designed and prototyped the flows in Figma first, then brought them into Claude Code to
+          build high-fidelity, working HTML prototypes. I work at a fast-moving company that needs to ship quickly, and using AI
+          this way let me test real interactions, like the face scan, voice answers and the booking panel, much
+          earlier than a click-through prototype would.</p>
+        <p class="cs-desc">Try it yourself. This prototype only shows the default journey: a new patient registering
+          for the first time. To start over, press and hold the date and time at the top of the kiosk screen.</p>
+        <div class="kiosk-proto">
+          <iframe src="Kiosk-prototype.html" title="Interactive MEDNET kiosk prototype" loading="lazy"
+            allow="camera; microphone; autoplay; fullscreen"></iframe>
+          <a class="kiosk-proto-fs" href="Kiosk-prototype.html" target="_blank" rel="noopener">
+            <svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg>
+            <span>View in full screen</span>
+          </a>
+        </div>
+        <script>
+          (function () {
+            var btn = document.currentScript.previousElementSibling.querySelector('.kiosk-proto-fs');
+            var box = btn.parentElement, label = btn.querySelector('span');
+            function fsEl() { return document.fullscreenElement || document.webkitFullscreenElement; }
+            btn.addEventListener('click', function (e) {
+              var req = box.requestFullscreen || box.webkitRequestFullscreen;
+              if (fsEl() === box) { e.preventDefault(); (document.exitFullscreen || document.webkitExitFullscreen).call(document); return; }
+              if (!req || !(document.fullscreenEnabled || document.webkitFullscreenEnabled)) return; // falls back to opening in a new tab
+              e.preventDefault();
+              try {
+                var p = req.call(box);
+                if (p && p.catch) p.catch(function () { window.open(btn.href, '_blank', 'noopener'); });
+              } catch (err) { window.open(btn.href, '_blank', 'noopener'); }
+            });
+            function sync() { label.textContent = fsEl() === box ? 'Exit full screen' : 'View in full screen'; }
+            document.addEventListener('fullscreenchange', sync);
+            document.addEventListener('webkitfullscreenchange', sync);
+          })();
+        </script>
+      </div>
+    </section>
+
+    <!-- ===== DESIGNING FOR EVERYONE ===== -->
+    <section class="cs-section" aria-labelledby="access-heading">
+      <div class="cs-inner">
+        <h2 id="access-heading">Designing for everyone</h2>
+        <p class="cs-desc">A hospital kiosk is used by everyone: older patients, people with lower tech literacy, people
+          who are unwell and anxious, and people who don't read English. Accessibility was part of the brief from the
+          first screen.</p>
+        <div class="kiosk-pair">
+          <figure>
+            <img class="kiosk-shot" src="assets/images/Kiosk/kiosk-settings.jpg"
+              alt="Settings panel with voice guidance on or off, volume, speaking speed, three text sizes and a Call a staff member button"
+              loading="lazy">
+            <figcaption>Voice guidance, volume, speaking speed and text size are always one tap away.</figcaption>
+          </figure>
+          <div>
+            <ul class="cs-bullet-list">
+              <li><b>Patients stay in control:</b> the settings page lets anyone make the text bigger, turn the volume
+                down, slow the voice or switch it off, at any point in the journey.</li>
+              <li><b>Speak, tap or type:</b> every question can be answered by voice, by tapping an option, or with
+                the on-screen keyboard.</li>
+              <li><b>Help is one tap away:</b> a "Call a staff member" button means anyone who feels stuck can ask for
+                a person at any time, and they can also ask for one in the conversation.</li>
+              <li><b>Answers without asking:</b> an FAQs button is being added, so patients can find common answers
+                (timings, payments, where to go) on their own.</li>
+              <li><b>Readable for everyone:</b> colours checked against WCAG 2.2 AA, three text sizes, and large touch
+                targets.</li>
+              <li><b>Errors never rely on colour alone:</b> missing fields get a red outline, a warning icon and a
+                message.</li>
+              <li><b>Calmer motion:</b> decorative animation switches off for anyone with reduced motion turned on.
+              </li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== CLIENT FEEDBACK ===== -->
+    <section class="cs-section" aria-labelledby="feedback-heading">
+      <div class="cs-inner">
+        <h2 id="feedback-heading">What was the feedback?</h2>
+        <p class="cs-desc">The kiosk is still being built, so it hasn't been tested with patients yet. The client liked
+          how <b>friendly</b> the design feels, which matters for patients who may be unwell, nervous, or using a kiosk
+          for the first time.</p>
+        <p class="cs-desc">Their main request was a <b>second way to verify identity</b> in case the face scan fails. Designing that fallback is my
+          next step.</p>
+        <p class="cs-desc">Speed stayed the priority throughout, which shaped a lot of decisions:</p>
+        <ul class="cs-bullet-list">
+          <li>Returning patients check in with <b>just their face</b>, with no forms or numbers to enter.</li>
+          <li>A <b>mobile-number-first</b> start for people who'd rather not begin with the camera.</li>
+          <li>Common answers like "same doctor" or "pay the same way" are <b>one tap</b>.</li>
+          <li>The registration form is only shown for <b>review</b>, never for typing from scratch.</li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- ===== IMPACT & REFLECTIONS ===== -->
+    <section class="cs-section" aria-labelledby="impact-heading">
+      <div class="cs-inner">
+        <div class="cs-two-col">
+          <div>
+            <h2 id="impact-heading">Impact</h2>
+            <ul class="cs-bullet-list">
+              <li>Patients can <b>check in, register, book and pay</b> without waiting for the front desk.</li>
+              <li>Returning patients <b>don't repeat their history</b>, and pending tests and dues are surfaced
+                automatically.</li>
+              <li>Patients who need help can <b>always reach a person</b>.</li>
+              <li>The client is on board with the design, and the kiosk is now in development.</li>
+            </ul>
+          </div>
+          <div>
+            <h2>Reflections</h2>
+            <p>This project taught me that designing a conversation is mostly designing for the moments it goes wrong.
+              The happy path was the easy part. The edge cases took most of the work: no ID, a wrong bill, a test
+              someone can't afford, a person who just wants to talk to a human.</p>
+            <p>It also changed how I think about speed. A fast kiosk isn't one with fewer screens, it's one that
+              already knows the answer and only asks you to confirm it.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== NEXT STEPS ===== -->
+    <section class="cs-section" aria-labelledby="next-heading">
+      <div class="cs-inner">
+        <h2 id="next-heading">Next Steps</h2>
+        <ul class="cs-bullet-list">
+          <li>Design a <b>second identity check</b> for when the face scan fails, as the client asked.</li>
+          <li>Once the kiosk is live, <b>test it with real patients</b> at reception and measure what the client cares
+            about most: how long check-in takes at the kiosk compared to the queue.</li>
+          <li>Watch how <b>older patients and first-time users</b> manage the face scan and voice answers.</li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- ===== other projects ===== -->
+    <section class="my-other-projects" aria-labelledby="other-heading">
+      <div class="other-projects">
+        <h2 id="other-heading">Other projects</h2>
+        <div class="other-proj-img-container">
+          <div class="projects-thumbnails">
+            <a href="Samsung.html" class="other-proj-link">
+              <img src="assets/images/samsung-thumnail.png" class="other-proj-img" alt="Samsung thumbnail"></a>
+            <figcaption><a href="Samsung.html" class="other-proj-link">Samsung</a></figcaption>
+          </div>
+          <div class="projects-thumbnails">
+            <a href="SodaShakeRace.html" class="other-proj-link">
+              <img src="assets/images/sodashakerace-thumnail.png" class="other-proj-img"
+                alt="Soda Shake Race thumbnail"></a>
+            <figcaption><a href="SodaShakeRace.html" class="other-proj-link">Soda Shake Race</a></figcaption>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ Contact info ============ -->
+    <section class="contact-me" id="contact-me">
+      <div class="contact-heading">
+        <h2> Enjoyed my work? Let's chat.</h2>
+        <div class="contact-icons"></div>
+      </div>
+      <div class="contact-list">
+        <ul class="contact information">
+          <li class="contact-list"> <img class="contact-icons" src="assets/images/email-svgrepo-com.svg"
+              alt="email icon"> <a href="mailto:lavanyadhyani30@gmail.com" class="contact-links"
+              target="_blank">lavanyadhyani30@gmail.com </a></li>
+          <li class="contact-list"> <img class="contact-icons" src="assets/images/instagram-svgrepo-com.svg"
+              alt="instagram logo icon"> <a href="https://www.instagram.com/turtle_sambar" class="contact-links"
+              target="_blank">turtle_sambar</a></li>
+          <li class="contact-list"> <img class="contact-icons" src="assets/images/linkedin-svgrepo-com.svg"
+              alt="Linkedin logo icon"> <a href="https://www.linkedin.com/in/lavanya-dhyani-18b6351b6/"
+              class="contact-links" target="_blank">Lavanya Dhyani</a></li>
+        </ul>
+      </div>
+      <a href="https://forms.gle/J1qHpNPvdezKKwYs8" target="_blank">
+        <button class="body-button"> Contact form
+        </button> </a>
+    </section>
+
+    <p class="copyright"> The website and its work are properties of Lavanya Dhyani, 2026 &copy;</p>
+
+  </main>
+
+  <button id="backToTop" aria-label="Go to top">
+    ↑
+  </button>
+
+  <script>
+    /* Kiosk page micro animations: reveal on scroll, staggered siblings.
+       Skipped entirely for people who prefer reduced motion. */
+    (function () {
+      if (!('IntersectionObserver' in window)) return;
+      if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+      var main = document.querySelector('main') || document.body;
+      var sel = [
+        'h2', 'h3.kiosk-step', '.cs-desc', '.friction-intro',
+        '.cs-goals-grid > *', '.kiosk-fixes-wrap', '.jm', '.cxa', '.kiosk-firstpass > *', '.kiosk-learning',
+        '.kiosk-pair > figure', '.kiosk-pair .cs-bullet-list > li', '.cs-section > .cs-inner > .cs-bullet-list > li',
+        '.cs-two-col > *', '.kiosk-proto', '.my-other-projects h2', '.my-other-projects .project-card'
+      ].join(',');
+      var els = Array.prototype.filter.call(main.querySelectorAll(sel), function (el) {
+        return !el.closest('.cs-hero') && !el.closest('.jm .jm-body') && !el.closest('.cxa .cxa-desc');
+      });
+      els.forEach(function (el) {
+        el.classList.add('kiosk-reveal');
+      });
+      // stagger siblings that reveal together
+      els.forEach(function (el) {
+        var sibs = Array.prototype.filter.call(el.parentElement.children, function (c) { return c.classList.contains('kiosk-reveal'); });
+        var i = sibs.indexOf(el);
+        if (i > 0 && (el.tagName === 'LI' || el.parentElement.matches('.cs-goals-grid, .kiosk-firstpass, .kiosk-pair, .cs-two-col'))) {
+          el.style.setProperty('--kd', Math.min(i * 0.1, 0.5) + 's');
+        }
+      });
+      // audit stars: each row a little later than the last
+      Array.prototype.forEach.call(document.querySelectorAll('.cxa-table tbody tr'), function (tr, r) {
+        Array.prototype.forEach.call(tr.querySelectorAll('.cxa-stars .on'), function (s, c) {
+          s.style.setProperty('--kd', (0.2 + r * 0.06 + c * 0.04).toFixed(2) + 's');
+        });
+      });
+      var rows = main.querySelectorAll('.friction-item--wide');
+      document.documentElement.classList.add('kiosk-motion');
+      var io = new IntersectionObserver(function (entries) {
+        entries.forEach(function (e) {
+          if (e.isIntersecting) { e.target.classList.add('is-in'); io.unobserve(e.target); }
+        });
+      }, { threshold: 0.12, rootMargin: '0px 0px -6% 0px' });
+      // whole sections drift in softly; threshold 0 so very tall sections still trigger
+      var secs = Array.prototype.slice.call(main.querySelectorAll('section.cs-section, section.friction-section, section.my-other-projects, section.contact-me'));
+      secs.forEach(function (s) { s.classList.add('kiosk-sec'); });
+      var sio = new IntersectionObserver(function (entries) {
+        entries.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add('is-in'); sio.unobserve(e.target); } });
+      }, { threshold: 0, rootMargin: '0px 0px -8% 0px' });
+      secs.forEach(function (s) { sio.observe(s); });
+      var all = els.concat(Array.prototype.slice.call(rows), secs);
+      all.forEach(function (el) { io.observe(el); });
+      // safety net for fast or programmatic scrolls: reveal anything already scrolled past
+      var ticking = false;
+      window.addEventListener('scroll', function () {
+        if (ticking) return; ticking = true;
+        requestAnimationFrame(function () {
+          ticking = false;
+          var limit = window.innerHeight * 0.94;
+          all.forEach(function (el) {
+            if (!el.classList.contains('is-in') && el.getBoundingClientRect().top < limit) { el.classList.add('is-in'); io.unobserve(el); }
+          });
+        });
+      }, { passive: true });
+    })();
+  </script>
+  <script src="./js/script.js"></script>
+</body>
+
+</html>
