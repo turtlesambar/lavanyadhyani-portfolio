@@ -805,13 +805,13 @@ body.still .split .w > span,body.still .up{transition:none;transform:none;opacit
 /* ================= HEADER (like v1) ================= */
 .site-header{position:fixed;top:0;left:0;right:0;z-index:50;display:flex;align-items:center;justify-content:space-between;gap:24px;padding:18px var(--ld-margin);background:linear-gradient(to bottom,var(--ld-bg-canvas) 70%,rgba(5,6,6,0))}
 .logo{display:inline-flex;align-items:center;gap:10px;min-height:44px;text-decoration:none;font:500 15px/1 var(--ld-font-sans);letter-spacing:.2em;text-transform:uppercase}
-.logo i{width:10px;height:10px;background:var(--ld-text-primary);box-shadow:13px 0 0 var(--c400);margin-right:14px}
+.logo img{width:26px;height:auto;display:block;margin-right:12px}@media (max-width:640px){.logo span{display:none!important}}
 .nav ul{display:flex;gap:clamp(12px,2.4vw,34px);list-style:none;margin:0;padding:0}
 .nav a{position:relative;display:inline-flex;align-items:center;min-height:44px;padding:0 4px;text-decoration:none;font:500 14px/1 var(--ld-font-sans);letter-spacing:.14em;text-transform:uppercase}
 .nav a::after{content:"";position:absolute;left:4px;right:4px;bottom:10px;height:1px;background:var(--c400);transform:scaleX(0);transform-origin:left;transition:transform .25s var(--ld-ease-out)}
 .nav a:hover::after,.nav a:focus-visible::after{transform:scaleX(1)}
-@media (max-width:640px){.logo span{display:none}.nav a{font-size:12px;letter-spacing:.08em}}
-@media (max-width:420px){.site-header{gap:12px}.nav ul{gap:8px}.nav a{font-size:11px;letter-spacing:.04em;padding:0 2px}.logo i{margin-right:12px}}
+@media (max-width:640px){.logo span{display:inline}.nav a{font-size:12px;letter-spacing:.08em}}
+@media (max-width:420px){.site-header{gap:12px}.nav ul{gap:8px}.nav a{font-size:11px;letter-spacing:.04em;padding:0 2px}}
 
 /* ================= HERO (v1 composition) ================= */
 .hero{position:relative;min-height:100vh;min-height:100svh;overflow:hidden;isolation:isolate}
@@ -1004,7 +1004,7 @@ body.still .head img{animation:none}
 <p class="ld-sr-only" role="status" aria-live="polite" id="status"></p>
 
 <header class="site-header" id="site-header">
-  <a class="logo" href="#main" aria-label="Lavanya Dhyani, home"><i aria-hidden="true"></i><span>Lavanya</span></a>
+  <a class="logo" href="#main" aria-label="Lavanya Dhyani, home"><img src="assets/images/logo.svg" alt="" width="26" height="27"><span>Lavanya</span></a>
   <nav class="nav" aria-label="Primary"><ul>
     <li><a href="#work">Work</a></li><li><a href="#lab">Playground</a></li><li><a href="#about">About</a></li><li><a href="#contact">Contact</a></li>
   </ul></nav>
@@ -1207,7 +1207,7 @@ body.still .head img{animation:none}
     if (loaded) return; loaded = true;
     $("gate-pct-label").textContent = "Loaded"; num.textContent = "100";
     $("loader-status").textContent = "Loaded. Opening the page.";
-    setTimeout(() => closeGate(wantCam ? "cam" : "plain"), wantCam ? 250 : 1400);   // no enter buttons: the page opens by itself
+    setTimeout(() => closeGate(reduced ? "plain" : "cam"), wantCam ? 250 : 1400);   // ask for the camera as soon as the hero opens   // no enter buttons: the page opens by itself
   }
   function closeGate(choice) {
     if (closed || !loaded) return; closed = true;
@@ -1227,7 +1227,7 @@ body.still .head img{animation:none}
   $("loader").tabIndex = -1; setTimeout(() => $("loader").focus({ preventScroll: true }), 50);   // focus the dialog, not the button
   document.addEventListener("keydown", e => { if (e.key === "Escape" && loaded && !closed) closeGate("plain"); });
   let seenLoader = false; try { seenLoader = sessionStorage.getItem("ld-seen") === "1"; } catch (e) {}
-  if (seenLoader) { loaded = true; $("loader").hidden = true; setTimeout(() => closeGate("plain"), 0); }   // returning in the same visit: skip the loading screen
+  if (seenLoader) { loaded = true; $("loader").hidden = true; setTimeout(() => closeGate(reduced ? "plain" : "cam"), 0); }   // returning in the same visit: skip the loading screen
   else nextTick(loaderTick);
 
 

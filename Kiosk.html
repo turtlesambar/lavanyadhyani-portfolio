@@ -42,11 +42,11 @@ ul,ol{margin:0;padding:0;list-style:none}
 /* header */
 .top{position:fixed;inset:0 0 auto;z-index:50;display:flex;align-items:center;justify-content:space-between;gap:20px;padding:18px var(--m);background:linear-gradient(var(--bg) 70%,rgba(5,6,6,0))}
 .logo{display:inline-flex;align-items:center;min-height:44px;text-decoration:none;font:500 15px/1 var(--sans);letter-spacing:.2em;text-transform:uppercase}
-.logo i{width:10px;height:10px;background:var(--ink);box-shadow:13px 0 0 var(--c400);margin-right:26px}
+.logo img{width:26px;height:auto;display:block;margin-right:12px}@media (max-width:640px){.logo span{display:none!important}}
 .top nav{display:flex;gap:clamp(10px,2.4vw,32px)}
 .top nav a{display:inline-flex;align-items:center;min-height:44px;text-decoration:none;font:500 13px/1 var(--sans);letter-spacing:.14em;text-transform:uppercase;color:var(--ink-2)}
 .top nav a:hover{color:var(--ink)}
-@media (max-width:560px){.logo span{display:none}.top nav a{font-size:11px;letter-spacing:.06em}}
+@media (max-width:560px){.logo span{display:inline}.top nav a{font-size:11px;letter-spacing:.06em}}
 
 /* editorial grid: heading column + content column */
 .sec{padding-top:clamp(96px,12vw,176px)}
@@ -185,7 +185,7 @@ td.go{color:var(--ink)}
 <body>
 <a class="skip" href="#main">Skip to main content</a>
 <header class="top">
-  <a class="logo" href="index.html" aria-label="Lavanya Dhyani, home"><i aria-hidden="true"></i><span>Lavanya</span></a>
+  <a class="logo" href="index.html" aria-label="Lavanya Dhyani, home"><img src="assets/images/logo.svg" alt="" width="26" height="27"><span>Lavanya</span></a>
   <nav aria-label="Primary"><a href="index.html#work">Work</a><a href="index.html#lab">Playground</a><a href="index.html#about">About</a><a href="index.html#contact">Contact</a></nav>
 </header>
 
