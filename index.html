@@ -375,6 +375,51 @@
 
   <script src="js/script.js"></script>
 
+  /* ============ LOADER ============ */
+  const header = $("site-header"), main = $("main");
+  header.inert = true; main.inert = true;
+  const dotsWrap = $("loader-dots"), num = $("loader-num");
+  const DOTS = 28; const dots = [];
+  for (let i = 0; i < DOTS; i++) { const d = document.createElement("i"); dotsWrap.appendChild(d); dots.push(d); }
+  const DUR = reduced ? 450 : 4700;
+  const t0 = performance.now();
+  let loaded = false, closed = false;
+  function loaderTick(now) {
+    if (loaded) return;
+    const p = Math.min(1, (now - t0) / DUR);
+    const e = p < 1 ? Math.min(.99, Math.pow(p, .85) + (reduced ? 0 : (Math.random() - .5) * .015)) : 1;
+    num.textContent = pad(e * 100, 3);
+    const on = Math.round(e * DOTS);
+    for (let i = 0; i < DOTS; i++) { dots[i].className = i < on - 1 ? "on" : (i === on - 1 ? "hot" : ""); }
+    if (p < 1) requestAnimationFrame(loaderTick); else setTimeout(onLoaded, reduced ? 0 : 200);
+  }
+  function onLoaded() {
+    if (loaded) return; loaded = true;
+    $("gate-pct-label").textContent = "Loaded"; num.textContent = "100";
+    $("loader-status").textContent = "Loaded. Opening the page.";
+    setTimeout(() => closeGate(wantCam ? "cam" : "plain"), wantCam ? 250 : 1400);
+  }
+  function closeGate(choice) {
+    if (closed || !loaded) return; closed = true;
+    try { sessionStorage.setItem("ld-seen", "1"); } catch (e) {}
+    const loader = $("loader");
+    header.inert = false; main.inert = false;
+    if (reduced) loader.hidden = true;
+    else { loader.classList.add("done"); setTimeout(() => { loader.hidden = true; }, 600); }
+    main.focus({ preventScroll: true });
+    mirror.start(choice === "still");
+    if (choice === "cam") mirror.startCam();
+    else if (choice === "still") mirror.say("Still version on. Press Play animation in the corner to turn motion back on.");
+    else mirror.say("Continuing without camera. The page is animating on its own.");
+  }
+  let wantCam = false;
+  $("gate-cam").addEventListener("click", () => { wantCam = true; $("gate-cam").setAttribute("aria-pressed", "true"); if (loaded) closeGate("cam"); });
+  $("loader").tabIndex = -1; setTimeout(() => $("loader").focus({ preventScroll: true }), 50);
+  document.addEventListener("keydown", e => { if (e.key === "Escape" && loaded && !closed) closeGate("plain"); });
+  let seenLoader = false; try { seenLoader = sessionStorage.getItem("ld-seen") === "1"; } catch (e) {}
+  if (seenLoader) { loaded = true; $("loader").hidden = true; setTimeout(() => closeGate("plain"), 0); }
+  else requestAnimationFrame(loaderTick);
+
    <!-- ============ contact me ============ -->
 
 
