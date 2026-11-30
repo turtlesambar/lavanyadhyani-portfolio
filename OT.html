@@ -1,0 +1,524 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MEDNET OT module: UX case study | Lavanya Dhyani</title>
+<meta name="description" content="Redesigning the operation theatre module of a hospital information system, from surgery planning to recovery.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Stack+Sans+Text:wght@200..700&display=swap">
+<link rel="preconnect" href="https://api.fontshare.com" crossorigin>
+<link rel="stylesheet" href="https://api.fontshare.com/v2/css?f[]=clash-display@300,400,500&display=swap">
+<style>
+:root{
+  color-scheme:dark;
+  --bg:#050606;--line:#232827;--line-2:#3A403F;
+  --ink:#F2F4F2;--ink-2:#C4CBC8;--mute:#8E9794;
+  --c300:#7FA2FF;--c400:#3F74FF;--c500:#0F4CFF;
+  --display:"Clash Display","Stack Sans Text",system-ui,sans-serif;
+  --sans:"Stack Sans Text",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --m:clamp(20px,4.4vw,64px);
+  --ease:cubic-bezier(.2,.7,.2,1);
+}
+*,*::before,*::after{box-sizing:border-box}
+html{background:var(--bg);scroll-behavior:smooth;scroll-padding-top:80px}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 17px/1.6 var(--sans);-webkit-font-smoothing:antialiased;overflow-x:hidden}
+img{display:block;max-width:100%;height:auto}
+a{color:inherit}
+p{margin:0}
+h1,h2,h3,h4{margin:0;font-weight:400}
+ul,ol{margin:0;padding:0;list-style:none}
+:focus-visible{outline:2px solid var(--c300);outline-offset:3px}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.skip{position:absolute;left:12px;top:-60px;z-index:100;background:var(--ink);color:var(--bg);padding:10px 14px;text-decoration:none;font-weight:600}
+.skip:focus{top:12px}
+.wrap{max-width:1320px;margin-inline:auto;padding-inline:var(--m)}
+.up{opacity:0;transform:translateY(18px);transition:opacity .7s var(--ease),transform .7s var(--ease)}
+.up.in{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){.up{opacity:1;transform:none;transition:none}}
+
+/* header */
+.top{position:fixed;inset:0 0 auto;z-index:50;display:flex;align-items:center;justify-content:space-between;gap:20px;padding:18px var(--m);background:linear-gradient(var(--bg) 70%,rgba(5,6,6,0))}
+.logo{display:inline-flex;align-items:center;min-height:44px;text-decoration:none;font:500 15px/1 var(--sans);letter-spacing:.2em;text-transform:uppercase}
+.logo i{width:10px;height:10px;background:var(--ink);box-shadow:13px 0 0 var(--c400);margin-right:26px}
+.top nav{display:flex;gap:clamp(10px,2.4vw,32px)}
+.top nav a{display:inline-flex;align-items:center;min-height:44px;text-decoration:none;font:500 13px/1 var(--sans);letter-spacing:.14em;text-transform:uppercase;color:var(--ink-2)}
+.top nav a:hover{color:var(--ink)}
+@media (max-width:560px){.logo span{display:none}.top nav a{font-size:11px;letter-spacing:.06em}}
+
+/* editorial grid: heading column + content column */
+.sec{padding-top:clamp(96px,12vw,176px)}
+.row{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,8fr);gap:clamp(24px,5vw,80px)}
+.row > .side{position:relative}
+.row > .side .stick{position:sticky;top:96px}
+@media (max-width:900px){.row{grid-template-columns:minmax(0,1fr)}.row > .side .stick{position:static}}
+.no{font:600 12px/1 var(--sans);letter-spacing:.16em;text-transform:uppercase;color:var(--mute)}
+.no b{font-weight:600;color:var(--c300);margin-right:10px}
+.h2{margin-top:18px;font:400 clamp(32px,3.6vw,52px)/1.04 var(--display);letter-spacing:-.012em}
+.h3{font:400 clamp(22px,2.1vw,30px)/1.15 var(--display)}
+.label{font:600 12px/1.4 var(--sans);letter-spacing:.14em;text-transform:uppercase;color:var(--mute)}
+.p{color:var(--ink-2);max-width:62ch}
+.p + .p{margin-top:14px}
+.big{font:300 clamp(24px,2.5vw,34px)/1.3 var(--display);letter-spacing:-.005em;max-width:30ch}
+.big em{font-style:normal;color:var(--c300)}
+.list li{padding:12px 0;border-top:1px solid var(--line);color:var(--ink-2)}
+.list li:last-child{border-bottom:1px solid var(--line)}
+.list b{color:var(--ink);font-weight:600}
+.gap{margin-top:clamp(40px,5vw,72px)}
+.gap-s{margin-top:24px}
+.law{font-weight:600;color:var(--c300)}
+
+/* figures */
+.shot{margin:0}
+.shot img{width:100%;border-radius:4px;background:#111}
+.shot figcaption{margin-top:10px;font-size:14px;line-height:1.5;color:var(--mute);max-width:52ch}
+.shot figcaption b{color:var(--ink);font-weight:600}
+/* asymmetric image layouts */
+.pair{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:20px;align-items:start}
+.pair.rev{grid-template-columns:minmax(0,5fr) minmax(0,7fr)}
+.pair .lower{margin-top:clamp(0px,8vw,120px)}
+.trio{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);grid-template-rows:auto auto;gap:20px}
+.trio > :first-child{grid-row:1 / 3}
+@media (max-width:700px){.pair,.pair.rev,.trio{grid-template-columns:1fr}.trio > :first-child{grid-row:auto}.pair .lower{margin-top:0}}
+
+/* tables */
+.tscroll{overflow-x:auto}
+table{width:100%;border-collapse:collapse;font-size:15px}
+th,td{text-align:left;vertical-align:top;padding:12px 14px 12px 0;border-bottom:1px solid var(--line)}
+thead th{font:600 12px/1.4 var(--sans);letter-spacing:.14em;text-transform:uppercase;color:var(--mute)}
+tbody th{font-weight:600;color:var(--ink)}
+td{color:var(--ink-2)}
+td.go{color:var(--ink)}
+.laws td:nth-child(2){color:var(--c300);font-weight:600;white-space:nowrap}
+@media (max-width:620px){.laws td:nth-child(2){white-space:normal}}
+
+/* hero */
+.hero{padding-top:clamp(120px,15vh,170px)}
+.kicker{font:600 13px/1.4 var(--sans);letter-spacing:.16em;text-transform:uppercase;color:var(--mute)}
+.hero h1{margin-top:18px;font:300 clamp(44px,7.4vw,118px)/.98 var(--display);letter-spacing:-.025em;max-width:14ch}
+.hero .lead{margin-top:26px;font-size:clamp(18px,1.6vw,21px);line-height:1.55;color:var(--ink-2);max-width:54ch}
+.facts{display:flex;flex-wrap:wrap;gap:16px 56px;margin-top:40px}
+.facts dt{font:600 12px/1.4 var(--sans);letter-spacing:.14em;text-transform:uppercase;color:var(--mute)}
+.facts dd{margin:6px 0 0;font-size:15px}
+.hero-grid{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:clamp(24px,4vw,64px);align-items:center;min-height:calc(100svh - clamp(96px,12vh,128px) - 24px)}
+.hero{padding-top:clamp(96px,12vh,128px)}
+.hero h1{margin-top:14px;font-size:clamp(40px,min(4.6vw,8vh),84px);max-width:13ch}
+.hero .lead{margin-top:20px;font-size:clamp(16px,min(1.35vw,2.3vh),20px)}
+.facts{margin-top:28px;gap:14px 40px}
+.facts dd{font-size:14.5px}
+.hero-img{margin:0;justify-self:end}
+.hero-img img{width:auto;max-width:100%;max-height:min(calc(100svh - 150px),760px)}
+@media (max-width:860px){.hero-grid{grid-template-columns:1fr;min-height:0}.hero-img{justify-self:center;margin-top:24px}.hero-img img{max-height:70vh}}
+
+/* context */
+.stat{display:inline-block;padding:.14em .28em .1em;background:rgba(15,76,255,.4);border-radius:4px;font:300 clamp(48px,5.6vw,88px)/1 var(--display);letter-spacing:-.02em;color:var(--ink)}
+.stat span{color:var(--c300)}
+.anno{position:relative;margin:0}
+.anno img{width:100%;border-radius:4px}
+.pin{position:absolute;left:var(--x);top:var(--y);width:24px;height:24px;margin:-12px 0 0 -12px;border-radius:50%;background:var(--c500);color:#fff;display:grid;place-items:center;font:600 11px/1 var(--sans)}
+.parts{columns:2;column-gap:32px;margin-top:16px;font-size:14.5px;color:var(--ink-2)}
+.parts li{break-inside:avoid;padding:5px 0}
+.parts b{color:var(--c300);font-weight:600;margin-right:8px}
+@media (max-width:520px){.parts{columns:1}}
+
+/* insights */
+.ins li{display:grid;grid-template-columns:32px minmax(0,1fr) minmax(0,1fr);gap:20px;padding:20px 0;border-top:1px solid var(--line)}
+.ins li:last-child{border-bottom:1px solid var(--line)}
+.ins .n{font:600 13px/1.6 var(--sans);color:var(--c300)}
+.ins p{font-size:15.5px;color:var(--ink-2)}
+.ins p + p,.ins .to{color:var(--ink)}
+@media (max-width:700px){.ins li{grid-template-columns:28px 1fr;gap:6px 12px}.ins li > p{grid-column:2}}
+
+/* decisions */
+.dec{padding-top:56px;margin-top:56px;border-top:1px solid var(--line-2)}
+.dec:first-of-type{border-top:0;margin-top:40px;padding-top:0}
+.dec h3{font:400 clamp(26px,2.8vw,38px)/1.1 var(--display)}
+.dec h3 span{color:var(--c400);margin-right:14px}
+.dgrid{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(20px,4vw,56px);margin-top:24px}
+@media (max-width:760px){.dgrid{grid-template-columns:1fr}}
+.dgrid dt{font:600 12px/1.4 var(--sans);letter-spacing:.14em;text-transform:uppercase;color:var(--mute)}
+.dgrid dd{margin:6px 0 18px;font-size:15.5px;color:var(--ink-2)}
+.dgrid dd:last-child{margin-bottom:0}
+.choice{font-size:17px;color:var(--ink);line-height:1.55}
+.why{margin-top:16px;padding-top:16px;border-top:1px solid var(--line);font-size:15.5px;color:var(--ink-2)}
+.why + .why{border-top:0;padding-top:0;margin-top:10px}
+.flow{display:flex;flex-wrap:wrap;align-items:center;gap:8px 10px;margin-top:28px;font-size:14px;color:var(--ink-2)}
+.flow span{padding:8px 0;border-bottom:1px solid var(--line-2)}
+.flow span.new{color:var(--c300);border-color:var(--c400)}
+.flow i{font-style:normal;color:var(--mute)}
+.chat{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:32px;margin-top:28px}
+@media (max-width:760px){.chat{grid-template-columns:1fr}}
+.msg{max-width:90%;padding:10px 14px;border-radius:14px;font-size:15px;line-height:1.45}
+.msg+.msg{margin-top:8px}
+.msg.bot{background:#161B1A;color:var(--ink);border-bottom-left-radius:4px}
+.msg.me{margin-left:auto;background:var(--c500);color:#fff;border-bottom-right-radius:4px}
+.msg.sys{background:none;padding:4px 0;color:var(--mute);font-size:13.5px}
+
+/* prototype */
+.proto{margin-top:24px;border:1px solid var(--line);border-radius:4px;overflow:hidden;background:#000}
+.proto iframe{display:block;width:100%;aspect-ratio:16/9;border:0}
+.proto-bar{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;padding:12px 16px;border-top:1px solid var(--line);font-size:14px;color:var(--mute)}
+.proto-bar a{color:var(--ink);font-weight:600;text-decoration:none;border-bottom:1px solid var(--line-2)}
+.proto-bar a:hover{color:var(--c300);border-color:var(--c300)}
+
+/* outcome / reflection / credits */
+.cols{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:32px}
+@media (max-width:700px){.cols{grid-template-columns:1fr}}
+.cred dt{font:400 22px/1.2 var(--display);color:var(--ink)}
+.cred dd{margin:6px 0 0;color:var(--ink-2);font-size:15.5px}
+.cred div{padding:18px 0;border-top:1px solid var(--line)}
+.cred div:last-child{border-bottom:1px solid var(--line)}
+
+.more{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:20px;margin-top:28px}
+.more a{text-decoration:none}
+.more img{border-radius:4px;aspect-ratio:16/10;object-fit:cover;width:100%}
+.more h3{margin-top:12px;font:400 22px/1.2 var(--display)}
+.more a:hover h3{color:var(--c300)}
+@media (max-width:620px){.more{grid-template-columns:1fr}}
+.end{margin-top:clamp(88px,11vw,160px);padding:24px var(--m);border-top:1px solid var(--line);display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;font-size:13px;color:var(--mute)}
+.end a{text-decoration:none;color:var(--ink-2)}
+.end a:hover{color:var(--ink)}
+
+.back{display:inline-flex;align-items:center;gap:8px;min-height:44px;font:600 13px/1 var(--sans);letter-spacing:.14em;text-transform:uppercase;color:var(--mute);text-decoration:none}
+.back:hover{color:var(--ink)}
+.hero h1{margin-top:10px}
+.hero-img img{max-height:min(calc(100svh - 170px),640px)}
+.lede{font-size:clamp(17px,1.4vw,19px);line-height:1.6;color:var(--ink-2);max-width:64ch}
+.lede + .lede{margin-top:14px}
+/* friction / process items: picture beside words */
+.item{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(20px,4vw,56px);align-items:center;padding:clamp(32px,4vw,56px) 0;border-top:1px solid var(--line)}
+.item:last-child{border-bottom:1px solid var(--line)}
+.item .pic{display:flex;gap:12px;align-items:flex-start}
+.item .pic img{flex:1 1 0;min-width:0;border-radius:4px}
+.item .pic.phone{justify-content:center}
+.item .pic.phone img{flex:0 1 auto;max-width:min(100%,280px)}
+.item .pic.phones img{max-width:220px}
+.item .q{font:400 clamp(20px,1.9vw,27px)/1.3 var(--display);color:var(--ink)}
+.item .who{margin-top:12px;font:600 13px/1.4 var(--sans);letter-spacing:.06em;color:var(--c300)}
+.item .list{margin-top:18px}
+.item .wire{margin-bottom:18px;border-radius:4px;max-width:100%;opacity:.95}
+@media (max-width:760px){.item{grid-template-columns:minmax(0,1fr)}}
+/* phone screen strips */
+.strip{display:flex;gap:20px;overflow-x:auto;padding-bottom:10px;scroll-snap-type:x mandatory}
+.strip figure{flex:0 0 auto;width:clamp(150px,18vw,220px);margin:0;scroll-snap-align:start}
+.strip.fit{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));overflow:visible}
+.strip.fit figure{width:auto}
+@media (max-width:700px){.strip.fit{display:flex;overflow-x:auto}.strip.fit figure{width:160px}}
+.strip.wide figure{width:clamp(240px,40vw,560px)}
+.strip img{width:100%;border-radius:4px}
+.strip figcaption{margin-top:10px;font-size:14px;line-height:1.5;color:var(--mute)}
+.video{width:100%;border-radius:4px;background:#000;display:block}
+.pull{font:300 clamp(24px,2.6vw,36px)/1.3 var(--display);max-width:32ch}
+.pull cite{display:block;margin-top:14px;font:600 13px/1.4 var(--sans);font-style:normal;letter-spacing:.06em;color:var(--c300)}
+.btn{display:inline-flex;align-items:center;gap:10px;min-height:48px;padding:0 22px;border:1px solid var(--ink);color:var(--ink);text-decoration:none;font:600 14px/1 var(--sans);letter-spacing:.08em;text-transform:uppercase;border-radius:2px;transition:background .2s,color .2s}
+.btn:hover{background:var(--ink);color:var(--bg)}
+.grid2{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:20px}
+.grid2 img{width:100%;border-radius:4px}
+.mosaic{display:grid;grid-template-columns:minmax(0,3fr) minmax(0,2fr);gap:20px}
+.mosaic img{width:100%;height:100%;object-fit:cover;border-radius:4px}
+@media (max-width:700px){.grid2,.mosaic{grid-template-columns:minmax(0,1fr)}}
+.pano{overflow-x:auto;border-radius:4px}
+.pano img{height:clamp(220px,34vw,460px);width:auto;max-width:none;border-radius:4px}
+.hint{margin-top:10px;font-size:13px;color:var(--mute)}
+.contact{padding-top:clamp(96px,12vw,176px)}
+.contact h2{font:300 clamp(40px,6vw,92px)/1 var(--display);letter-spacing:-.02em}
+.contact h2 .q{margin-left:.07em}
+.contact ul{display:flex;flex-wrap:wrap;gap:12px 40px;margin-top:32px}
+.contact a{color:var(--ink-2);text-decoration:none;border-bottom:1px solid var(--line-2);padding-bottom:4px}
+.contact a:hover{color:var(--c300);border-color:var(--c300)}
+.no b{margin-right:0}.no .tot{color:#5C6461;font-weight:600;margin-right:10px}
+.mob-only{display:none}
+@media (max-width:760px){.desk-only{display:none!important}.mob-only{display:block}}
+.mcard{width:100%;margin-top:20px;padding:0;border:1px solid var(--line-2);border-radius:4px;background:var(--bg);color:var(--ink);text-align:left;cursor:pointer;overflow:hidden}
+.mcard img{width:100%;display:block;background:#fff}
+.mcard span{display:block;padding:12px 14px;font-size:14px;color:var(--mute)}
+.mcard b{display:block;font-size:16px;color:var(--ink);font-weight:600;margin-bottom:2px}
+.lb{position:fixed;inset:0;z-index:200;background:#fff;display:flex;flex-direction:column}
+.lb[hidden]{display:none}
+.lb-bar{flex:none;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:10px 12px 10px 16px;background:var(--bg);color:var(--ink);font-size:14px}
+.lb-bar a{color:var(--ink);font-weight:600;text-decoration:none;border-bottom:1px solid var(--line-2)}
+.lb-x{flex:none;width:44px;height:44px;border-radius:50%;border:1px solid var(--line-2);background:var(--bg);color:var(--ink);font-size:24px;line-height:1;cursor:pointer}
+.lb-view{flex:1;overflow:auto;touch-action:pan-x pan-y;-webkit-overflow-scrolling:touch}
+.lb-view img{display:block;width:100%;max-width:none;height:auto}
+.hlb{color:var(--c300);font-weight:600}
+.iav{margin-top:24px;border:1px solid var(--line);border-radius:4px;overflow:hidden}
+.iav-bar{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;padding:10px 14px;border-bottom:1px solid var(--line);font-size:14px;color:var(--mute)}
+.iav-ctl{display:flex;align-items:center;gap:10px}
+.iav-ctl button{width:36px;height:36px;border:1px solid var(--line-2);border-radius:4px;background:none;color:var(--ink);font-size:18px;cursor:pointer}
+.iav-ctl button:hover{border-color:var(--c300)}
+.iav-ctl output{min-width:48px;text-align:center;color:var(--ink-2)}
+.iav-ctl a{color:var(--ink);text-decoration:none;font-weight:600;border-bottom:1px solid var(--line-2)}
+.iav-view{height:min(70vh,640px);overflow:auto;background:#fff}
+.iav-view img{display:block;width:100%;max-width:none;height:auto}
+.ba{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px}
+.ba .blank{aspect-ratio:16/9;display:grid;place-items:center;border:1px dashed var(--line-2);border-radius:4px;color:var(--mute);font-size:14px}
+@media (max-width:700px){.ba{grid-template-columns:minmax(0,1fr)}}
+.flowviz{display:grid;grid-template-columns:minmax(0,1.3fr) 40px minmax(0,1fr) 40px minmax(0,1.1fr);align-items:center;gap:0;margin-top:28px}
+.flowviz .col{display:flex;flex-direction:column;gap:8px}
+.flowviz .chip{padding:10px 12px;border:1px solid var(--line-2);border-radius:4px;font-size:14px;line-height:1.35;color:var(--ink-2)}
+.flowviz .chip b{display:block;color:var(--ink);font-weight:600}
+.flowviz .hub{padding:22px 16px;border:1px solid var(--c400);border-radius:4px;text-align:center;font:400 20px/1.25 var(--display)}
+.flowviz .hub span{display:block;margin-top:6px;font:400 13px/1.4 var(--sans);color:var(--mute)}
+.flowviz .out{padding:16px;border-radius:4px;background:rgba(15,76,255,.4);font:400 19px/1.25 var(--display)}
+.flowviz .out span{display:block;margin-top:6px;font:400 13px/1.4 var(--sans);color:var(--ink-2)}
+.flowviz .ar{text-align:center;color:var(--c300);font-size:22px}
+@media (max-width:760px){.flowviz{grid-template-columns:1fr}.flowviz .ar{transform:rotate(90deg);padding:6px 0}}
+.prin{margin-top:40px}
+.prin > div{display:grid;grid-template-columns:minmax(0,1fr);gap:14px;padding:24px 0;border-top:1px solid var(--line)}
+.prin > div:last-child{border-bottom:1px solid var(--line)}
+.prin h3{font:400 22px/1.2 var(--display)}
+.prin p{margin-top:8px;font-size:15.5px;color:var(--ink-2)}
+.prin img{width:100%;border-radius:4px;border:1px solid var(--line)}
+.prin .tall{max-width:240px}
+@media (max-width:760px){.prin > div{grid-template-columns:minmax(0,1fr)}}
+.tri{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px;margin-top:22px;padding:18px 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.tri dt{font:600 12px/1.4 var(--sans);letter-spacing:.14em;text-transform:uppercase;color:var(--mute)}
+.tri dd{margin:8px 0 0;font-size:15.5px;color:var(--ink-2)}
+@media (max-width:760px){.tri{grid-template-columns:minmax(0,1fr)}}
+.did{margin-top:20px;max-width:68ch}
+.did .choice{font-size:17px;color:var(--ink)}
+.did .why{margin-top:10px;border:0;padding:0;font-size:15.5px;color:var(--ink-2)}
+@media (min-width:861px){.hero-grid{grid-template-columns:minmax(0,1fr) minmax(0,1.2fr)}}.hero-img{justify-self:stretch}.hero-img img{max-height:none;width:100%}.hero h1{max-width:16ch;font-size:clamp(36px,min(3.8vw,7vh),68px)}</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to main content</a>
+<header class="top">
+  <a class="logo" href="index.html" aria-label="Lavanya Dhyani, home"><i aria-hidden="true"></i><span>Lavanya</span></a>
+  <nav aria-label="Primary"><a href="index.html#work">Work</a><a href="index.html#lab">Playground</a><a href="index.html#about">About</a><a href="index.html#contact">Contact</a></nav>
+</header>
+<main id="main">
+<section class="wrap hero" aria-labelledby="title">
+  <div class="hero-grid">
+    <div class="hero-copy">
+      <a class="back up" href="index.html#work"><span aria-hidden="true">←</span> All work</a>
+      <p class="kicker up">MEDNET · Hospital software · OT module</p>
+      <h1 id="title" class="up">What happens when a complex system also has a complex execution?</h1>
+      <p class="lead up">A surgery touches the clinical, surgical, billing and pharmacy parts of a hospital's software, and a lot of people. I redesigned MEDNET's operation theatre module so nobody feels lost between them, and the software adds no friction to a process that's already time-sensitive.</p>
+      <dl class="facts up"><div><dt>Role</dt><dd>UX designer</dd></div><div><dt>Timeline</dt><dd>Aug to Nov 2026</dd></div><div><dt>Status</dt><dd>In development at MEDNET</dd></div></dl>
+    </div>
+    <figure class="hero-img up"><img src="assets/ot/hero-laptop.webp" alt="The redesigned pre-op page on a laptop: role tabs, the step bar, surgery and site marking, and the pre-op timeline" width="1377" height="814"></figure>
+  </div>
+</section>
+<section class="wrap sec" aria-labelledby="h-ctx">
+  <div class="row">
+    <div class="side"><div class="stick"><p class="no up"><b>02</b><span class="tot">/10</span>Context</p><h2 class="h2 up" id="h-ctx">Clinically complete. Hard to use.</h2></div></div>
+    <div>
+  <p class="big up">My first reaction to the old OT module was: why is everything so disconnected? <em>To switch roles or tabs, you clicked back and forth between screens, and nothing carried over from one step to the next.</em></p>
+  <p class="lede up gap">MEDNET builds hospital information management software. Its operation theatre (OT) module wasn't bad. Clinically, the forms covered everything, and a client told us exactly that. But for the people using it every day, it didn't bring much beyond the forms themselves.</p>
+  <p class="lede up">One example stayed with me. A checklist asked staff to tick yes or no for lab results. The lab is already part of MEDNET, so why not connect the two, and let the confirmation arrive on its own? Hospital staff are already overworked, and surgery is meticulous work. Every extra click the software adds makes their job harder. Digitising a hospital's forms only helps if it connects them.</p>
+  <p class="lede up">One rule held throughout: <b>no changes to clinical content.</b> The work was the flow and the experience around the forms.</p>
+</div>
+  </div>
+</section>
+<section class="wrap sec" aria-labelledby="h-inv">
+  <div class="row">
+    <div class="side"><div class="stick"><p class="no up"><b>03</b><span class="tot">/10</span>Investigation</p><h2 class="h2 up" id="h-inv">Find the gaps, then the flow.</h2></div></div>
+    <div>
+  <p class="lede up">I started with an information architecture of the existing OT screens in MEDNET: every role, every screen, and how they connect. It's rough, but it helped the whole team see the entire picture for the first time.</p>
+  <div class="iav up desk-only" data-zoom="1">
+    <div class="iav-bar"><span>Current information architecture</span><span class="iav-ctl"><button type="button" data-z="-1" aria-label="Zoom out">−</button><output>100%</output><button type="button" data-z="1" aria-label="Zoom in">+</button><a href="assets/ot/ia.jpg" target="_blank" rel="noopener">Full size<span class="sr"> (opens in a new tab)</span> ↗</a></span></div>
+    <div class="iav-view"><img src="assets/ot/ia.jpg" alt="Information architecture of the existing MEDNET OT module: roles and departments by stage, then every pre-op and operative screen for nurse, surgeon and anaesthetist" width="3400" height="3986" loading="lazy"></div>
+  </div>
+  <button type="button" class="mcard up mob-only" data-lb-img="assets/ot/ia.jpg" data-lb-pdf="assets/ot/ot-ia.pdf" data-lb-title="Current information architecture"><img src="assets/ot/ia-thumb.jpg" alt="" width="900" height="635" loading="lazy"><span><b>Current information architecture</b>Tap to open, then pinch to zoom</span></button>
+  <p class="lede up gap"><b class="hlb">Then I mapped the full surgical journey</b>, the ideal one: 9 roles in swimlanes, from the surgeon advising surgery to discharge. Comparing it with the information architecture showed me exactly where the gaps were, and every step is marked as existing, needing a fix, needing to move, or new.</p></div>
+  </div>
+</section>
+<section class="wrap" style="margin-top:clamp(32px,4vw,56px)">
+  <div class="proto up desk-only">
+    <iframe src="assets/ot/ot-journey-map.html" title="Interactive OT surgical journey map: 9 roles across planning, pre-op, intra-op and post-op" loading="lazy" style="aspect-ratio:auto;height:min(78vh,720px)"></iframe>
+    <div class="proto-bar"><span>Zoom with the + and − buttons, jump between stages, or click a role to highlight its steps.</span><a href="assets/ot/ot-journey-map.html" target="_blank" rel="noopener">Open full screen<span class="sr"> (opens in a new tab)</span> ↗</a></div>
+  </div>
+  <button type="button" class="mcard up mob-only" data-lb-img="assets/ot/journey-mobile.jpg" data-lb-pdf="assets/ot/ot-journey-map.pdf" data-lb-title="OT surgical journey"><img src="assets/ot/journey-thumb.jpg" alt="" width="900" height="564" loading="lazy"><span><b>OT surgical journey, 9 roles</b>Tap to open, then pinch to zoom</span></button></section>
+<section class="wrap sec" aria-labelledby="h-inv2">
+  <div class="row">
+    <div class="side"><div class="stick"><p class="no up"><b>03</b><span class="tot">/10</span>Investigation, continued</p><h2 class="h2 up" id="h-inv2">What clients asked for, and what's actually needed.</h2></div></div>
+    <div>
+  <p class="lede up">I came to this project without a healthcare background, so I pulled from everywhere I could, then compared it all.</p>
+  <div class="flowviz up" role="img" aria-label="Research sources feed into comparing every form, which produces a universal flow and per-facility settings">
+    <div class="col">
+      <div class="chip"><b>Papers and WHO guidance</b>How surgery is meant to run</div>
+      <div class="chip"><b>Hospital forms online</b>How others document it</div>
+      <div class="chip"><b>Akansha, our product owner</b>Medical background, inside the team</div>
+      <div class="chip"><b>Doctors our team knew</b>How it really runs, and their own forms</div>
+      <div class="chip"><b>Client review sessions</b>Doctors and OT teams walking through prototypes</div>
+    </div>
+    <div class="ar" aria-hidden="true">→</div>
+    <div class="hub">Compare every form<span>What's universal? What's one facility's way?</span></div>
+    <div class="ar" aria-hidden="true">→</div>
+    <div class="col">
+      <div class="out">One universal flow<span>The same journey for every hospital</span></div>
+      <div class="out" style="background:transparent;border:1px solid var(--c400)">Facility settings<span>Where each hospital can adjust it</span></div>
+    </div>
+  </div>
+  <p class="big up gap">Early on, the design followed the client we spoke to most. <em>Other facilities then told us, "but we don't do it like this."</em></p>
+  <p class="p up gap-s">After every session I wrote minutes and a change list, separating what the client asked for from my own observations.</p></div>
+  </div>
+</section>
+<section class="wrap sec" aria-labelledby="h-ins">
+  <div class="row">
+    <div class="side"><div class="stick"><p class="no up"><b>04</b><span class="tot">/10</span>Insights</p><h2 class="h2 up" id="h-ins">What changed my thinking.</h2></div></div>
+    <div>
+  <ol class="ins">
+    <li class="up"><span class="n">01</span><p>Surgeons and anaesthetists are sterile during surgery. There's usually one screen in the OT, and one person records everything as the team talks.</p><p>Splitting the OT into a screen per role would have that one person logging in and out all day.</p></li>
+    <li class="up"><span class="n">02</span><p>Vitals, medicines and blood requests can come up at any stage of a surgery.</p><p>Hidden inside a step, they cost time in a process where every minute counts.</p></li>
+    <li class="up"><span class="n">03</span><p>Surgeons couldn't see PAC status, financial clearance or scheduling from the OPD, so nurses phoned billing.</p><p>Readiness has to travel with the patient, to wherever each person already works.</p></li>
+    <li class="up"><span class="n">04</span><p>Once surgery was over, the old module had little to offer. What happened to the patient next was largely a blank.</p><p>Post-op care needed its own stage, so the journey doesn't stop at the OT door.</p></li>
+    <li class="up"><span class="n">05</span><p>Facilities ran PAC, billing and documentation differently, each for good reasons.</p><p>Those choices belong in each hospital's setup, not hard-coded into the flow.</p></li>
+  </ol></div>
+  </div>
+</section>
+<section class="wrap sec" aria-labelledby="h-str">
+  <div class="row">
+    <div class="side"><div class="stick"><p class="no up"><b>05</b><span class="tot">/10</span>Strategy</p><h2 class="h2 up" id="h-str">No extra friction in a time-sensitive process.</h2></div></div>
+    <div>
+  <p class="big up">Surgery already asks a lot of the people doing it. <em>The software shouldn't be one more hurdle.</em></p>
+  <div class="prin">
+    <div class="up"><div><h3>One journey, in stages</h3><p>Planning, Pre-op, Intra-op and Post-op, each with its steps in order, following the patient from the ward to the OT and back.</p></div><img src="assets/ot/ex-stages.jpg" alt="Role tabs and the intra-op step bar, from OT room preparation to wheel out" width="1420" height="92" loading="lazy"></div>
+    <div class="up"><div><h3>Connect, don't re-ask</h3><p>The OT nurse doesn't re-enter the pre-op checklist. It's already there, with who did it and when, and she only confirms it.</p></div><img src="assets/ot/ex-prefilled.jpg" alt="Patient checked: pre-op checklist done by the ward nurse, with a confirm option" width="1136" height="117" loading="lazy"></div>
+    <div class="up"><div><h3>Everyone sees the same picture</h3><p>The timeline shows every step, whose it is, and where it stands, so nobody has to ask.</p></div><img class="tall" src="assets/ot/ex-timeline.jpg" alt="Operative timeline listing steps with their role and status" width="255" height="610" loading="lazy"></div>
+    <div class="up"><div><h3>Universal flow, facility settings</h3><p>Whether PAC is needed before scheduling is a choice in the plan, not a fixed rule.</p></div><img src="assets/ot/ex-pac-setting.jpg" alt="PAC block in the surgery plan: is PAC required for scheduling, full or minor PAC, due date" width="990" height="249" loading="lazy"></div>
+    <div class="up"><div><h3>Every change leaves a trail</h3><p>Old value, new value, reason, user and time, visible right under the surgery.</p></div><img src="assets/ot/ex-history.jpg" alt="Surgery list with a cancelled surgery's history: status change, reason, who changed it and when" width="1192" height="365" loading="lazy"></div>
+  </div>
+  <p class="p up gap">For every field I added, I asked: who will actually use this? If nobody downstream reads it, it's paperwork for its own sake.</p></div>
+  </div>
+</section>
+<section class="wrap sec" aria-labelledby="h-dec">
+  <div class="row">
+    <div class="side"><div class="stick"><p class="no up"><b>06</b><span class="tot">/10</span>Decision log</p><h2 class="h2 up" id="h-dec">Four calls that shaped it.</h2></div></div>
+    <div><article class="dec" aria-labelledby="d1">
+  <h3 id="d1" class="up"><span>01</span>One shared page for the whole OT team</h3>
+  <div class="did up"><p class="choice">Surgeons and anaesthetists are sterile; they're not going to keep going back to the computer. Usually one person records for the whole team, so a screen per role would have them logging in and out all day. That's why I changed the plan.</p></div>
+  <dl class="tri up"><div><dt>Problem</dt><dd>Surgeon, anaesthetist and nurses each had their own screens, and nobody could see what the others had done.</dd></div><div><dt>Considered</dt><dd>A separate screen per role, which was my first plan.</dd></div><div><dt>Trade-off</dt><dd>One hospital found the timeline cluttered; the others found it useful.</dd></div></dl>
+  <div class="did up"><p class="why"><span class="law">Flexibility and efficiency of use</span>: one person can record for everyone, and the record still shows who entered what.</p></div><div class="gap-s"><figure class="shot up"><img src="assets/ot/intra-op.jpg" alt="Intra-op page: role tabs, step bar and operative timeline" width="1600" height="868" loading="lazy"><figcaption><b>Intra-op.</b></figcaption></figure></div>
+</article>
+<article class="dec" aria-labelledby="d2">
+  <h3 id="d2" class="up"><span>02</span>PAC form: facility-wise flow</h3>
+  <div class="did up"><p class="choice">Each hospital decides in its setup whether PAC is required before scheduling. For each surgery, the doctor can mark in the plan whether PAC is needed, so a minor surgery can be booked without waiting on other steps. For minor surgeries, the PAC is done on the same day as the surgery, so making it mandatory before scheduling would make these surgeries hard to book. Skipping a PAC the hospital requires asks for confirmation and is recorded.</p></div>
+  <dl class="tri up"><div><dt>Problem</dt><dd>Some facilities needed PAC before scheduling. Others didn't, and for minor surgery a full PAC can be too much.</dd></div><div><dt>Considered</dt><dd>Always require PAC; never require it; decide it per facility and per surgery.</dd></div><div><dt>Trade-off</dt><dd>More to configure when a hospital is set up, so everyday use stays simple.</dd></div></dl>
+  <div class="did up"><p class="why"><span class="law">Tesler's law</span>: the complexity of different hospital rules can't be removed, only moved, so I moved it into a setting configured once.</p></div><div class="gap-s"><figure class="shot up"><img src="assets/ot/plan-pac.jpg" alt="Plan surgery: the PAC block asks whether PAC is required for scheduling, full or minor PAC, and its due date" width="1600" height="900" loading="lazy"><figcaption><b>In the surgery plan,</b> the doctor decides if PAC is needed before scheduling.</figcaption></figure></div>
+</article>
+<article class="dec" aria-labelledby="d3">
+  <h3 id="d3" class="up"><span>03</span>Readiness, where people already work</h3>
+  <div class="did up"><p class="choice">Each surgery row shows its live status in one line and only the actions open at that stage. In the OPD list, a scalpel icon marks surgery patients, with status on hover.</p></div>
+  <dl class="tri up"><div><dt>Problem</dt><dd>To check if a patient was ready, a surgeon opened the file, then the PAC, then called billing.</dd></div><div><dt>Considered</dt><dd>A separate dashboard; status inside each form; status on the surgery row.</dd></div><div><dt>Trade-off</dt><dd>Hover isn't visible at a glance; the full status is one click away.</dd></div></dl>
+  <div class="did up"><p class="why"><span class="law">Visibility of system status</span> and <span class="law">progressive disclosure</span>: you see where things stand, and only what you can do next.</p></div><div class="gap-s"><figure class="shot up"><img src="assets/ot/surgery-tab.jpg" alt="Surgery tab with live status per surgery and stage-based actions" width="1600" height="900" loading="lazy"><figcaption><b>Surgery tab.</b></figcaption></figure></div>
+</article>
+<article class="dec" aria-labelledby="d4">
+  <h3 id="d4" class="up"><span>04</span>Medicines, across two sets of rules</h3>
+  <div class="did up"><p class="choice">One lifecycle page: ordered, indented and given, by stage, with leftovers and returns. The bill follows what was actually given.</p></div>
+  <dl class="tri up"><div><dt>Problem</dt><dd>Facilities liked tracking a medicine's whole lifecycle, but facilities in different countries follow different legal rules.</dd></div><div><dt>Considered</dt><dd>Build it for the loudest facility; a version per facility; one lifecycle that works under both.</dd></div><div><dt>Trade-off</dt><dd>Reconciliation is one more task for nurses. It replaces fixing bills by hand later.</dd></div></dl>
+  <div class="did up"><p class="why">I pushed back on building it around one facility. Neither should run into a legal issue, and both should still get what they need every day.</p></div><div class="gap-s"><figure class="shot up"><img src="assets/ot/medication.jpg" alt="Medication lifecycle page" width="1600" height="868" loading="lazy"><figcaption><b>Medication lifecycle.</b></figcaption></figure></div>
+</article></div>
+  </div>
+</section>
+<section class="wrap sec" aria-labelledby="h-exp">
+  <div class="row">
+    <div class="side"><div class="stick"><p class="no up"><b>07</b><span class="tot">/10</span>Experience</p><h2 class="h2 up" id="h-exp">Before and after, stage by stage.</h2></div></div>
+    <div>
+  <p class="lede up">I was the only designer on this project, with a tight deadline and a lot of screens, working with developers and product owners. So I skipped wireframes and built HTML prototypes directly on MEDNET's existing screens, revising them through 15 versions.</p>
+  <h3 class="h3 gap up">Plan</h3>
+  <div class="ba gap-s"><figure class="shot up"><img src="assets/ot/before-surgery-tab.jpg" alt="Fitness and PAC as columns, and not much else." width="1600" height="900" loading="lazy"><figcaption><b>Before.</b> Fitness and PAC as columns, and not much else.</figcaption></figure><figure class="shot up"><img src="assets/ot/surgery-tab.jpg" alt="Live status per surgery, and only the actions open at that stage." width="1600" height="900" loading="lazy"><figcaption><b>After.</b> Live status per surgery, and only the actions open at that stage.</figcaption></figure></div>
+  <h3 class="h3 gap up">Check fitness</h3>
+  <p class="p up gap-s">The PAC form keeps every section one click away, with a review at the end that shows only what was filled in.</p>
+  <div class="gap-s"><figure class="shot up"><img src="assets/ot/pac-form.jpg" alt="Pre-anaesthesia check-up form with section tabs" width="1600" height="900" loading="lazy"></figure></div>
+  <h3 class="h3 gap up">Schedule</h3>
+  <div class="ba gap-s"><figure class="shot up"><img src="assets/ot/before-scheduler.jpg" alt="Bookings on a calendar, without the patient's readiness." width="1600" height="900" loading="lazy"><figcaption><b>Before.</b> Bookings on a calendar, without the patient's readiness.</figcaption></figure><figure class="shot up"><img src="assets/ot/ot-scheduler.jpg" alt="Every room, plus the patients waiting with their fitness." width="1600" height="900" loading="lazy"><figcaption><b>After.</b> Every room, plus the patients waiting with their fitness.</figcaption></figure></div>
+  <h3 class="h3 gap up">Pre-op</h3>
+  <div class="ba gap-s"><figure class="shot up"><img src="assets/ot/before-preop.jpg" alt="Steps as a breadcrumb, with no view of anyone else's work." width="1600" height="900" loading="lazy"><figcaption><b>Before.</b> Steps as a breadcrumb, with no view of anyone else's work.</figcaption></figure><figure class="shot up"><img src="assets/ot/pre-op.jpg" alt="Role tabs, a step bar and a shared timeline." width="1600" height="868" loading="lazy"><figcaption><b>After.</b> Role tabs, a step bar and a shared timeline.</figcaption></figure></div>
+  <h3 class="h3 gap up">Intra-op</h3>
+  <div class="ba gap-s"><figure class="shot up"><img src="assets/ot/before-procedure.jpg" alt="Long forms, one after another." width="1600" height="900" loading="lazy"><figcaption><b>Before.</b> Long forms, one after another.</figcaption></figure><figure class="shot up"><img src="assets/ot/intra-op.jpg" alt="What the pre-op team recorded is already there to confirm." width="1600" height="868" loading="lazy"><figcaption><b>After.</b> What the pre-op team recorded is already there to confirm.</figcaption></figure></div>
+  <h3 class="h3 gap up">Post-op</h3>
+  <div class="ba gap-s"><figure class="shot up"><div class="blank">No post-op section</div><figcaption><b>Before.</b> There was nowhere to record what happened after surgery.</figcaption></figure><figure class="shot up"><img src="assets/ot/post-op.jpg" alt="Starts with the OT handover filled in, then recovery and the ward." width="1600" height="868" loading="lazy"><figcaption><b>After.</b> Starts with the OT handover filled in, then recovery and the ward.</figcaption></figure></div>
+  <p class="p up gap">If the worst happens, Record death and Report incident are one click away in the patient header.</p>
+  <h3 class="h3 gap up">Around the surgery</h3>
+  <div class="grid2 gap-s"><figure class="shot up"><img src="assets/ot/nabh.jpg" alt="NABH quality indicators" width="1600" height="868" loading="lazy"><figcaption><b>Quality indicators,</b> from what's already recorded.</figcaption></figure><figure class="shot up"><img src="assets/ot/billing.jpg" alt="OT billing clearance" width="1600" height="868" loading="lazy"><figcaption><b>Billing clearance</b> before the patient leaves.</figcaption></figure></div></div>
+  </div>
+</section>
+<section class="wrap sec" aria-labelledby="h-imp">
+  <div class="row">
+    <div class="side"><div class="stick"><p class="no up"><b>08</b><span class="tot">/10</span>Where it stands</p><h2 class="h2 up" id="h-imp">In development at MEDNET.</h2></div></div>
+    <div>
+  <p class="big up">Not released yet, <em>so there are no usage numbers. What I do have is how clients reacted to the prototypes.</em></p>
+  <ul class="list up gap">
+    <li><b>The timelines.</b> Before, people were left in the dark: they had to ask each other or open each other's screens to see what had happened. The timeline gives everyone the same picture.</li>
+    <li><b>Linking modules.</b> A checklist asks whether the patient has radiology scans. Before, the nurse had to call radiology. Now any form, scan or investigation already done opens as a pop-up from the checklist.</li>
+    <li><b>The review section.</b> Every form a user fills in can be seen and printed as a PDF, showing only what was filled in. The PAC form is long, but its review is short.</li>
+    <li><b>Edge cases.</b> A death, or a surgery cancelled or stopped midway, has its own path.</li>
+    <li><b>The medication lifecycle.</b> It also helps them track when each medicine was given.</li>
+  </ul>
+  <p class="p up gap">To hand it over, I wrote a 46-page developer handover for the EMR surgery flow and the OT scheduler: every screen, control, status and check.</p>
+  <div class="grid2 gap-s" style="grid-template-columns:minmax(0,4fr) minmax(0,4fr) minmax(0,4fr)">
+    <figure class="shot up"><img src="assets/ot/handover-cover.jpg" alt="First page of the developer handover" width="595" height="770" loading="lazy"></figure><figure class="shot up"><img src="assets/ot/handover-page.jpg" alt="A handover page describing one screen" width="595" height="770" loading="lazy"></figure>
+  </div></div>
+  </div>
+</section>
+<section class="wrap sec" aria-labelledby="h-ref">
+  <div class="row">
+    <div class="side"><div class="stick"><p class="no up"><b>09</b><span class="tot">/10</span>Reflection</p><h2 class="h2 up" id="h-ref">What I'd take forward.</h2></div></div>
+    <div>
+  <p class="big up">The hardest design problem wasn't a screen. It was finding one surgical flow that works for every facility, not just the one asking loudest.</p>
+  <div class="cols gap">
+    <div class="up"><p class="label">What I learned</p><ul class="list gap-s"><li><b>What a client asks for and what's actually required can differ.</b> Separating the two is a decision, and I learned to make it.</li><li><b>Process should fit the project.</b> HTML prototypes suited a short timeline and an audience of developers.</li><li><b>Law comes before convenience.</b> Consent is treated as legal-first after new data protection rules.</li></ul></div>
+    <div class="up"><p class="label">What's next</p><ul class="list gap-s"><li>Digital consent that meets the data protection rules</li><li>Improving the medication lifecycle</li><li><b>A CSSD section.</b> MEDNET has no sterile services module yet, so sterile instrument counts are entered by hand. I'd like to automate batch numbers, expiry, counts and last sterilisation dates.</li></ul></div>
+  </div></div>
+  </div>
+</section>
+<section class="wrap sec" aria-labelledby="h-cred">
+  <div class="row">
+    <div class="side"><div class="stick"><p class="no up"><b>10</b><span class="tot">/10</span>Credits</p><h2 class="h2 up" id="h-cred">Who did what.</h2></div></div>
+    <div>
+  <dl class="cred up">
+    <div><dt>Me</dt><dd>I was the solo UX designer on this module. Information architecture, the journey map, the OT flows, every screen in the HTML prototypes, the review sessions and their minutes, and the developer handover.</dd></div>
+    <div><dt>Deepshika Bora</dt><dd>QA analyst and product owner. Created the EMR-side (clinical) surgery flows.</dd></div>
+    <div><dt>Akansha Verma</dt><dd>Product owner and domain expert.</dd></div>
+    <div><dt>Deepa Dalal</dt><dd>QA analyst and product owner.</dd></div>
+    <div><dt>Milind Suley</dt><dd>Oversaw the product.</dd></div>
+    <div><dt>Mangesh Dekate</dt><dd>Development lead.</dd></div>
+    <div><dt>Clinical input</dt><dd>Doctors and OT teams at client hospitals, and doctors who shared their own hospitals' forms.</dd></div>
+  </dl></div>
+  </div>
+</section>
+<section class="wrap sec" aria-labelledby="h-more">
+  <p class="no"><b>→</b><span id="h-more">Other projects</span></p>
+  <div class="more"><a href="Kiosk.html"><img src="assets/images/AI%20Kiosk_Thmbnai.png" alt="" loading="lazy"><h3>MEDNET AI Kiosk</h3></a>
+<a href="Samsung.html"><img src="assets/samsung.webp" alt="" loading="lazy"><h3>Samsung</h3></a></div>
+</section>
+<section class="wrap contact" aria-labelledby="h-contact">
+  <h2 id="h-contact">Enjoyed my work<span class="q">?</span> Let's chat.</h2>
+  <ul>
+    <li><a href="mailto:lavanyadhyani30@gmail.com">lavanyadhyani30@gmail.com</a></li>
+    <li><a href="https://www.linkedin.com/in/lavanya-dhyani-18b6351b6/" target="_blank" rel="noopener">LinkedIn<span class="sr"> (opens in a new tab)</span></a></li>
+    <li><a href="https://www.instagram.com/turtle_sambar" target="_blank" rel="noopener">Instagram<span class="sr"> (opens in a new tab)</span></a></li>
+    <li><a href="https://forms.gle/J1qHpNPvdezKKwYs8" target="_blank" rel="noopener">Contact form<span class="sr"> (opens in a new tab)</span></a></li>
+  </ul>
+</section>
+</main>
+<footer class="end"><span>© 2026 Lavanya Dhyani</span><a href="#main">Back to top ↑</a></footer>
+<script>
+(() => {
+  const still = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const els = [...document.querySelectorAll(".up")];
+  if (still || !("IntersectionObserver" in window)) els.forEach(e => e.classList.add("in"));
+  else { const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); } }), { rootMargin: "0px 0px -6% 0px", threshold: .08 }); els.forEach(e => io.observe(e)); }
+})();
+</script>
+<div class="lb" hidden role="dialog" aria-modal="true" aria-label="Diagram viewer"><div class="lb-bar"><span class="lb-t"></span><span style="display:flex;align-items:center;gap:14px"><a class="lb-pdf" href="#" target="_blank" rel="noopener">PDF</a><button type="button" class="lb-x" aria-label="Close">×</button></span></div><div class="lb-view"><img alt=""></div></div>
+<script>
+(()=>{const lb=document.querySelector('.lb');if(!lb)return;const view=lb.querySelector('.lb-view'),img=view.querySelector('img'),x=lb.querySelector('.lb-x');let last=null,w=1;
+const setW=(nw,cx,cy)=>{const old=w;w=Math.max(1,Math.min(6,nw));const r=view.getBoundingClientRect();const px=(view.scrollLeft+(cx-r.left))/old,py=(view.scrollTop+(cy-r.top))/old;img.style.width=(w*100)+'%';view.scrollLeft=px*w-(cx-r.left);view.scrollTop=py*w-(cy-r.top);};
+document.querySelectorAll('[data-lb-img]').forEach(b=>b.addEventListener('click',()=>{last=b;img.src=b.dataset.lbImg;img.alt=b.dataset.lbTitle;lb.querySelector('.lb-t').textContent=b.dataset.lbTitle;lb.querySelector('.lb-pdf').href=b.dataset.lbPdf;w=1;img.style.width='100%';lb.hidden=false;document.documentElement.style.overflow='hidden';x.focus();}));
+const close=()=>{lb.hidden=true;document.documentElement.style.overflow='';last&&last.focus();};
+x.addEventListener('click',close);document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!lb.hidden)close();});
+let d0=0,w0=1,tap=0;const dist=t=>Math.hypot(t[0].clientX-t[1].clientX,t[0].clientY-t[1].clientY),mid=t=>[(t[0].clientX+t[1].clientX)/2,(t[0].clientY+t[1].clientY)/2];
+view.addEventListener('touchstart',e=>{if(e.touches.length===2){d0=dist(e.touches);w0=w;}else if(e.touches.length===1){const n=Date.now();if(n-tap<300){const t=e.touches[0];setW(w>1.5?1:2.5,t.clientX,t.clientY);e.preventDefault();}tap=n;}},{passive:false});
+view.addEventListener('touchmove',e=>{if(e.touches.length===2&&d0){e.preventDefault();const [cx,cy]=mid(e.touches);setW(w0*dist(e.touches)/d0,cx,cy);}},{passive:false});
+view.addEventListener('touchend',e=>{if(e.touches.length<2)d0=0;});
+view.addEventListener('wheel',e=>{if(e.ctrlKey){e.preventDefault();setW(w*(e.deltaY<0?1.1:0.9),e.clientX,e.clientY);}},{passive:false});})();
+</script>
+<script>
+document.querySelectorAll('.iav').forEach(v=>{const img=v.querySelector('img'),out=v.querySelector('output'),view=v.querySelector('.iav-view');let z=1;const steps=[1,1.5,2,3,4];
+v.querySelectorAll('button').forEach(b=>b.addEventListener('click',()=>{const i=Math.max(0,Math.min(steps.length-1,steps.indexOf(z)+(+b.dataset.z)));const cx=(view.scrollLeft+view.clientWidth/2)/view.scrollWidth,cy=(view.scrollTop+view.clientHeight/2)/view.scrollHeight;z=steps[i];img.style.width=(z*100)+'%';out.textContent=Math.round(z*100)+'%';requestAnimationFrame(()=>{view.scrollLeft=cx*view.scrollWidth-view.clientWidth/2;view.scrollTop=cy*view.scrollHeight-view.clientHeight/2;});}));});
+</script></body>
+</html>

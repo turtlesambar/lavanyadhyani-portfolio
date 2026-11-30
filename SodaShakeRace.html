@@ -1,600 +1,350 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Soda Shake Race — UX Case Study | Lavanya Dhyani</title>
-  <meta name="description" content="A UX case study reimagining how Samsung handles software update permissions — less jarring, more transparent, and better for the user.">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Urbanist:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="./css/style.css">
- 
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Soda Shake Race: UX case study | Lavanya Dhyani</title>
+<meta name="description" content="A UX case study for Soda Shake Race, a casual party game designed to be understood in seconds.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Stack+Sans+Text:wght@200..700&display=swap">
+<link rel="preconnect" href="https://api.fontshare.com" crossorigin>
+<link rel="stylesheet" href="https://api.fontshare.com/v2/css?f[]=clash-display@300,400,500&display=swap">
+<style>
+:root{
+  color-scheme:dark;
+  --bg:#050606;--line:#232827;--line-2:#3A403F;
+  --ink:#F2F4F2;--ink-2:#C4CBC8;--mute:#8E9794;
+  --c300:#7FA2FF;--c400:#3F74FF;--c500:#0F4CFF;
+  --display:"Clash Display","Stack Sans Text",system-ui,sans-serif;
+  --sans:"Stack Sans Text",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --m:clamp(20px,4.4vw,64px);
+  --ease:cubic-bezier(.2,.7,.2,1);
+}
+*,*::before,*::after{box-sizing:border-box}
+html{background:var(--bg);scroll-behavior:smooth;scroll-padding-top:80px}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 17px/1.6 var(--sans);-webkit-font-smoothing:antialiased;overflow-x:hidden}
+img{display:block;max-width:100%;height:auto}
+a{color:inherit}
+p{margin:0}
+h1,h2,h3,h4{margin:0;font-weight:400}
+ul,ol{margin:0;padding:0;list-style:none}
+:focus-visible{outline:2px solid var(--c300);outline-offset:3px}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.skip{position:absolute;left:12px;top:-60px;z-index:100;background:var(--ink);color:var(--bg);padding:10px 14px;text-decoration:none;font-weight:600}
+.skip:focus{top:12px}
+.wrap{max-width:1320px;margin-inline:auto;padding-inline:var(--m)}
+.up{opacity:0;transform:translateY(18px);transition:opacity .7s var(--ease),transform .7s var(--ease)}
+.up.in{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){.up{opacity:1;transform:none;transition:none}}
+
+/* header */
+.top{position:fixed;inset:0 0 auto;z-index:50;display:flex;align-items:center;justify-content:space-between;gap:20px;padding:18px var(--m);background:linear-gradient(var(--bg) 70%,rgba(5,6,6,0))}
+.logo{display:inline-flex;align-items:center;min-height:44px;text-decoration:none;font:500 15px/1 var(--sans);letter-spacing:.2em;text-transform:uppercase}
+.logo i{width:10px;height:10px;background:var(--ink);box-shadow:13px 0 0 var(--c400);margin-right:26px}
+.top nav{display:flex;gap:clamp(10px,2.4vw,32px)}
+.top nav a{display:inline-flex;align-items:center;min-height:44px;text-decoration:none;font:500 13px/1 var(--sans);letter-spacing:.14em;text-transform:uppercase;color:var(--ink-2)}
+.top nav a:hover{color:var(--ink)}
+@media (max-width:560px){.logo span{display:none}.top nav a{font-size:11px;letter-spacing:.06em}}
+
+/* editorial grid: heading column + content column */
+.sec{padding-top:clamp(96px,12vw,176px)}
+.row{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,8fr);gap:clamp(24px,5vw,80px)}
+.row > .side{position:relative}
+.row > .side .stick{position:sticky;top:96px}
+@media (max-width:900px){.row{grid-template-columns:minmax(0,1fr)}.row > .side .stick{position:static}}
+.no{font:600 12px/1 var(--sans);letter-spacing:.16em;text-transform:uppercase;color:var(--mute)}
+.no b{font-weight:600;color:var(--c300);margin-right:10px}
+.h2{margin-top:18px;font:400 clamp(32px,3.6vw,52px)/1.04 var(--display);letter-spacing:-.012em}
+.h3{font:400 clamp(22px,2.1vw,30px)/1.15 var(--display)}
+.label{font:600 12px/1.4 var(--sans);letter-spacing:.14em;text-transform:uppercase;color:var(--mute)}
+.p{color:var(--ink-2);max-width:62ch}
+.p + .p{margin-top:14px}
+.big{font:300 clamp(24px,2.5vw,34px)/1.3 var(--display);letter-spacing:-.005em;max-width:30ch}
+.big em{font-style:normal;color:var(--c300)}
+.list li{padding:12px 0;border-top:1px solid var(--line);color:var(--ink-2)}
+.list li:last-child{border-bottom:1px solid var(--line)}
+.list b{color:var(--ink);font-weight:600}
+.gap{margin-top:clamp(40px,5vw,72px)}
+.gap-s{margin-top:24px}
+.law{font-weight:600;color:var(--c300)}
+
+/* figures */
+.shot{margin:0}
+.shot img{width:100%;border-radius:4px;background:#111}
+.shot figcaption{margin-top:10px;font-size:14px;line-height:1.5;color:var(--mute);max-width:52ch}
+.shot figcaption b{color:var(--ink);font-weight:600}
+/* asymmetric image layouts */
+.pair{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:20px;align-items:start}
+.pair.rev{grid-template-columns:minmax(0,5fr) minmax(0,7fr)}
+.pair .lower{margin-top:clamp(0px,8vw,120px)}
+.trio{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);grid-template-rows:auto auto;gap:20px}
+.trio > :first-child{grid-row:1 / 3}
+@media (max-width:700px){.pair,.pair.rev,.trio{grid-template-columns:1fr}.trio > :first-child{grid-row:auto}.pair .lower{margin-top:0}}
+
+/* tables */
+.tscroll{overflow-x:auto}
+table{width:100%;border-collapse:collapse;font-size:15px}
+th,td{text-align:left;vertical-align:top;padding:12px 14px 12px 0;border-bottom:1px solid var(--line)}
+thead th{font:600 12px/1.4 var(--sans);letter-spacing:.14em;text-transform:uppercase;color:var(--mute)}
+tbody th{font-weight:600;color:var(--ink)}
+td{color:var(--ink-2)}
+td.go{color:var(--ink)}
+.laws td:nth-child(2){color:var(--c300);font-weight:600;white-space:nowrap}
+@media (max-width:620px){.laws td:nth-child(2){white-space:normal}}
+
+/* hero */
+.hero{padding-top:clamp(120px,15vh,170px)}
+.kicker{font:600 13px/1.4 var(--sans);letter-spacing:.16em;text-transform:uppercase;color:var(--mute)}
+.hero h1{margin-top:18px;font:300 clamp(44px,7.4vw,118px)/.98 var(--display);letter-spacing:-.025em;max-width:14ch}
+.hero .lead{margin-top:26px;font-size:clamp(18px,1.6vw,21px);line-height:1.55;color:var(--ink-2);max-width:54ch}
+.facts{display:flex;flex-wrap:wrap;gap:16px 56px;margin-top:40px}
+.facts dt{font:600 12px/1.4 var(--sans);letter-spacing:.14em;text-transform:uppercase;color:var(--mute)}
+.facts dd{margin:6px 0 0;font-size:15px}
+.hero-grid{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:clamp(24px,4vw,64px);align-items:center;min-height:calc(100svh - clamp(96px,12vh,128px) - 24px)}
+.hero{padding-top:clamp(96px,12vh,128px)}
+.hero h1{margin-top:14px;font-size:clamp(40px,min(4.6vw,8vh),84px);max-width:13ch}
+.hero .lead{margin-top:20px;font-size:clamp(16px,min(1.35vw,2.3vh),20px)}
+.facts{margin-top:28px;gap:14px 40px}
+.facts dd{font-size:14.5px}
+.hero-img{margin:0;justify-self:end}
+.hero-img img{width:auto;max-width:100%;max-height:min(calc(100svh - 150px),760px)}
+@media (max-width:860px){.hero-grid{grid-template-columns:1fr;min-height:0}.hero-img{justify-self:center;margin-top:24px}.hero-img img{max-height:70vh}}
+
+/* context */
+.stat{display:inline-block;padding:.14em .28em .1em;background:rgba(15,76,255,.4);border-radius:4px;font:300 clamp(48px,5.6vw,88px)/1 var(--display);letter-spacing:-.02em;color:var(--ink)}
+.stat span{color:var(--c300)}
+.anno{position:relative;margin:0}
+.anno img{width:100%;border-radius:4px}
+.pin{position:absolute;left:var(--x);top:var(--y);width:24px;height:24px;margin:-12px 0 0 -12px;border-radius:50%;background:var(--c500);color:#fff;display:grid;place-items:center;font:600 11px/1 var(--sans)}
+.parts{columns:2;column-gap:32px;margin-top:16px;font-size:14.5px;color:var(--ink-2)}
+.parts li{break-inside:avoid;padding:5px 0}
+.parts b{color:var(--c300);font-weight:600;margin-right:8px}
+@media (max-width:520px){.parts{columns:1}}
+
+/* insights */
+.ins li{display:grid;grid-template-columns:32px minmax(0,1fr) minmax(0,1fr);gap:20px;padding:20px 0;border-top:1px solid var(--line)}
+.ins li:last-child{border-bottom:1px solid var(--line)}
+.ins .n{font:600 13px/1.6 var(--sans);color:var(--c300)}
+.ins p{font-size:15.5px;color:var(--ink-2)}
+.ins p + p,.ins .to{color:var(--ink)}
+@media (max-width:700px){.ins li{grid-template-columns:28px 1fr;gap:6px 12px}.ins li > p{grid-column:2}}
+
+/* decisions */
+.dec{padding-top:56px;margin-top:56px;border-top:1px solid var(--line-2)}
+.dec:first-of-type{border-top:0;margin-top:40px;padding-top:0}
+.dec h3{font:400 clamp(26px,2.8vw,38px)/1.1 var(--display)}
+.dec h3 span{color:var(--c400);margin-right:14px}
+.dgrid{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(20px,4vw,56px);margin-top:24px}
+@media (max-width:760px){.dgrid{grid-template-columns:1fr}}
+.dgrid dt{font:600 12px/1.4 var(--sans);letter-spacing:.14em;text-transform:uppercase;color:var(--mute)}
+.dgrid dd{margin:6px 0 18px;font-size:15.5px;color:var(--ink-2)}
+.dgrid dd:last-child{margin-bottom:0}
+.choice{font-size:17px;color:var(--ink);line-height:1.55}
+.why{margin-top:16px;padding-top:16px;border-top:1px solid var(--line);font-size:15.5px;color:var(--ink-2)}
+.why + .why{border-top:0;padding-top:0;margin-top:10px}
+.flow{display:flex;flex-wrap:wrap;align-items:center;gap:8px 10px;margin-top:28px;font-size:14px;color:var(--ink-2)}
+.flow span{padding:8px 0;border-bottom:1px solid var(--line-2)}
+.flow span.new{color:var(--c300);border-color:var(--c400)}
+.flow i{font-style:normal;color:var(--mute)}
+.chat{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:32px;margin-top:28px}
+@media (max-width:760px){.chat{grid-template-columns:1fr}}
+.msg{max-width:90%;padding:10px 14px;border-radius:14px;font-size:15px;line-height:1.45}
+.msg+.msg{margin-top:8px}
+.msg.bot{background:#161B1A;color:var(--ink);border-bottom-left-radius:4px}
+.msg.me{margin-left:auto;background:var(--c500);color:#fff;border-bottom-right-radius:4px}
+.msg.sys{background:none;padding:4px 0;color:var(--mute);font-size:13.5px}
+
+/* prototype */
+.proto{margin-top:24px;border:1px solid var(--line);border-radius:4px;overflow:hidden;background:#000}
+.proto iframe{display:block;width:100%;aspect-ratio:16/9;border:0}
+.proto-bar{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;padding:12px 16px;border-top:1px solid var(--line);font-size:14px;color:var(--mute)}
+.proto-bar a{color:var(--ink);font-weight:600;text-decoration:none;border-bottom:1px solid var(--line-2)}
+.proto-bar a:hover{color:var(--c300);border-color:var(--c300)}
+
+/* outcome / reflection / credits */
+.cols{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:32px}
+@media (max-width:700px){.cols{grid-template-columns:1fr}}
+.cred dt{font:400 22px/1.2 var(--display);color:var(--ink)}
+.cred dd{margin:6px 0 0;color:var(--ink-2);font-size:15.5px}
+.cred div{padding:18px 0;border-top:1px solid var(--line)}
+.cred div:last-child{border-bottom:1px solid var(--line)}
+
+.more{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:20px;margin-top:28px}
+.more a{text-decoration:none}
+.more img{border-radius:4px;aspect-ratio:16/10;object-fit:cover;width:100%}
+.more h3{margin-top:12px;font:400 22px/1.2 var(--display)}
+.more a:hover h3{color:var(--c300)}
+@media (max-width:620px){.more{grid-template-columns:1fr}}
+.end{margin-top:clamp(88px,11vw,160px);padding:24px var(--m);border-top:1px solid var(--line);display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;font-size:13px;color:var(--mute)}
+.end a{text-decoration:none;color:var(--ink-2)}
+.end a:hover{color:var(--ink)}
+
+.back{display:inline-flex;align-items:center;gap:8px;min-height:44px;font:600 13px/1 var(--sans);letter-spacing:.14em;text-transform:uppercase;color:var(--mute);text-decoration:none}
+.back:hover{color:var(--ink)}
+.hero h1{margin-top:10px}
+.hero-img img{max-height:min(calc(100svh - 170px),640px)}
+.lede{font-size:clamp(17px,1.4vw,19px);line-height:1.6;color:var(--ink-2);max-width:64ch}
+.lede + .lede{margin-top:14px}
+/* friction / process items: picture beside words */
+.item{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(20px,4vw,56px);align-items:center;padding:clamp(32px,4vw,56px) 0;border-top:1px solid var(--line)}
+.item:last-child{border-bottom:1px solid var(--line)}
+.item .pic{display:flex;gap:12px;align-items:flex-start}
+.item .pic img{flex:1 1 0;min-width:0;border-radius:4px}
+.item .pic.phone{justify-content:center}
+.item .pic.phone img{flex:0 1 auto;max-width:min(100%,280px)}
+.item .pic.phones img{max-width:220px}
+.item .q{font:400 clamp(20px,1.9vw,27px)/1.3 var(--display);color:var(--ink)}
+.item .who{margin-top:12px;font:600 13px/1.4 var(--sans);letter-spacing:.06em;color:var(--c300)}
+.item .list{margin-top:18px}
+.item .wire{margin-bottom:18px;border-radius:4px;max-width:100%;opacity:.95}
+@media (max-width:760px){.item{grid-template-columns:minmax(0,1fr)}}
+/* phone screen strips */
+.strip{display:flex;gap:20px;overflow-x:auto;padding-bottom:10px;scroll-snap-type:x mandatory}
+.strip figure{flex:0 0 auto;width:clamp(150px,18vw,220px);margin:0;scroll-snap-align:start}
+.strip.fit{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));overflow:visible}
+.strip.fit figure{width:auto}
+@media (max-width:700px){.strip.fit{display:flex;overflow-x:auto}.strip.fit figure{width:160px}}
+.strip.wide figure{width:clamp(240px,40vw,560px)}
+.strip img{width:100%;border-radius:4px}
+.strip figcaption{margin-top:10px;font-size:14px;line-height:1.5;color:var(--mute)}
+.video{width:100%;border-radius:4px;background:#000;display:block}
+.pull{font:300 clamp(24px,2.6vw,36px)/1.3 var(--display);max-width:32ch}
+.pull cite{display:block;margin-top:14px;font:600 13px/1.4 var(--sans);font-style:normal;letter-spacing:.06em;color:var(--c300)}
+.btn{display:inline-flex;align-items:center;gap:10px;min-height:48px;padding:0 22px;border:1px solid var(--ink);color:var(--ink);text-decoration:none;font:600 14px/1 var(--sans);letter-spacing:.08em;text-transform:uppercase;border-radius:2px;transition:background .2s,color .2s}
+.btn:hover{background:var(--ink);color:var(--bg)}
+.grid2{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:20px}
+.grid2 img{width:100%;border-radius:4px}
+.mosaic{display:grid;grid-template-columns:minmax(0,3fr) minmax(0,2fr);gap:20px}
+.mosaic img{width:100%;height:100%;object-fit:cover;border-radius:4px}
+@media (max-width:700px){.grid2,.mosaic{grid-template-columns:minmax(0,1fr)}}
+.pano{overflow-x:auto;border-radius:4px}
+.pano img{height:clamp(220px,34vw,460px);width:auto;max-width:none;border-radius:4px}
+.hint{margin-top:10px;font-size:13px;color:var(--mute)}
+.contact{padding-top:clamp(96px,12vw,176px)}
+.contact h2{font:300 clamp(40px,6vw,92px)/1 var(--display);letter-spacing:-.02em}
+.contact h2 .q{margin-left:.07em}
+.contact ul{display:flex;flex-wrap:wrap;gap:12px 40px;margin-top:32px}
+.contact a{color:var(--ink-2);text-decoration:none;border-bottom:1px solid var(--line-2);padding-bottom:4px}
+.contact a:hover{color:var(--c300);border-color:var(--c300)}
+.no b{margin-right:0}.no .tot{color:#5C6461;font-weight:600;margin-right:10px}</style>
 </head>
 <body>
-
-  <a class="skip-link" href="#main-content">Skip to main content</a>
-  <div class="dot-grid-bg" aria-hidden="true"></div>
-
- <!-- ============ HEADER / NAV (fixed on every breakpoint) ============ -->
-  <header class="site-header" id="top">
-    <div class="nav-pill">
-
-      <a class="logo" href="index.html" aria-label="Lavanya, back to top of page">
-        <svg class="logo-icon" viewBox="0 0 32 32" aria-hidden="true" focusable="false">
-          <img src="assets/images/logo.svg" alt="hand caricature that waves at you">
-        </svg>
-        <span class="logo-text">Lavanya</span>
-      </a>
-
-      <!-- Visible inline on desktop, hidden below 1024px -->
-      <nav class="primary-nav" aria-label="Primary">
-        <ul>
-          <li><a href="index.html#ux-design">Ux Design</a></li>
-          <li><a href="index.html#creative-lab">Creative lab</a></li>
-          <li><a href="index.html#about">About me</a></li>
-          <li><a href="index.html#contact-me">Contact me</a></li>
-        </ul>
-      </nav>
-
-      <!-- Visible below 1024px, hidden on desktop -->
-      <button type="button" class="menu-toggle" id="menu-toggle" aria-expanded="false" aria-controls="mobile-menu" aria-label="Open menu">
-        <span class="hamburger-icon" aria-hidden="true">
-          <span></span><span></span><span></span>
-        </span>
-      </button>
-
+<a class="skip" href="#main">Skip to main content</a>
+<header class="top">
+  <a class="logo" href="index.html" aria-label="Lavanya Dhyani, home"><i aria-hidden="true"></i><span>Lavanya</span></a>
+  <nav aria-label="Primary"><a href="index.html#work">Work</a><a href="index.html#lab">Playground</a><a href="index.html#about">About</a><a href="index.html#contact">Contact</a></nav>
+</header>
+<main id="main">
+<section class="wrap hero" aria-labelledby="title">
+  <div class="hero-grid">
+    <div class="hero-copy">
+      <a class="back up" href="index.html#work"><span aria-hidden="true">←</span> All work</a>
+      <p class="kicker up">Soda Shake Race · Mobile game · UX/UI</p>
+      <h1 id="title" class="up">Easy to learn. Impossible to put down.</h1>
+      <dl class="facts up"><div><dt>Role</dt><dd>UX/UI Design, Research, Prototype, Illustration</dd></div><div><dt>Duration</dt><dd>15 Days</dd></div><div><dt>Team</dt><dd>Solo</dd></div></dl>
     </div>
-  </header>
-
-  <!-- ============ MOBILE / TABLET SLIDE-IN MENU ============ -->
-  <div class="mobile-menu" id="mobile-menu" role="dialog" aria-modal="true" aria-label="Site navigation" aria-hidden="true">
-    <div class="mobile-menu-inner">
-      <div class="mobile-menu-header">
-        <a class="logo logo--light" href="index.html" aria-label="Lavanya, back to home page">
-          <svg class="logo-icon" viewBox="0 0 32 32" aria-hidden="true" focusable="false">
-             <img src="assets/images/logo.svg" alt="hand caricature that waves at you">
-          </svg>
-          <span class="logo-text">Lavanya</span>
-        </a>
-        <button type="button" class="menu-close" id="menu-close" aria-label="Close menu">
-          <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
-            <path d="M5 5L19 19M19 5L5 19" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
-          </svg>
-        </button>
-      </div>
-
-      <nav aria-label="Mobile">
-        <ul class="mobile-nav-list">
-          <li><a href="index.html#ux-design">Ux Design</a></li>
-          <li><a href="index.html#creative-lab">Creative lab</a></li>
-          <li><a href="index.html#about">About me</a></li>
-          <li><a href="index.html#contact-me">Contact me</a></li>
-        </ul>
-      </nav>
-    </div>
+    <figure class="hero-img up"><img src="assets/images/SodaShake/SodaShakeHero%20image.png" alt="Soda Shake Race on a phone mockup with three soda cans behind it" width="605" height="703"></figure>
   </div>
-
-  <main id="main-content">
-
-    <!-- ===== HERO ===== -->
-    <section class="cs-hero">
-   
-
-      <div class="cs-hero-inner">
-
-        <div class="cs-hero-text">
-          <a class="cs-back" href="index.html" aria-label="Back to portfolio">
-            <svg width="14" height="14" viewBox="0 0 14 14" aria-hidden="true" focusable="false" fill="none">
-              <path d="M9 2L4 7l5 5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
-            </svg>
-            Back
-          </a>
-          <h1 class="hero-reveal">Easy to learn. Impossible to put down.</h1>
-          <ul class="cs-meta-list">
-            <li><span class="meta-label-case">Role:</span> Ux/UI Design, Research, Prototype, Illustration</li>
-            <li><span class="meta-label-case">Duration:</span> 15 Days</li>
-            <li><span class="meta-label-case">Team:</span> Solo</li>
-          </ul>
-        </div>
-
-        <!-- Replace placeholder with your phone mockup PNG (transparent bg) -->
-        <div class="cs-hero-img-wrap">
-          <img src="./assets/images/SodaShake/SodaShakeHero image.png" alt="Soda Shake race game shown on a phone Mock up with 3 soda cans behind the phone" loading="eager">
-        </div>
-
-      </div>
-    </section>
-
-    <!-- ===== CURRENT AUTO UPDATE FEATURE FLOW ===== -->
-    <section class="cs-section" aria-labelledby="flow-heading">
-      <div class="cs-inner">
-        <h2 id="flow-heading">Project Background</h2>
-        <p class="cs-desc">Soda Shake Race is a casual, group-based mobile game where players compete by rapidly shaking/tapping to fizz up a soda can and achieve the highest score.
-
-The project focused on designing an experience that is instantly understandable, socially engaging, and highly replay-able.
-<br>The low fidelity flows designed by the client had a lot of gaps that were identified: </p>
-        
-
-
-
-        <!-- Horizontal scrollable row of phone screenshots -->
-        <div class="cs-flow-row" role="list" aria-label="Current Samsung update flow screenshots">
-          <figure class="cs-flow-item" role="listitem">
-            <img src="./assets/images//SodaShake/soda shake 1.png" alt="1. User uses the device" loading="lazy">
-            <figcaption>The vibe of the game isn't reflected from the first screen.</figcaption>
-          </figure>
-          <figure class="cs-flow-item" role="listitem">
-            <img src="./assets/images/SodaShake/soda shake 2.png" alt="Step 2: Update pop-up which appears unexpectedly" loading="lazy">
-            <figcaption>Its unclear how to proceed.</figcaption>
-          </figure>
-          <figure class="cs-flow-item" role="listitem">
-            <img src="./assets/images/SodaShake/soda shake 3.png" alt="Step 3: No cancel or reschedule option available" loading="lazy">
-            <figcaption>The settings are not easily accessible.</figcaption>
-          </figure>
-           <figure class="cs-flow-item" role="listitem">
-            <img src="./assets/images/SodaShake/soda shake 4.png" alt="Step 4: Forced restart required" loading="lazy">
-            <figcaption>There is no sense of accomplishment after the game is over.</figcaption>
-          </figure>
-          
-        </div>
-      </div>
-    </section>
-
-    <! User research== > 
-
-    <section class="friction-section">
-
-    <h2>Where is the friction?</h2>
-
-    <p class="friction-intro">
-        After interviewing some users and also doing some secondary research,
-        there were some friction points users that came up.
-    </p>
-
-    <!-- Keith Persona -->
-    <div class="friction-item">
-
-        <div class="friction-images">
-            <img src="assets/images/SodaShake/Aaron (1).PNG" alt="illustration of a woman trying to book a taxi through app but accidentally clicking auto-update button instead">
-            
-        </div>
-
-        <div class="friction-divider">
-            <div class="friction-dot"></div>
-        </div>
-
-        <div class="friction-content">
-
-            <blockquote class="Friction-quote">
-                "I love party games, but if I spend more time figuring out how to play than actually playing,
-                I lose interest pretty quickly."
-            </blockquote>
-
-            <p class="person-info">
-                -Keith, 19 years old, Design Student
-            </p>
-
-            <ul>
-                <li>Players want to start playing immediately with little to no onboarding.</li>
-                <li>Players expect rewarding visual feedback and satisfying interactions.</li>
-                <li> Clear score tracking and progression encourage repeat play and friendly competition.</li>
-            </ul>
-
-
-        </div>
-
-    </div>
-
-    <!-- Preesha Persona -->
-    <div class="friction-item">
-
-        <div class="friction-images">
-            <img src="assets/images/SodaShake/Presha.PNG" alt="Illustration of a guy confused about what the update is for and what it will change in his phone">
-            
-        </div>
-
-        <div class="friction-divider">
-            <div class="friction-dot"></div>
-        </div>
-
-        <div class="friction-content">
-
-            <blockquote class="Friction-quote">
-                "When friends come over, I want a game we can jump into immediately. If I have to explain rules for five minutes or ask everyone to buy the game, 
-                we usually just give up and do something else."
-            </blockquote>
-
-            <p class="person-info">
-                Preesha, 24 years old, Young Professional
-            </p>
-
-            <ul>
-                <li>Many multiplayer games require multiple purchases or installations.</li>
-                <li>Complex rules create friction for non-gamers and casual players.</li>
-                <li>Complex rules create friction for non-gamers and casual players.</li>
-            </ul>
-
-        </div>
-
-    </div>
-
-    <!-- Martin Persona -->
-    <div class="friction-item">
-
-        <div class="friction-images">
-            <img src="assets/images/SodaShake/Martin.PNG"  alt="Illustration of a person frustrated with frequent update pop-ups">
-           
-        </div>
-
-        <div class="friction-divider">
-            <div class="friction-dot"></div>
-        </div>
-
-        <div class="friction-content">
-
-            <blockquote class="Friction-quote">
-                "Sometimes I only have ten minutes between classes or during my commute. 
-                If a game takes too long to start or explain, I won't bother opening it."
-            </blockquote>
-
-            <p class="person-info">
-                Martin, 22 years old, Student
-            </p>
-
-            <ul>
-                <li>Lengthy tutorials create barriers to quick engagement.</li>
-                <li>Players want meaningful gameplay in short sessions.</li>
-                <li>Fast restart loops increase replay-ability and retention.</li>
-            </ul>
-
-        </div>
-
-    </div>
-
 </section>
-    
-    <!-- ===== USER GOALS / BUSINESS GOALS ===== -->
-    <section class="cs-section" aria-labelledby="goals-heading">
-      <div class="cs-inner">
-        <div class="cs-goals-grid">
-          <div>
-            <h2 id="goals-heading">User Goals</h2>
-            <p>We need to make players feel included, excited, and immediately ready to play.</p>
-            <ul class="cs-goal-list">
-              <li>Start playing within seconds without lengthy tutorials.</li>
-              <li>Enjoy satisfying interactions and playful visual feedback.</li>
-              <li>Play with friends regardless of gaming experience.</li>
-              <li>Experience low cognitive load and simple gameplay.</li>
-              <li> Feel motivated to replay through competition and score tracking. </li>
-              </li>
-
-            </ul>
-          </div>
-          <div>
-            <h2>Business Goals</h2>
-            <p>Soda Shake Race needs to attract players quickly and encourage repeat sessions.</p>
-            <ul class="cs-goal-list">
-              <li>Reduce onboarding friction and time-to-first-game.</li>
-              <li>Increase replayability through short gameplay loops.</li>
-              <li>Improve player retention through rewarding feedback systems.</li>
-              <li>Create a memorable experience that players want to return to.</li>
-            </ul>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- ===== DESIGN PROCESS ===== -->
-    <section class="friction-section">
-
-    <h2>Design Process</h2>
-
-    <p class="friction-intro">
-        After identifying the friction points, I started to ideate and create a prototype for the redesign of the auto-update feature. Through the process, I focused on making the update flow more transparent, giving users autonomy, and easing them into the update screen.
-    </p>
-
-    <!-- Home Screen -->
-    <div class="friction-item">
-
-        <div class="friction-images">
-            <img src="assets/images/SodaShake/HomeScreen Mokcup.png" alt="Home screen mockup showing a vending machine with a settings button and a leaderboard button.">
-            
-        </div>
-
-        <div class="friction-divider">
-            <div class="friction-dot"></div>
-        </div>
-
-        <div class="friction-content">
-           <div class="friction-images">
-            <img  class="wireframe-image" src="assets/images/SodaShake/Rough wireframe 1.png" alt="Home screen rough wireframe showing a vending machine with a settings button and a leaderboard button.">
-            
-        </div>
-
-
-            <blockquote class="Friction-quote">
-                Main Home Screen 
-            </blockquote>
-            <ul>
-                <li>The Initial Home screen had a settings button that felt too clunky, so I used a icon button instead alongside a leaderboard icon. This way all major information is easily accessible. </li>
-                <li>For the visual I explored different variations and settled on a Vending machine taking up the majority of the screen.</li>
-                <li>Circle Play was a multiplayer mode that was still in development. The aim of this project was to ideate the basic gameplay mechanics.</li>
-            </ul>
-
-        </div>
-
-    </div>
-
-    <!-- Game Play Screen -->
-    <div class="friction-item">
-
-        <div class="friction-images">
-            <img src="assets/images/SodaShake/GameScreenMockup.png" alt="Game play screen mockup">
-             <img src="assets/images/SodaShake/GameScreenMockup2.2.png" alt="Game play screen mockup with a bubble bar and a score counter">
-             
-        </div>
-
-        <div class="friction-divider">
-            <div class="friction-dot"></div>
-        </div>
-
-        <div class="friction-content">
-          <img  class="wireframe-image" src="assets/images/SodaShake/GameScreenWireframe.png" alt="Game play screen rough wireframe showing a can in center and a bubble bar.">
-
-            <blockquote class="Friction-quote">
-               Game Play Screen
-            </blockquote>
-             <ul>
-                <li>I kept the game play screen simple.</li>
-                <li>There was also an inclination to avoid any tutorials and keep the onboarding very self explanatory. </li>
-                <li> As the player taps the can, the game starts instantly. 
-                  Bubbles rise through a progress bar while visual feedback rewards every interaction, 
-                  making the mechanic feel satisfying and responsive.</li>
-              </ul>
-
-        </div>
-
-    </div>
-
-    <!-- Game Over -->
-    <div class="friction-item">
-
-        <div class="friction-images">
-          <img src="assets/images/SodaShake/GameScreenMockup3.png" alt="Bubbles filling up the Screen to transition into the Game over Screen">
-            <img src="assets/images/SodaShake/GameScreenMockup4.png" alt="Game Over screen with a Crushed Can and a score counter">
-           
-        </div>
-
-        <div class="friction-divider">
-            <div class="friction-dot"></div>
-        </div>
-
-        <div class="friction-content">
-          <img  class="wireframe-image" src="assets/images/SodaShake/GameOverWireframe.png" alt="Game over screen rough wireframe showing a crushed can and a score counter.">
-          <blockquote class="Friction-quote">
-               Game Over Screen
-            </blockquote>
-
-            <ul>
-                <li>Once the progress bar is full, the game ends and entire screen is overed with bubbles to transition to the Game over Screen</li>
-                <li> The game Over screen includes a summary of the player's performance and options to restart or exit. I also kept the visual of a crushed can consistent with the low fidelity prototype provided by the client.</li>
-                
-            </ul>
-
-        </div>
-
-    </div>
-    
-    <!-- POINT 4 -->
-    <div class="friction-item">
-
-        <div class="friction-images">
-            <img src="assets/images/SodaShake/GameScreenMockup5.png" alt="Mock up of Leader board screen showing a list of players and their scores">
-            <img src="assets/images/SodaShake/GameScreenMockup6.png" alt="mock up of Leader board screen showing a list of players and their scores, highlighting the top 3 players with a gold, silver and bronze medal">
-           
-        </div>
-
-        <div class="friction-divider">
-            <div class="friction-dot"></div>
-        </div>
-        
-        <div class="friction-content">
-          <img  class="wireframe-image" src="assets/images/SodaShake/Leaderboard Wireframe.png" alt="Leaderboard screen rough wireframe showing a list of players and their scores.">
-          <blockquote class="Friction-quote">
-             Leaderboard Screen
-            </blockquote>
-
-            <ul>
-                <li>Initially, I kept the leader board design similar to casual games that are popular among the target audience. </li>
-                <li> However, Since the game doesn't have complicated mechanics, I wanted to aim to reach a sense of achievement for the players by Highlight the first three top winners of the Leaderboard.</li>
-                
-            </ul>
-
-        </div>
-
-    </div>
-       
-    <!-- POINT 5 -->
-    <div class="friction-item">
-
-        <div class="friction-images">
-            <img src="assets/images/SodaShake/GameScreenMockup7.png" alt="Mock up of Leader board screen showing a list of players and their scores">
-            <img src="assets/images/SodaShake/GameScreenMockup8.png" alt="mock up of Leader board screen showing a list of players and their scores, highlighting the top 3 players with a gold, silver and bronze medal">
-           
-        </div>
-
-        <div class="friction-divider">
-            <div class="friction-dot"></div>
-        </div>
-        
-        <div class="friction-content">
-          <img  class="wireframe-image" src="assets/images/SodaShake/Settings Wire Frames.png" alt="Settings screen rough wireframe showing the available options for the user.">
-          <blockquote class="Friction-quote">
-             Settings Screen
-            </blockquote>
-
-            <ul>
-                <li>One of the two versions of the Settings page was designed to mimic a vending machine. However, this approach didn't help in highlighting the focal point. </li>
-                <li> The other version focused on a clean, minimal design that prioritized the available options for the user. This way even people with color/minimal visual disabilities can easily differentiate between the selected can and non-selected cans.</li>
-                
-            </ul>
-
-        </div>
-
-    </div>
-
-      
-</section>
-
-    <!-- ===== USABILITY TESTING ===== -->
-    <section class="cs-section" aria-labelledby="usability-heading">
-      <div class="cs-inner">
-        <h2 id="usability-heading">Usability testing</h2>
-        <p class="cs-desc">I showed these prototypes to potential players ranging from regular gamers to people who rarely play mobile games. The goal was to understand whether players could start playing quickly without 
-          additional explanation and whether the feedback system felt rewarding. </p>
-
-        <blockquote class="cs-pull-quote">
-          <p>I liked that I could understand what to do immediately without anyone explaining the game to me. The bubbles and illustrations made it feel satisfying as I progressed through the game.</p>
-          <cite>— Usability test participant</cite>
-        </blockquote>
-
-        <p class="cs-desc">Participants understood the core gameplay mechanic within the first ten seconds of interaction. One participant suggested introducing a short visual countdown before the game begins to better prepare players for the race.</p>
-      </div>
-    </section>
-
-    <!-- ===== FINAL DESIGN ===== -->
-    <section class="final-des-section" aria-labelledby="final-heading">
-      <div class="finaldes-inner">
-        <h2 id="final-heading">Final Design</h2>
- 
-
-     <!-- Final screen grid (phone mockups) -->
-      <div class="soda-shake-finals-row">
-
-
-    <div class=final-img-container">
-      <img src="assets/images/SodaShake/HomeScreen Mokcup.png" class="soda-final-img"> 
-      <figcaption class="final-img-text"> 1.Home screen</figcaption>  
-    </div>
-
-    <div class=final-img-container">
-      <img src="assets/images/SodaShake/GameScreenMockup.png" class="soda-final-img"> 
-      <figcaption class="final-img-text"> 2.Game screen </figcaption> 
-    </div>
-
-    <div class=final-img-container">
-     <img src="assets/images/SodaShake/GameScreenMockup1.2.png" class="soda-final-img">
-      <figcaption class="final-img-text"> 3.Timer before game play </figcaption> 
-    </div>
-   <div class=final-img-container">
-    <img src="assets/images/SodaShake/GameScreenMockup2.png" class="soda-final-img">
-      <figcaption class="final-img-text"> 4.Game play </figcaption> 
-    </div>
-
-     <div class=final-img-container">
-    <img src="assets/images/SodaShake/GameScreenMockup3.png" class="soda-final-img"> 
-     <figcaption class="final-img-text"> 5.Transition </figcaption> 
-    </div>
-
-    <div class=final-img-container">
-    <img src="assets/images/SodaShake/GameScreenMockup4.png" class="soda-final-img">
-     <figcaption class="final-img-text"> 6.Game over </figcaption> 
-    </div>
-
-     <div class=final-img-container">
-    <img src="assets/images/SodaShake/GameScreenMockup6.png" class="soda-final-img">
-     <figcaption class="final-img-text"> 7.LeaderBoard</figcaption>
-     </div>
-
-    <div class=final-img-container">
-    <img src="assets/images/SodaShake/GameScreenMockup8.png" class="soda-final-img">
-     <figcaption class="final-img-text"> 8.Settings </figcaption>
-     </div>
-    
-        
-   </div>
-
-    <!-- ===== IMPACT & REFLECTIONS ===== -->
-    <section class="cs-section" aria-labelledby="impact-heading">
-      <div class="cs-inner">
-        <div class="cs-two-col">
-          <div>
-            <h2 id="impact-heading">Impact</h2>
-            <ul class="cs-bullet-list">
-              <li>A <b>simple interaction mechanic </b> makes the game immediately understandable to new players.</li>
-              <li><b>Clear visual feedback </b> helps players stay engaged during fast-paced rounds.</li>
-              <li>Short match durations make the game <b>suitable for casual, pick-up-and-play sessions. </b></li>
-            </ul>
-          </div>
-          <div>
-            <h2>Reflections</h2>
-            <p>This project taught me that simplicity is often much harder to design than complexity. Creating an experience around a single core interaction meant every element—from feedback and pacing to visual clarity—had to work together to keep players engaged. 
-              It reinforced the importance of reducing cognitive load and designing for moments of excitement, competition, and shared experiences rather than feature quantity.</p>
-            
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- ===== Next steps ===== -->
-    <section class="cs-section" aria-labelledby="research-heading">
-      <div class="cs-inner">
-        <h2 id="research-heading">Next Steps</h2>
-      <ul> 
-              <li>Explore multiplayer circle-play dynamics to strengthen the feeling of playing with friends in real time rather than alongside them. 
-                Future iterations would investigate shared feedback systems, synchronized moments, and social cues that enhance the sense of co-presence during gameplay. </li>
-              <li> Further develop the micro-interaction animations to make actions feel more responsive, satisfying, and rewarding, reinforcing the playful nature of the experience.</li>
-      </ul>
-            
-    </section>
-     <!-- ===== other projects ===== -->
-        <section class="my-other-projects" aria-labelledby="research-heading">
-      <div class="other-projects">
-        <h2 id="research-heading">Other projects</h2>
-        <div class="other-proj-img-container">
-
-        <div class="projects-thumbnails"> 
-          <a href=Samsung.html class="other-proj-link">
-           <img src="assets/images/samsung-thumnail.png" class="other-proj-img" alt="soda shake race thumbnail"> </a>
-              <figcaption> <a href=Samsung.html class="other-proj-link"> Samsung</a>
-              </figcaption> 
-        </div>
-        
-         <div class="projects-thumbnails"> <a href=Boroline.html class="other-proj-link">
-           <img src="assets/images/boroline-thumnail.png" class="other-proj-img" alt="soda shake race thumbnail"></a>
-             <figcaption> <a href=Boroline.html class="other-proj-link">Boroline </a></figcaption>
-           </div>
-      </div>
-      
-            
-    </section>
-     <!-- ============ Contact info ============ -->
-     <section class="contact-me" id="contact-me">
-      <div class="contact-heading"> <h2> Enjoyed my work? Let's chat.</h2>
-  <div class="contact-icons"></div> 
-  </div> 
-  <div class="contact-list">
-   <ul class="contact information"> 
-    <li class="contact-list"> <img class="contact-icons" src="assets\images\email-svgrepo-com.svg" alt="email icon"> <a href="mailto:lavanyadhyani30@gmail.com" class="contact-links" target="_blank">lavanyadhyani30@gmail.com </a></li> 
-    <li class="contact-list"> <img class="contact-icons" src="assets\images\instagram-svgrepo-com.svg" alt="instagram logo icon"> <a href="https://www.instagram.com/turtle_sambar?utm_source=ig_web_button_share_sheet&igsh=ZDNlZDc0MzIxNw==" class="contact-links" target="_blank">turtle_sambar</a></li> 
-    <li class="contact-list"> <img class="contact-icons" src="assets\images\linkedin-svgrepo-com.svg" alt="Linkedin logo icon"> <a href="https://www.linkedin.com/in/lavanya-dhyani-18b6351b6/" class="contact-links" target="_blank">Lavanya Dhyani</a></li> 
-   </ul>
+<section class="wrap sec" aria-labelledby="h-bg">
+  <div class="row">
+    <div class="side"><div class="stick"><p class="no up"><b>01</b><span class="tot">/08</span>Background</p><h2 class="h2 up" id="h-bg">Project Background</h2></div></div>
+    <div>
+  <p class="lede up">Soda Shake Race is a casual, group-based mobile game where players compete by rapidly shaking/tapping to fizz up a soda can and achieve the highest score.</p>
+  <p class="lede up">The project focused on designing an experience that is instantly understandable, socially engaging, and highly replay-able.</p>
+  <p class="lede up">The low fidelity flows designed by the client had a lot of gaps that were identified:</p>
+  <div class="strip up gap-s">
+    <figure><img src="assets/images/SodaShake/soda%20shake%201.png" alt="Client's low-fidelity home screen" width="393" height="705" loading="lazy"><figcaption>The vibe of the game isn't reflected from the first screen.</figcaption></figure>
+    <figure><img src="assets/images/SodaShake/soda%20shake%202.png" alt="Client's low-fidelity game screen" width="393" height="705" loading="lazy"><figcaption>Its unclear how to proceed.</figcaption></figure>
+    <figure><img src="assets/images/SodaShake/soda%20shake%203.png" alt="Client's low-fidelity settings screen" width="393" height="705" loading="lazy"><figcaption>The settings are not easily accessible.</figcaption></figure>
+    <figure><img src="assets/images/SodaShake/soda%20shake%204.png" alt="Client's low-fidelity game over screen" width="393" height="705" loading="lazy"><figcaption>There is no sense of accomplishment after the game is over.</figcaption></figure>
+  </div></div>
   </div>
-     <a href="https://forms.gle/J1qHpNPvdezKKwYs8" target="_blank">
-     <button class="body-button"> Contact form
-  </button> </a>
- </section>
-
-   <p class="copyright"> The website and its work are properties of Lavanya Dhyani, 2026 &copy;</p>
-
-  </main>
-
-  <button id="backToTop" aria-label="Go to top">
-    ↑
-</button>
-
-  <script src="../js/script.js"></script>
-  <script src="../js/slow-scroll.js"></script>
+</section>
+<section class="wrap sec" aria-labelledby="h-fr">
+  <div class="row">
+    <div class="side"><div class="stick"><p class="no up"><b>02</b><span class="tot">/08</span>Research</p><h2 class="h2 up" id="h-fr">Where is the friction?</h2></div></div>
+    <div>
+  <p class="lede up">After interviewing some users and also doing some secondary research, there were some friction points users that came up.</p></div>
+  </div>
+</section>
+<section class="wrap" style="margin-top:clamp(32px,4vw,56px)"><div class="item up"><div class="pic "><img src="assets/images/SodaShake/Aaron%20%281%29.PNG" alt="Illustrated portrait of Keith" width="2048" height="2048" loading="lazy"></div><div><p class="q">"I love party games, but if I spend more time figuring out how to play than actually playing, I lose interest pretty quickly."</p><p class="who">Keith, 19 years old, Design Student</p><ul class="list"><li>Players want to start playing immediately with little to no onboarding.</li><li>Players expect rewarding visual feedback and satisfying interactions.</li><li>Clear score tracking and progression encourage repeat play and friendly competition.</li></ul></div></div><div class="item up"><div class="pic "><img src="assets/images/SodaShake/Presha.PNG" alt="Illustrated portrait of Preesha" width="2048" height="2051" loading="lazy"></div><div><p class="q">"When friends come over, I want a game we can jump into immediately. If I have to explain rules for five minutes or ask everyone to buy the game, we usually just give up and do something else."</p><p class="who">Preesha, 24 years old, Young Professional</p><ul class="list"><li>Many multiplayer games require multiple purchases or installations.</li><li>Complex rules create friction for non-gamers and casual players.</li></ul></div></div><div class="item up"><div class="pic "><img src="assets/images/SodaShake/Martin.PNG" alt="Illustrated portrait of Martin" width="2048" height="2056" loading="lazy"></div><div><p class="q">"Sometimes I only have ten minutes between classes or during my commute. If a game takes too long to start or explain, I won't bother opening it."</p><p class="who">Martin, 22 years old, Student</p><ul class="list"><li>Lengthy tutorials create barriers to quick engagement.</li><li>Players want meaningful gameplay in short sessions.</li><li>Fast restart loops increase replay-ability and retention.</li></ul></div></div></section>
+<section class="wrap sec" aria-labelledby="h-goals">
+  <div class="row">
+    <div class="side"><div class="stick"><p class="no up"><b>03</b><span class="tot">/08</span>Goals</p><h2 class="h2 up" id="h-goals">User Goals</h2></div></div>
+    <div>
+  <div class="cols">
+    <div class="up"><p class="p">We need to make players feel included, excited, and immediately ready to play.</p>
+      <div class="gap-s"><ul class="list"><li>Start playing within seconds without lengthy tutorials.</li><li>Enjoy satisfying interactions and playful visual feedback.</li><li>Play with friends regardless of gaming experience.</li><li>Experience low cognitive load and simple gameplay.</li><li>Feel motivated to replay through competition and score tracking.</li></ul></div></div>
+    <div class="up"><h3 class="h3">Business Goals</h3><p class="p gap-s">Soda Shake Race needs to attract players quickly and encourage repeat sessions.</p>
+      <div class="gap-s"><ul class="list"><li>Reduce onboarding friction and time-to-first-game.</li><li>Increase replayability through short gameplay loops.</li><li>Improve player retention through rewarding feedback systems.</li><li>Create a memorable experience that players want to return to.</li></ul></div></div>
+  </div></div>
+  </div>
+</section>
+<section class="wrap sec" aria-labelledby="h-proc">
+  <div class="row">
+    <div class="side"><div class="stick"><p class="no up"><b>04</b><span class="tot">/08</span>Design process</p><h2 class="h2 up" id="h-proc">Design Process</h2></div></div>
+    <div>
+  <p class="lede up">After identifying the friction points, I started to ideate and create a prototype for the redesign of the auto-update feature. Through the process, I focused on making the update flow more transparent, giving users autonomy, and easing them into the update screen.</p></div>
+  </div>
+</section>
+<section class="wrap" style="margin-top:clamp(32px,4vw,56px)"><div class="item up"><div class="pic phone"><img src="assets/images/SodaShake/HomeScreen%20Mokcup.png" alt="Home screen mockup with a vending machine, a settings button and a leaderboard button" width="1080" height="1920" loading="lazy"></div><div><img class="wire" src="assets/images/SodaShake/Rough%20wireframe%201.png" alt="Rough wireframes of the home screen" width="1440" height="685" loading="lazy"><p class="q">Main Home Screen</p><ul class="list"><li>The Initial Home screen had a settings button that felt too clunky, so I used a icon button instead alongside a leaderboard icon. This way all major information is easily accessible.</li><li>For the visual I explored different variations and settled on a Vending machine taking up the majority of the screen.</li><li>Circle Play was a multiplayer mode that was still in development. The aim of this project was to ideate the basic gameplay mechanics.</li></ul></div></div><div class="item up"><div class="pic phones"><img src="assets/images/SodaShake/GameScreenMockup.png" alt="Game play screen mockup" width="1080" height="1920" loading="lazy"><img src="assets/images/SodaShake/GameScreenMockup2.2.png" alt="Game play screen with a bubble bar and a score counter" width="1080" height="1920" loading="lazy"></div><div><img class="wire" src="assets/images/SodaShake/GameScreenWireframe.png" alt="Rough wireframe of the game screen with a can in the centre and a bubble bar" width="1440" height="685" loading="lazy"><p class="q">Game Play Screen</p><ul class="list"><li>I kept the game play screen simple.</li><li>There was also an inclination to avoid any tutorials and keep the onboarding very self explanatory.</li><li>As the player taps the can, the game starts instantly. Bubbles rise through a progress bar while visual feedback rewards every interaction, making the mechanic feel satisfying and responsive.</li></ul></div></div><div class="item up"><div class="pic phones"><img src="assets/images/SodaShake/GameScreenMockup3.png" alt="Bubbles filling the screen to transition to game over" width="1080" height="1920" loading="lazy"><img src="assets/images/SodaShake/GameScreenMockup4.png" alt="Game over screen with a crushed can and a score" width="1080" height="1920" loading="lazy"></div><div><img class="wire" src="assets/images/SodaShake/GameOverWireframe.png" alt="Rough wireframe of the game over screen" width="1440" height="685" loading="lazy"><p class="q">Game Over Screen</p><ul class="list"><li>Once the progress bar is full, the game ends and entire screen is overed with bubbles to transition to the Game over Screen</li><li>The game Over screen includes a summary of the player's performance and options to restart or exit. I also kept the visual of a crushed can consistent with the low fidelity prototype provided by the client.</li></ul></div></div><div class="item up"><div class="pic phones"><img src="assets/images/SodaShake/GameScreenMockup5.png" alt="First leaderboard design with a list of players and scores" width="1080" height="1920" loading="lazy"><img src="assets/images/SodaShake/GameScreenMockup6.png" alt="Leaderboard highlighting the top three players with gold, silver and bronze" width="1080" height="1920" loading="lazy"></div><div><img class="wire" src="assets/images/SodaShake/Leaderboard%20Wireframe.png" alt="Rough wireframes of the leaderboard" width="1440" height="685" loading="lazy"><p class="q">Leaderboard Screen</p><ul class="list"><li>Initially, I kept the leader board design similar to casual games that are popular among the target audience.</li><li>However, Since the game doesn't have complicated mechanics, I wanted to aim to reach a sense of achievement for the players by Highlight the first three top winners of the Leaderboard.</li></ul></div></div><div class="item up"><div class="pic phones"><img src="assets/images/SodaShake/GameScreenMockup7.png" alt="Settings designed as a vending machine" width="1080" height="1920" loading="lazy"><img src="assets/images/SodaShake/GameScreenMockup8.png" alt="Clean, minimal settings screen" width="1080" height="1920" loading="lazy"></div><div><img class="wire" src="assets/images/SodaShake/Settings%20Wire%20Frames.png" alt="Rough wireframes of the settings screen" width="1440" height="685" loading="lazy"><p class="q">Settings Screen</p><ul class="list"><li>One of the two versions of the Settings page was designed to mimic a vending machine. However, this approach didn't help in highlighting the focal point.</li><li>The other version focused on a clean, minimal design that prioritized the available options for the user. This way even people with color/minimal visual disabilities can easily differentiate between the selected can and non-selected cans.</li></ul></div></div></section>
+<section class="wrap sec" aria-labelledby="h-test">
+  <div class="row">
+    <div class="side"><div class="stick"><p class="no up"><b>05</b><span class="tot">/08</span>Testing</p><h2 class="h2 up" id="h-test">Usability testing</h2></div></div>
+    <div>
+  <p class="lede up">I showed these prototypes to potential players ranging from regular gamers to people who rarely play mobile games. The goal was to understand whether players could start playing quickly without additional explanation and whether the feedback system felt rewarding.</p>
+  <blockquote class="pull up gap">I liked that I could understand what to do immediately without anyone explaining the game to me. The bubbles and illustrations made it feel satisfying as I progressed through the game.<cite>Usability test participant</cite></blockquote>
+  <p class="lede up gap">Participants understood the core gameplay mechanic within the first ten seconds of interaction. One participant suggested introducing a short visual countdown before the game begins to better prepare players for the race.</p></div>
+  </div>
+</section>
+<section class="wrap sec" aria-labelledby="h-final">
+  <div class="row">
+    <div class="side"><div class="stick"><p class="no up"><b>06</b><span class="tot">/08</span>Final design</p><h2 class="h2 up" id="h-final">Final Design</h2></div></div>
+    <div><p class="hint up">Scroll sideways to see all eight screens.</p><div class="strip up gap-s"><figure><img src="assets/images/SodaShake/HomeScreen%20Mokcup.png" alt="Home screen screen" width="1080" height="1920" loading="lazy"><figcaption>1. Home screen</figcaption></figure><figure><img src="assets/images/SodaShake/GameScreenMockup.png" alt="Game screen screen" width="1080" height="1920" loading="lazy"><figcaption>2. Game screen</figcaption></figure><figure><img src="assets/images/SodaShake/GameScreenMockup1.2.png" alt="Timer before game play screen" width="1080" height="1920" loading="lazy"><figcaption>3. Timer before game play</figcaption></figure><figure><img src="assets/images/SodaShake/GameScreenMockup2.png" alt="Game play screen" width="1080" height="1920" loading="lazy"><figcaption>4. Game play</figcaption></figure><figure><img src="assets/images/SodaShake/GameScreenMockup3.png" alt="Transition screen" width="1080" height="1920" loading="lazy"><figcaption>5. Transition</figcaption></figure><figure><img src="assets/images/SodaShake/GameScreenMockup4.png" alt="Game over screen" width="1080" height="1920" loading="lazy"><figcaption>6. Game over</figcaption></figure><figure><img src="assets/images/SodaShake/GameScreenMockup6.png" alt="Leaderboard screen" width="1080" height="1920" loading="lazy"><figcaption>7. Leaderboard</figcaption></figure><figure><img src="assets/images/SodaShake/GameScreenMockup8.png" alt="Settings screen" width="1080" height="1920" loading="lazy"><figcaption>8. Settings</figcaption></figure></div></div>
+  </div>
+</section>
+<section class="wrap sec" aria-labelledby="h-out">
+  <div class="row">
+    <div class="side"><div class="stick"><p class="no up"><b>07</b><span class="tot">/08</span>Outcome</p><h2 class="h2 up" id="h-out">Impact</h2></div></div>
+    <div>
+  <div class="cols">
+    <div class="up"><ul class="list"><li>A <b>simple interaction mechanic</b> makes the game immediately understandable to new players.</li><li><b>Clear visual feedback</b> helps players stay engaged during fast-paced rounds.</li><li>Short match durations make the game <b>suitable for casual, pick-up-and-play sessions.</b></li></ul></div>
+    <div class="up"><h3 class="h3">Reflections</h3><p class="p gap-s">This project taught me that simplicity is often much harder to design than complexity. Creating an experience around a single core interaction meant every element, from feedback and pacing to visual clarity, had to work together to keep players engaged. It reinforced the importance of reducing cognitive load and designing for moments of excitement, competition, and shared experiences rather than feature quantity.</p></div>
+  </div></div>
+  </div>
+</section>
+<section class="wrap sec" aria-labelledby="h-next">
+  <div class="row">
+    <div class="side"><div class="stick"><p class="no up"><b>08</b><span class="tot">/08</span>Next steps</p><h2 class="h2 up" id="h-next">Next Steps</h2></div></div>
+    <div><ul class="list up"><li>Explore multiplayer circle-play dynamics to strengthen the feeling of playing with friends in real time rather than alongside them. Future iterations would investigate shared feedback systems, synchronized moments, and social cues that enhance the sense of co-presence during gameplay.</li><li>Further develop the micro-interaction animations to make actions feel more responsive, satisfying, and rewarding, reinforcing the playful nature of the experience.</li></ul></div>
+  </div>
+</section>
+<section class="wrap sec" aria-labelledby="h-more">
+  <p class="no"><b>→</b><span id="h-more">Other projects</span></p>
+  <div class="more"><a href="Samsung.html"><img src="assets/samsung.webp" alt="" loading="lazy"><h3>Samsung</h3></a>
+<a href="Boroline.html"><img src="assets/boroline.webp" alt="" loading="lazy"><h3>Boroline</h3></a></div>
+</section>
+<section class="wrap contact" aria-labelledby="h-contact">
+  <h2 id="h-contact">Enjoyed my work<span class="q">?</span> Let's chat.</h2>
+  <ul>
+    <li><a href="mailto:lavanyadhyani30@gmail.com">lavanyadhyani30@gmail.com</a></li>
+    <li><a href="https://www.linkedin.com/in/lavanya-dhyani-18b6351b6/" target="_blank" rel="noopener">LinkedIn<span class="sr"> (opens in a new tab)</span></a></li>
+    <li><a href="https://www.instagram.com/turtle_sambar" target="_blank" rel="noopener">Instagram<span class="sr"> (opens in a new tab)</span></a></li>
+    <li><a href="https://forms.gle/J1qHpNPvdezKKwYs8" target="_blank" rel="noopener">Contact form<span class="sr"> (opens in a new tab)</span></a></li>
+  </ul>
+</section>
+</main>
+<footer class="end"><span>© 2026 Lavanya Dhyani</span><a href="#main">Back to top ↑</a></footer>
+<script>
+(() => {
+  const still = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const els = [...document.querySelectorAll(".up")];
+  if (still || !("IntersectionObserver" in window)) els.forEach(e => e.classList.add("in"));
+  else { const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); } }), { rootMargin: "0px 0px -6% 0px", threshold: .08 }); els.forEach(e => io.observe(e)); }
+})();
+</script>
 </body>
 </html>

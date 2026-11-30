@@ -1,244 +1,325 @@
 <!DOCTYPE html>
 <html lang="en">
-
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Tap Into Black | Lavanya Dhyani</title>
-  <meta name="description"
-    content="A UX case study reimagining how Samsung handles software update permissions — less jarring, more transparent, and better for the user.">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Urbanist:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="./css/style.css">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tap into Black | Lavanya Dhyani</title>
+<meta name="description" content="Tap into Black: a game trailer for LILA Games' FPS extraction shooter BLACK.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Stack+Sans+Text:wght@200..700&display=swap">
+<link rel="preconnect" href="https://api.fontshare.com" crossorigin>
+<link rel="stylesheet" href="https://api.fontshare.com/v2/css?f[]=clash-display@300,400,500&display=swap">
+<style>
+:root{
+  color-scheme:dark;
+  --bg:#050606;--line:#232827;--line-2:#3A403F;
+  --ink:#F2F4F2;--ink-2:#C4CBC8;--mute:#8E9794;
+  --c300:#7FA2FF;--c400:#3F74FF;--c500:#0F4CFF;
+  --display:"Clash Display","Stack Sans Text",system-ui,sans-serif;
+  --sans:"Stack Sans Text",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --m:clamp(20px,4.4vw,64px);
+  --ease:cubic-bezier(.2,.7,.2,1);
+}
+*,*::before,*::after{box-sizing:border-box}
+html{background:var(--bg);scroll-behavior:smooth;scroll-padding-top:80px}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 17px/1.6 var(--sans);-webkit-font-smoothing:antialiased;overflow-x:hidden}
+img{display:block;max-width:100%;height:auto}
+a{color:inherit}
+p{margin:0}
+h1,h2,h3,h4{margin:0;font-weight:400}
+ul,ol{margin:0;padding:0;list-style:none}
+:focus-visible{outline:2px solid var(--c300);outline-offset:3px}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.skip{position:absolute;left:12px;top:-60px;z-index:100;background:var(--ink);color:var(--bg);padding:10px 14px;text-decoration:none;font-weight:600}
+.skip:focus{top:12px}
+.wrap{max-width:1320px;margin-inline:auto;padding-inline:var(--m)}
+.up{opacity:0;transform:translateY(18px);transition:opacity .7s var(--ease),transform .7s var(--ease)}
+.up.in{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){.up{opacity:1;transform:none;transition:none}}
 
-  <script src="js/carousel.js"></script>
+/* header */
+.top{position:fixed;inset:0 0 auto;z-index:50;display:flex;align-items:center;justify-content:space-between;gap:20px;padding:18px var(--m);background:linear-gradient(var(--bg) 70%,rgba(5,6,6,0))}
+.logo{display:inline-flex;align-items:center;min-height:44px;text-decoration:none;font:500 15px/1 var(--sans);letter-spacing:.2em;text-transform:uppercase}
+.logo i{width:10px;height:10px;background:var(--ink);box-shadow:13px 0 0 var(--c400);margin-right:26px}
+.top nav{display:flex;gap:clamp(10px,2.4vw,32px)}
+.top nav a{display:inline-flex;align-items:center;min-height:44px;text-decoration:none;font:500 13px/1 var(--sans);letter-spacing:.14em;text-transform:uppercase;color:var(--ink-2)}
+.top nav a:hover{color:var(--ink)}
+@media (max-width:560px){.logo span{display:none}.top nav a{font-size:11px;letter-spacing:.06em}}
 
+/* editorial grid: heading column + content column */
+.sec{padding-top:clamp(96px,12vw,176px)}
+.row{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,8fr);gap:clamp(24px,5vw,80px)}
+.row > .side{position:relative}
+.row > .side .stick{position:sticky;top:96px}
+@media (max-width:900px){.row{grid-template-columns:minmax(0,1fr)}.row > .side .stick{position:static}}
+.no{font:600 12px/1 var(--sans);letter-spacing:.16em;text-transform:uppercase;color:var(--mute)}
+.no b{font-weight:600;color:var(--c300);margin-right:10px}
+.h2{margin-top:18px;font:400 clamp(32px,3.6vw,52px)/1.04 var(--display);letter-spacing:-.012em}
+.h3{font:400 clamp(22px,2.1vw,30px)/1.15 var(--display)}
+.label{font:600 12px/1.4 var(--sans);letter-spacing:.14em;text-transform:uppercase;color:var(--mute)}
+.p{color:var(--ink-2);max-width:62ch}
+.p + .p{margin-top:14px}
+.big{font:300 clamp(24px,2.5vw,34px)/1.3 var(--display);letter-spacing:-.005em;max-width:30ch}
+.big em{font-style:normal;color:var(--c300)}
+.list li{padding:12px 0;border-top:1px solid var(--line);color:var(--ink-2)}
+.list li:last-child{border-bottom:1px solid var(--line)}
+.list b{color:var(--ink);font-weight:600}
+.gap{margin-top:clamp(40px,5vw,72px)}
+.gap-s{margin-top:24px}
+.law{font-weight:600;color:var(--c300)}
+
+/* figures */
+.shot{margin:0}
+.shot img{width:100%;border-radius:4px;background:#111}
+.shot figcaption{margin-top:10px;font-size:14px;line-height:1.5;color:var(--mute);max-width:52ch}
+.shot figcaption b{color:var(--ink);font-weight:600}
+/* asymmetric image layouts */
+.pair{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:20px;align-items:start}
+.pair.rev{grid-template-columns:minmax(0,5fr) minmax(0,7fr)}
+.pair .lower{margin-top:clamp(0px,8vw,120px)}
+.trio{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);grid-template-rows:auto auto;gap:20px}
+.trio > :first-child{grid-row:1 / 3}
+@media (max-width:700px){.pair,.pair.rev,.trio{grid-template-columns:1fr}.trio > :first-child{grid-row:auto}.pair .lower{margin-top:0}}
+
+/* tables */
+.tscroll{overflow-x:auto}
+table{width:100%;border-collapse:collapse;font-size:15px}
+th,td{text-align:left;vertical-align:top;padding:12px 14px 12px 0;border-bottom:1px solid var(--line)}
+thead th{font:600 12px/1.4 var(--sans);letter-spacing:.14em;text-transform:uppercase;color:var(--mute)}
+tbody th{font-weight:600;color:var(--ink)}
+td{color:var(--ink-2)}
+td.go{color:var(--ink)}
+.laws td:nth-child(2){color:var(--c300);font-weight:600;white-space:nowrap}
+@media (max-width:620px){.laws td:nth-child(2){white-space:normal}}
+
+/* hero */
+.hero{padding-top:clamp(120px,15vh,170px)}
+.kicker{font:600 13px/1.4 var(--sans);letter-spacing:.16em;text-transform:uppercase;color:var(--mute)}
+.hero h1{margin-top:18px;font:300 clamp(44px,7.4vw,118px)/.98 var(--display);letter-spacing:-.025em;max-width:14ch}
+.hero .lead{margin-top:26px;font-size:clamp(18px,1.6vw,21px);line-height:1.55;color:var(--ink-2);max-width:54ch}
+.facts{display:flex;flex-wrap:wrap;gap:16px 56px;margin-top:40px}
+.facts dt{font:600 12px/1.4 var(--sans);letter-spacing:.14em;text-transform:uppercase;color:var(--mute)}
+.facts dd{margin:6px 0 0;font-size:15px}
+.hero-grid{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:clamp(24px,4vw,64px);align-items:center;min-height:calc(100svh - clamp(96px,12vh,128px) - 24px)}
+.hero{padding-top:clamp(96px,12vh,128px)}
+.hero h1{margin-top:14px;font-size:clamp(40px,min(4.6vw,8vh),84px);max-width:13ch}
+.hero .lead{margin-top:20px;font-size:clamp(16px,min(1.35vw,2.3vh),20px)}
+.facts{margin-top:28px;gap:14px 40px}
+.facts dd{font-size:14.5px}
+.hero-img{margin:0;justify-self:end}
+.hero-img img{width:auto;max-width:100%;max-height:min(calc(100svh - 150px),760px)}
+@media (max-width:860px){.hero-grid{grid-template-columns:1fr;min-height:0}.hero-img{justify-self:center;margin-top:24px}.hero-img img{max-height:70vh}}
+
+/* context */
+.stat{display:inline-block;padding:.14em .28em .1em;background:rgba(15,76,255,.4);border-radius:4px;font:300 clamp(48px,5.6vw,88px)/1 var(--display);letter-spacing:-.02em;color:var(--ink)}
+.stat span{color:var(--c300)}
+.anno{position:relative;margin:0}
+.anno img{width:100%;border-radius:4px}
+.pin{position:absolute;left:var(--x);top:var(--y);width:24px;height:24px;margin:-12px 0 0 -12px;border-radius:50%;background:var(--c500);color:#fff;display:grid;place-items:center;font:600 11px/1 var(--sans)}
+.parts{columns:2;column-gap:32px;margin-top:16px;font-size:14.5px;color:var(--ink-2)}
+.parts li{break-inside:avoid;padding:5px 0}
+.parts b{color:var(--c300);font-weight:600;margin-right:8px}
+@media (max-width:520px){.parts{columns:1}}
+
+/* insights */
+.ins li{display:grid;grid-template-columns:32px minmax(0,1fr) minmax(0,1fr);gap:20px;padding:20px 0;border-top:1px solid var(--line)}
+.ins li:last-child{border-bottom:1px solid var(--line)}
+.ins .n{font:600 13px/1.6 var(--sans);color:var(--c300)}
+.ins p{font-size:15.5px;color:var(--ink-2)}
+.ins p + p,.ins .to{color:var(--ink)}
+@media (max-width:700px){.ins li{grid-template-columns:28px 1fr;gap:6px 12px}.ins li > p{grid-column:2}}
+
+/* decisions */
+.dec{padding-top:56px;margin-top:56px;border-top:1px solid var(--line-2)}
+.dec:first-of-type{border-top:0;margin-top:40px;padding-top:0}
+.dec h3{font:400 clamp(26px,2.8vw,38px)/1.1 var(--display)}
+.dec h3 span{color:var(--c400);margin-right:14px}
+.dgrid{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(20px,4vw,56px);margin-top:24px}
+@media (max-width:760px){.dgrid{grid-template-columns:1fr}}
+.dgrid dt{font:600 12px/1.4 var(--sans);letter-spacing:.14em;text-transform:uppercase;color:var(--mute)}
+.dgrid dd{margin:6px 0 18px;font-size:15.5px;color:var(--ink-2)}
+.dgrid dd:last-child{margin-bottom:0}
+.choice{font-size:17px;color:var(--ink);line-height:1.55}
+.why{margin-top:16px;padding-top:16px;border-top:1px solid var(--line);font-size:15.5px;color:var(--ink-2)}
+.why + .why{border-top:0;padding-top:0;margin-top:10px}
+.flow{display:flex;flex-wrap:wrap;align-items:center;gap:8px 10px;margin-top:28px;font-size:14px;color:var(--ink-2)}
+.flow span{padding:8px 0;border-bottom:1px solid var(--line-2)}
+.flow span.new{color:var(--c300);border-color:var(--c400)}
+.flow i{font-style:normal;color:var(--mute)}
+.chat{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:32px;margin-top:28px}
+@media (max-width:760px){.chat{grid-template-columns:1fr}}
+.msg{max-width:90%;padding:10px 14px;border-radius:14px;font-size:15px;line-height:1.45}
+.msg+.msg{margin-top:8px}
+.msg.bot{background:#161B1A;color:var(--ink);border-bottom-left-radius:4px}
+.msg.me{margin-left:auto;background:var(--c500);color:#fff;border-bottom-right-radius:4px}
+.msg.sys{background:none;padding:4px 0;color:var(--mute);font-size:13.5px}
+
+/* prototype */
+.proto{margin-top:24px;border:1px solid var(--line);border-radius:4px;overflow:hidden;background:#000}
+.proto iframe{display:block;width:100%;aspect-ratio:16/9;border:0}
+.proto-bar{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;padding:12px 16px;border-top:1px solid var(--line);font-size:14px;color:var(--mute)}
+.proto-bar a{color:var(--ink);font-weight:600;text-decoration:none;border-bottom:1px solid var(--line-2)}
+.proto-bar a:hover{color:var(--c300);border-color:var(--c300)}
+
+/* outcome / reflection / credits */
+.cols{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:32px}
+@media (max-width:700px){.cols{grid-template-columns:1fr}}
+.cred dt{font:400 22px/1.2 var(--display);color:var(--ink)}
+.cred dd{margin:6px 0 0;color:var(--ink-2);font-size:15.5px}
+.cred div{padding:18px 0;border-top:1px solid var(--line)}
+.cred div:last-child{border-bottom:1px solid var(--line)}
+
+.more{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:20px;margin-top:28px}
+.more a{text-decoration:none}
+.more img{border-radius:4px;aspect-ratio:16/10;object-fit:cover;width:100%}
+.more h3{margin-top:12px;font:400 22px/1.2 var(--display)}
+.more a:hover h3{color:var(--c300)}
+@media (max-width:620px){.more{grid-template-columns:1fr}}
+.end{margin-top:clamp(88px,11vw,160px);padding:24px var(--m);border-top:1px solid var(--line);display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;font-size:13px;color:var(--mute)}
+.end a{text-decoration:none;color:var(--ink-2)}
+.end a:hover{color:var(--ink)}
+
+.back{display:inline-flex;align-items:center;gap:8px;min-height:44px;font:600 13px/1 var(--sans);letter-spacing:.14em;text-transform:uppercase;color:var(--mute);text-decoration:none}
+.back:hover{color:var(--ink)}
+.hero h1{margin-top:10px}
+.hero-img img{max-height:min(calc(100svh - 170px),640px)}
+.lede{font-size:clamp(17px,1.4vw,19px);line-height:1.6;color:var(--ink-2);max-width:64ch}
+.lede + .lede{margin-top:14px}
+/* friction / process items: picture beside words */
+.item{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(20px,4vw,56px);align-items:center;padding:clamp(32px,4vw,56px) 0;border-top:1px solid var(--line)}
+.item:last-child{border-bottom:1px solid var(--line)}
+.item .pic{display:flex;gap:12px;align-items:flex-start}
+.item .pic img{flex:1 1 0;min-width:0;border-radius:4px}
+.item .pic.phone{justify-content:center}
+.item .pic.phone img{flex:0 1 auto;max-width:min(100%,280px)}
+.item .pic.phones img{max-width:220px}
+.item .q{font:400 clamp(20px,1.9vw,27px)/1.3 var(--display);color:var(--ink)}
+.item .who{margin-top:12px;font:600 13px/1.4 var(--sans);letter-spacing:.06em;color:var(--c300)}
+.item .list{margin-top:18px}
+.item .wire{margin-bottom:18px;border-radius:4px;max-width:100%;opacity:.95}
+@media (max-width:760px){.item{grid-template-columns:minmax(0,1fr)}}
+/* phone screen strips */
+.strip{display:flex;gap:20px;overflow-x:auto;padding-bottom:10px;scroll-snap-type:x mandatory}
+.strip figure{flex:0 0 auto;width:clamp(150px,18vw,220px);margin:0;scroll-snap-align:start}
+.strip.fit{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));overflow:visible}
+.strip.fit figure{width:auto}
+@media (max-width:700px){.strip.fit{display:flex;overflow-x:auto}.strip.fit figure{width:160px}}
+.strip.wide figure{width:clamp(240px,40vw,560px)}
+.strip img{width:100%;border-radius:4px}
+.strip figcaption{margin-top:10px;font-size:14px;line-height:1.5;color:var(--mute)}
+.video{width:100%;border-radius:4px;background:#000;display:block}
+.pull{font:300 clamp(24px,2.6vw,36px)/1.3 var(--display);max-width:32ch}
+.pull cite{display:block;margin-top:14px;font:600 13px/1.4 var(--sans);font-style:normal;letter-spacing:.06em;color:var(--c300)}
+.btn{display:inline-flex;align-items:center;gap:10px;min-height:48px;padding:0 22px;border:1px solid var(--ink);color:var(--ink);text-decoration:none;font:600 14px/1 var(--sans);letter-spacing:.08em;text-transform:uppercase;border-radius:2px;transition:background .2s,color .2s}
+.btn:hover{background:var(--ink);color:var(--bg)}
+.grid2{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:20px}
+.grid2 img{width:100%;border-radius:4px}
+.mosaic{display:grid;grid-template-columns:minmax(0,3fr) minmax(0,2fr);gap:20px}
+.mosaic img{width:100%;height:100%;object-fit:cover;border-radius:4px}
+@media (max-width:700px){.grid2,.mosaic{grid-template-columns:minmax(0,1fr)}}
+.pano{overflow-x:auto;border-radius:4px}
+.pano img{height:clamp(220px,34vw,460px);width:auto;max-width:none;border-radius:4px}
+.hint{margin-top:10px;font-size:13px;color:var(--mute)}
+.contact{padding-top:clamp(96px,12vw,176px)}
+.contact h2{font:300 clamp(40px,6vw,92px)/1 var(--display);letter-spacing:-.02em}
+.contact h2 .q{margin-left:.07em}
+.contact ul{display:flex;flex-wrap:wrap;gap:12px 40px;margin-top:32px}
+.contact a{color:var(--ink-2);text-decoration:none;border-bottom:1px solid var(--line-2);padding-bottom:4px}
+.contact a:hover{color:var(--c300);border-color:var(--c300)}
+.no b{margin-right:0}.no .tot{color:#5C6461;font-weight:600;margin-right:10px}</style>
 </head>
-
 <body>
-
-  <a class="skip-link" href="#main-content">Skip to main content</a>
-  <div class="dot-grid-bg" aria-hidden="true"></div>
-
-  <!-- ============ HEADER / NAV (fixed on every breakpoint) ============ -->
-  <header class="site-header" id="top">
-    <div class="nav-pill">
-
-      <a class="logo" href="index.html" aria-label="Lavanya, back to top of page">
-        <svg class="logo-icon" viewBox="0 0 32 32" aria-hidden="true" focusable="false">
-          <img src="assets/images/logo.svg" alt="hand caricature that waves at you">
-        </svg>
-        <span class="logo-text">Lavanya</span>
-      </a>
-
-      <!-- Visible inline on desktop, hidden below 1024px -->
-      <nav class="primary-nav" aria-label="Primary">
-        <ul>
-          <li><a href="index.html#ux-design">Ux Design</a></li>
-          <li><a href="index.html#creative-lab">Creative lab</a></li>
-          <li><a href="index.html#about">About me</a></li>
-          <li><a href="index.html#contact-me">Contact me</a></li>
-        </ul>
-      </nav>
-
-      <!-- Visible below 1024px, hidden on desktop -->
-      <button type="button" class="menu-toggle" id="menu-toggle" aria-expanded="false" aria-controls="mobile-menu"
-        aria-label="Open menu">
-        <span class="hamburger-icon" aria-hidden="true">
-          <span></span><span></span><span></span>
-        </span>
-      </button>
-
+<a class="skip" href="#main">Skip to main content</a>
+<header class="top">
+  <a class="logo" href="index.html" aria-label="Lavanya Dhyani, home"><i aria-hidden="true"></i><span>Lavanya</span></a>
+  <nav aria-label="Primary"><a href="index.html#work">Work</a><a href="index.html#lab">Playground</a><a href="index.html#about">About</a><a href="index.html#contact">Contact</a></nav>
+</header>
+<main id="main">
+<section class="wrap hero" aria-labelledby="title">
+  <div class="hero-grid">
+    <div class="hero-copy">
+      <a class="back up" href="index.html#work"><span aria-hidden="true">←</span> All work</a>
+      <p class="kicker up">BLACK · Game trailer · Animation</p>
+      <h1 id="title" class="up">Tap into Black</h1>
+      <dl class="facts up"><div><dt>Role</dt><dd>Game Trailer Designer, Animator, Artist</dd></div><div><dt>Duration</dt><dd>4 Months</dd></div><div><dt>Team</dt><dd>Solo</dd></div><div><dt>Tools</dt><dd>After Effects, Clip Studio Paint, Premiere Pro, Photoshop</dd></div></dl>
     </div>
-  </header>
-
-  <!-- ============ MOBILE / TABLET SLIDE-IN MENU ============ -->
-  <div class="mobile-menu" id="mobile-menu" role="dialog" aria-modal="true" aria-label="Site navigation"
-    aria-hidden="true">
-    <div class="mobile-menu-inner">
-      <div class="mobile-menu-header">
-        <a class="logo logo--light" href="index.html" aria-label="Lavanya, back to homepage">
-          <svg class="logo-icon" viewBox="0 0 32 32" aria-hidden="true" focusable="false">
-            <img src="assets/images/logo.svg" alt="hand caricature that waves at you">
-          </svg>
-          <span class="logo-text">Lavanya</span>
-        </a>
-        <button type="button" class="menu-close" id="menu-close" aria-label="Close menu">
-          <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
-            <path d="M5 5L19 19M19 5L5 19" stroke="currentColor" stroke-width="2" stroke-linecap="round" />
-          </svg>
-        </button>
-      </div>
-
-      <nav aria-label="Mobile">
-        <ul class="mobile-nav-list">
-          <li><a href="index.html#ux-design">Ux Design</a></li>
-          <li><a href="index.html#creative-lab">Creative lab</a></li>
-          <li><a href="index.html#about">About me</a></li>
-          <li><a href="index.html#contact-me">Contact me</a></li>
-        </ul>
-      </nav>
-    </div>
+    <figure class="hero-img up"><img src="assets/images/Black.gif" alt="Animated clip of a girl skateboarding with wind in her hair" width="960" height="640"></figure>
   </div>
-
-  <main id="main-content">
-
-    <!-- ===== HERO ===== -->
-    <section class="cs-hero">
-
-      <div class="cs-hero-inner">
-
-        <div class="cs-hero-text">
-          <a class="cs-back" href="index.html" aria-label="Back to portfolio">
-            <svg width="14" height="14" viewBox="0 0 14 14" aria-hidden="true" focusable="false" fill="none">
-              <path d="M9 2L4 7l5 5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"
-                stroke-linejoin="round" />
-            </svg>
-            Back
-          </a>
-          <h1 class="hero-reveal">Tap into Black</h1>
-          <ul class="cs-meta-list-case">
-            <li><span class="meta-label-case">Role:</span> Game Trailer Designer, Animator, Artist </li>
-            <li><span class="meta-label-case">Duration:</span> 4 Months</li>
-            <li><span class="meta-label-case">Team:</span> Solo </li>
-             <li><span class="meta-label-case">Tools:</span>  After effects, Clip Studio Paint, Premiere Pro, Photoshop </li>
-          </ul>
-        </div>
-
-        <!-- Replace placeholder with your phone mockup PNG (transparent bg) -->
-        <div class="cs-hero-img-wrap">
-              <img src="./assets/images/Black.gif" alt="Gif of a girl skateboarding with wind in her hair" class="creative-lab-hero-img" loading="eager">
-                
-        </div>
-
-      </div>
-    </section>
-
-
-
-    <!-- ===== Project background ===== -->
-    <section class="cs-section" aria-labelledby="flow-heading">
-      <div class="cs-inner">
-        <h2 id="flow-heading">Project Background</h2>
-        <div class="proj-bg-desc"> 
-        <img src="assets/images/BLACK/Poster_Bdes_AFD_S2100083_LavanyaD.jpg" class="proj-bg-img" alt="image of two protagonists floating in between a big beam of light">
-        <p class="cs-desc">Tap into Black is a game trailer I created for LILA Games for their upcoming <b>FPS extraction shooter, "BLACK." </b>
-This was a four-month solo Graduation Project, where I handled everything from concept to final edit. <br>
-
-With the vast number of games released each week, it is easy for a title to become obscured within the overwhelming volume of <b>content competing for attention.</b> In this environment, <b>gaining visibility serves as the critical lifeline for any new media product. </b>
-
-<br> Game trailers offer a <b>low-commitment form of marketing for potential consumers, </b> requiring minimal effort or resources from the viewer's perspective. </p> </div>
-
-<br> <a href="https://drive.google.com/file/d/1qJVnIC-CDJNYB2m819m6CA7dwadRzM-v/view?usp=drive_link" target="_blank">
-        <button class="body-button"> Watch
-        </button> </a>
- 
-</div>
-
-    
-    <!-- ===== Characters ===== -->
-    <section class="cs-section" aria-labelledby="flow-heading">
-      <div class="cs-inner">
-        <h2 id="flow-heading">Character Design </h2>
-        <div class="Storyboards"> 
-         <p class="cs-desc">I used bold and stylized shapes to create a dynamic character design language. Primary inspiration for character was old cartoon network style mixed with anime style.  </p> </div>
-              <div class="char-images">
-               <img src="assets/images/BLACK/line up ong.png" class="character-img" alt="character line up" loading="lazy">
-                <img src="assets/images/BLACK/character turn around MC.jpg" class="character-img" alt="character turn around of main character" loading="lazy">
-                <img src="assets/images/BLACK/expression sheet.png" class="character-img" alt="expression sheet" loading="lazy">
-              </div>
-</div>
 </section>
-
-    <!-- ===== Environments ===== -->
-    <section class="cs-section" aria-labelledby="flow-heading">
-      <div class="cs-inner">
-        <h2 id="flow-heading">Environment Design </h2>
-        <div class="Storyboards"> 
-         <p class="cs-desc"> 
-          Since the world of BLACK is inspired by LA, I wanted to capture the beachy/warm atmosphere of the world through the environments. 
-          The Style language was finalised to be 2D.5 Parallax BG with texture variations to create areas of interest.   </p> </div>
-            
-         
-          <div class="environment-panorama">
-    <img src="assets/images/BLACK/Cityscape trial 1.jpg" class="environment-image" alt="Environment concept art">
-</div>
-                <div class="environment-grid">
-    <img src="assets/images/BLACK/Sc6Sh18-22 bg.jpg" alt="">
-    <img src="assets/images/BLACK/011.png" alt="">
-    <img src="assets/images/BLACK/18.png" alt="">
-    <img src="assets/images/BLACK/Sc8Sh30_BG.png" alt="">
-    
-</div>
-</div>
-                  
+<section class="wrap sec" aria-labelledby="h-bg">
+  <div class="row">
+    <div class="side"><div class="stick"><p class="no up"><b>01</b><span class="tot">/04</span>Background</p><h2 class="h2 up" id="h-bg">Project Background</h2></div></div>
+    <div>
+  <div class="pair rev">
+    <figure class="shot up"><img src="assets/images/BLACK/Poster_Bdes_AFD_S2100083_LavanyaD.jpg" alt="Poster of the two protagonists floating in a beam of light" width="4092" height="5789" loading="lazy"></figure>
+    <div class="up">
+      <p class="lede">Tap into Black is a game trailer I created for LILA Games for their upcoming <b>FPS extraction shooter, "BLACK."</b> This was a four-month solo Graduation Project, where I handled everything from concept to final edit.</p>
+      <p class="lede">With the vast number of games released each week, it is easy for a title to become obscured within the overwhelming volume of <b>content competing for attention.</b> In this environment, <b>gaining visibility serves as the critical lifeline for any new media product.</b></p>
+      <p class="lede">Game trailers offer a <b>low-commitment form of marketing for potential consumers,</b> requiring minimal effort or resources from the viewer's perspective.</p>
+      <p class="gap-s"><a class="btn" href="https://drive.google.com/file/d/1qJVnIC-CDJNYB2m819m6CA7dwadRzM-v/view?usp=drive_link" target="_blank" rel="noopener">Watch the trailer ↗<span class="sr"> (opens in a new tab)</span></a></p>
+    </div>
+  </div></div>
+  </div>
 </section>
-
- <!-- ===== Colored Storyboards ===== -->
-    <section class="cs-section" aria-labelledby="flow-heading">
-      <div class="cs-inner">
-        <h2 id="flow-heading"> Storyboards </h2>
-        <div class="Storyboards"> 
-         <p class="cs-desc"> 
-          Since the Project time line was short, I worked on a very rough version of the story board and then  immediately went in with solid color to have a better essence of the shots so we can get, both color script and a story board, worked on simultaneously at the same time.  </p> </div>
-          
-           <section class="storyboard-section">
-
-    <div class="storyboard-carousel">
-
-        <div class="carousel-track">
-
-            <img src="assets/images/BLACK/1..png" class="storyboard-slide">
-            <img src="assets/images/BLACK/2..png" class="storyboard-slide">
-            <img src="assets/images/BLACK/3.png" class="storyboard-slide">
-            <img src="assets/images/BLACK/4..png" class="storyboard-slide">
-            <img src="assets/images/BLACK/5..png" class="storyboard-slide">
-
-        </div>
-
-      
-
-
+<section class="wrap sec" aria-labelledby="h-char">
+  <div class="row">
+    <div class="side"><div class="stick"><p class="no up"><b>02</b><span class="tot">/04</span>Characters</p><h2 class="h2 up" id="h-char">Character Design</h2></div></div>
+    <div>
+  <p class="lede up">I used bold and stylized shapes to create a dynamic character design language. Primary inspiration for character was old cartoon network style mixed with anime style.</p></div>
+  </div>
 </section>
-</div>
-                  
+<section class="wrap" style="margin-top:clamp(32px,4vw,56px)">
+  <figure class="shot up"><img src="assets/images/BLACK/line%20up%20ong.png" alt="Character line-up" width="3309" height="1388" loading="lazy"></figure>
+  <div class="grid2 gap-s"><figure class="shot up"><img src="assets/images/BLACK/character%20turn%20around%20MC.jpg" alt="Turnaround of the main character" width="3929" height="2097" loading="lazy"></figure><figure class="shot up"><img src="assets/images/BLACK/expression%20sheet.png" alt="Expression sheet" width="3309" height="1388" loading="lazy"></figure></div></section>
+<section class="wrap sec" aria-labelledby="h-env">
+  <div class="row">
+    <div class="side"><div class="stick"><p class="no up"><b>03</b><span class="tot">/04</span>Environments</p><h2 class="h2 up" id="h-env">Environment Design</h2></div></div>
+    <div>
+  <p class="lede up">Since the world of BLACK is inspired by LA, I wanted to capture the beachy/warm atmosphere of the world through the environments. The Style language was finalised to be 2D.5 Parallax BG with texture variations to create areas of interest.</p></div>
+  </div>
 </section>
-
-<!-- ============ Contact info ============ -->
-    <section class="contact-me" id="contact-me">
-      <div class="contact-heading">
-        <h2> Enjoyed my work? Let's chat.</h2>
-        <div class="contact-icons"></div>
-      </div>
-      <div class="contact-list">
-        <ul class="contact information">
-          <li class="contact-list"> <img class="contact-icons" src="assets\images\email-svgrepo-com.svg"
-              alt="email icon"> <a href="mailto:lavanyadhyani30@gmail.com" class="contact-links"
-              target="_blank">lavanyadhyani30@gmail.com </a></li>
-          <li class="contact-list"> <img class="contact-icons" src="assets\images\instagram-svgrepo-com.svg"
-              alt="instagram logo icon"> <a
-              href="https://www.instagram.com/turtle_sambar?utm_source=ig_web_button_share_sheet&igsh=ZDNlZDc0MzIxNw=="
-              class="contact-links" target="_blank">turtle_sambar</a></li>
-          <li class="contact-list"> <img class="contact-icons" src="assets\images\linkedin-svgrepo-com.svg"
-              alt="Linkedin logo icon"> <a href="https://www.linkedin.com/in/lavanya-dhyani-18b6351b6/"
-              class="contact-links" target="_blank">Lavanya Dhyani</a></li>
-        </ul>
-      </div>
-      <a href="https://forms.gle/J1qHpNPvdezKKwYs8" target="_blank">
-        <button class="body-button"> Contact form
-        </button> </a>
-    </section>
-
-    <p class="copyright"> The website and its work are properties of Lavanya Dhyani, 2026 &copy;</p>
-
-
-  </main>
-
-
-  <button id="backToTop" aria-label="Go to top">
-    ↑
-  </button>
-
+<section class="wrap" style="margin-top:clamp(32px,4vw,56px)">
+  <div class="pano up"><img src="assets/images/BLACK/Cityscape%20trial%201.jpg" alt="Panoramic cityscape concept" width="12676" height="2160" loading="lazy"></div>
+  <p class="hint">Scroll sideways to see the full cityscape.</p>
+  <div class="mosaic gap-s">
+    <figure class="shot up"><img src="assets/images/BLACK/Sc6Sh18-22%20bg.jpg" alt="Background for scene 6" width="3840" height="2160" loading="lazy"></figure>
+    <figure class="shot up"><img src="assets/images/BLACK/011.png" alt="Environment background" width="1136" height="640" loading="lazy"></figure>
+    <figure class="shot up"><img src="assets/images/BLACK/18.png" alt="Environment background" width="1136" height="640" loading="lazy"></figure>
+    <figure class="shot up"><img src="assets/images/BLACK/Sc8Sh30_BG.png" alt="Background for scene 8" width="3840" height="2160" loading="lazy"></figure>
+  </div></section>
+<section class="wrap sec" aria-labelledby="h-sb">
+  <div class="row">
+    <div class="side"><div class="stick"><p class="no up"><b>04</b><span class="tot">/04</span>Storyboards</p><h2 class="h2 up" id="h-sb">Storyboards</h2></div></div>
+    <div>
+  <p class="lede up">Since the Project time line was short, I worked on a very rough version of the story board and then immediately went in with solid color to have a better essence of the shots so we can get, both color script and a story board, worked on simultaneously at the same time.</p></div>
+  </div>
+</section>
+<section class="wrap" style="margin-top:clamp(32px,4vw,56px)"><div class="strip wide up"><figure><img src="assets/images/BLACK/1..png" alt="Coloured storyboard 1" width="1920" height="1080" loading="lazy"></figure><figure><img src="assets/images/BLACK/2..png" alt="Coloured storyboard 2" width="1920" height="1080" loading="lazy"></figure><figure><img src="assets/images/BLACK/3.png" alt="Coloured storyboard 3" width="1920" height="1080" loading="lazy"></figure><figure><img src="assets/images/BLACK/4..png" alt="Coloured storyboard 4" width="1920" height="1080" loading="lazy"></figure><figure><img src="assets/images/BLACK/5..png" alt="Coloured storyboard 5" width="1920" height="1080" loading="lazy"></figure></div><p class="hint">Scroll sideways for all five boards.</p></section>
+<section class="wrap sec" aria-labelledby="h-more">
+  <p class="no"><b>→</b><span id="h-more">Other projects</span></p>
+  <div class="more"><a href="Kiosk.html"><img src="assets/images/AI%20Kiosk_Thmbnai.png" alt="" loading="lazy"><h3>MEDNET AI Kiosk</h3></a>
+<a href="Samsung.html"><img src="assets/samsung.webp" alt="" loading="lazy"><h3>Samsung</h3></a></div>
+</section>
+<section class="wrap contact" aria-labelledby="h-contact">
+  <h2 id="h-contact">Enjoyed my work<span class="q">?</span> Let's chat.</h2>
+  <ul>
+    <li><a href="mailto:lavanyadhyani30@gmail.com">lavanyadhyani30@gmail.com</a></li>
+    <li><a href="https://www.linkedin.com/in/lavanya-dhyani-18b6351b6/" target="_blank" rel="noopener">LinkedIn<span class="sr"> (opens in a new tab)</span></a></li>
+    <li><a href="https://www.instagram.com/turtle_sambar" target="_blank" rel="noopener">Instagram<span class="sr"> (opens in a new tab)</span></a></li>
+    <li><a href="https://forms.gle/J1qHpNPvdezKKwYs8" target="_blank" rel="noopener">Contact form<span class="sr"> (opens in a new tab)</span></a></li>
+  </ul>
+</section>
+</main>
+<footer class="end"><span>© 2026 Lavanya Dhyani</span><a href="#main">Back to top ↑</a></footer>
+<script>
+(() => {
+  const still = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const els = [...document.querySelectorAll(".up")];
+  if (still || !("IntersectionObserver" in window)) els.forEach(e => e.classList.add("in"));
+  else { const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); } }), { rootMargin: "0px 0px -6% 0px", threshold: .08 }); els.forEach(e => io.observe(e)); }
+})();
+</script>
 </body>
 </html>

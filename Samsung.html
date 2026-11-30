@@ -1,563 +1,408 @@
 <!DOCTYPE html>
 <html lang="en">
-
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Samsung — UX Case Study | Lavanya Dhyani</title>
-  <meta name="description"
-    content="A UX case study reimagining how Samsung handles software update permissions — less jarring, more transparent, and better for the user.">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Urbanist:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="./css/style.css">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Samsung: UX case study | Lavanya Dhyani</title>
+<meta name="description" content="A self-initiated redesign of Samsung's auto-update flow: ask before installing, always leave a way back.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Stack+Sans+Text:wght@200..700&display=swap">
+<link rel="preconnect" href="https://api.fontshare.com" crossorigin>
+<link rel="stylesheet" href="https://api.fontshare.com/v2/css?f[]=clash-display@300,400,500&display=swap">
+<style>
+:root{
+  color-scheme:dark;
+  --bg:#050606;--line:#232827;--line-2:#3A403F;
+  --ink:#F2F4F2;--ink-2:#C4CBC8;--mute:#8E9794;
+  --c300:#7FA2FF;--c400:#3F74FF;--c500:#0F4CFF;
+  --display:"Clash Display","Stack Sans Text",system-ui,sans-serif;
+  --sans:"Stack Sans Text",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --m:clamp(20px,4.4vw,64px);
+  --ease:cubic-bezier(.2,.7,.2,1);
+}
+*,*::before,*::after{box-sizing:border-box}
+html{background:var(--bg);scroll-behavior:smooth;scroll-padding-top:80px}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 17px/1.6 var(--sans);-webkit-font-smoothing:antialiased;overflow-x:hidden}
+img{display:block;max-width:100%;height:auto}
+a{color:inherit}
+p{margin:0}
+h1,h2,h3,h4{margin:0;font-weight:400}
+ul,ol{margin:0;padding:0;list-style:none}
+:focus-visible{outline:2px solid var(--c300);outline-offset:3px}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.skip{position:absolute;left:12px;top:-60px;z-index:100;background:var(--ink);color:var(--bg);padding:10px 14px;text-decoration:none;font-weight:600}
+.skip:focus{top:12px}
+.wrap{max-width:1320px;margin-inline:auto;padding-inline:var(--m)}
+.up{opacity:0;transform:translateY(18px);transition:opacity .7s var(--ease),transform .7s var(--ease)}
+.up.in{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){.up{opacity:1;transform:none;transition:none}}
 
+/* header */
+.top{position:fixed;inset:0 0 auto;z-index:50;display:flex;align-items:center;justify-content:space-between;gap:20px;padding:18px var(--m);background:linear-gradient(var(--bg) 70%,rgba(5,6,6,0))}
+.logo{display:inline-flex;align-items:center;min-height:44px;text-decoration:none;font:500 15px/1 var(--sans);letter-spacing:.2em;text-transform:uppercase}
+.logo i{width:10px;height:10px;background:var(--ink);box-shadow:13px 0 0 var(--c400);margin-right:26px}
+.top nav{display:flex;gap:clamp(10px,2.4vw,32px)}
+.top nav a{display:inline-flex;align-items:center;min-height:44px;text-decoration:none;font:500 13px/1 var(--sans);letter-spacing:.14em;text-transform:uppercase;color:var(--ink-2)}
+.top nav a:hover{color:var(--ink)}
+@media (max-width:560px){.logo span{display:none}.top nav a{font-size:11px;letter-spacing:.06em}}
+
+/* editorial grid: heading column + content column */
+.sec{padding-top:clamp(96px,12vw,176px)}
+.row{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,8fr);gap:clamp(24px,5vw,80px)}
+.row > .side{position:relative}
+.row > .side .stick{position:sticky;top:96px}
+@media (max-width:900px){.row{grid-template-columns:minmax(0,1fr)}.row > .side .stick{position:static}}
+.no{font:600 12px/1 var(--sans);letter-spacing:.16em;text-transform:uppercase;color:var(--mute)}
+.no b{font-weight:600;color:var(--c300);margin-right:10px}
+.h2{margin-top:18px;font:400 clamp(32px,3.6vw,52px)/1.04 var(--display);letter-spacing:-.012em}
+.h3{font:400 clamp(22px,2.1vw,30px)/1.15 var(--display)}
+.label{font:600 12px/1.4 var(--sans);letter-spacing:.14em;text-transform:uppercase;color:var(--mute)}
+.p{color:var(--ink-2);max-width:62ch}
+.p + .p{margin-top:14px}
+.big{font:300 clamp(24px,2.5vw,34px)/1.3 var(--display);letter-spacing:-.005em;max-width:30ch}
+.big em{font-style:normal;color:var(--c300)}
+.list li{padding:12px 0;border-top:1px solid var(--line);color:var(--ink-2)}
+.list li:last-child{border-bottom:1px solid var(--line)}
+.list b{color:var(--ink);font-weight:600}
+.gap{margin-top:clamp(40px,5vw,72px)}
+.gap-s{margin-top:24px}
+.law{font-weight:600;color:var(--c300)}
+
+/* figures */
+.shot{margin:0}
+.shot img{width:100%;border-radius:4px;background:#111}
+.shot figcaption{margin-top:10px;font-size:14px;line-height:1.5;color:var(--mute);max-width:52ch}
+.shot figcaption b{color:var(--ink);font-weight:600}
+/* asymmetric image layouts */
+.pair{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:20px;align-items:start}
+.pair.rev{grid-template-columns:minmax(0,5fr) minmax(0,7fr)}
+.pair .lower{margin-top:clamp(0px,8vw,120px)}
+.trio{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);grid-template-rows:auto auto;gap:20px}
+.trio > :first-child{grid-row:1 / 3}
+@media (max-width:700px){.pair,.pair.rev,.trio{grid-template-columns:1fr}.trio > :first-child{grid-row:auto}.pair .lower{margin-top:0}}
+
+/* tables */
+.tscroll{overflow-x:auto}
+table{width:100%;border-collapse:collapse;font-size:15px}
+th,td{text-align:left;vertical-align:top;padding:12px 14px 12px 0;border-bottom:1px solid var(--line)}
+thead th{font:600 12px/1.4 var(--sans);letter-spacing:.14em;text-transform:uppercase;color:var(--mute)}
+tbody th{font-weight:600;color:var(--ink)}
+td{color:var(--ink-2)}
+td.go{color:var(--ink)}
+.laws td:nth-child(2){color:var(--c300);font-weight:600;white-space:nowrap}
+@media (max-width:620px){.laws td:nth-child(2){white-space:normal}}
+
+/* hero */
+.hero{padding-top:clamp(120px,15vh,170px)}
+.kicker{font:600 13px/1.4 var(--sans);letter-spacing:.16em;text-transform:uppercase;color:var(--mute)}
+.hero h1{margin-top:18px;font:300 clamp(44px,7.4vw,118px)/.98 var(--display);letter-spacing:-.025em;max-width:14ch}
+.hero .lead{margin-top:26px;font-size:clamp(18px,1.6vw,21px);line-height:1.55;color:var(--ink-2);max-width:54ch}
+.facts{display:flex;flex-wrap:wrap;gap:16px 56px;margin-top:40px}
+.facts dt{font:600 12px/1.4 var(--sans);letter-spacing:.14em;text-transform:uppercase;color:var(--mute)}
+.facts dd{margin:6px 0 0;font-size:15px}
+.hero-grid{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:clamp(24px,4vw,64px);align-items:center;min-height:calc(100svh - clamp(96px,12vh,128px) - 24px)}
+.hero{padding-top:clamp(96px,12vh,128px)}
+.hero h1{margin-top:14px;font-size:clamp(40px,min(4.6vw,8vh),84px);max-width:13ch}
+.hero .lead{margin-top:20px;font-size:clamp(16px,min(1.35vw,2.3vh),20px)}
+.facts{margin-top:28px;gap:14px 40px}
+.facts dd{font-size:14.5px}
+.hero-img{margin:0;justify-self:end}
+.hero-img img{width:auto;max-width:100%;max-height:min(calc(100svh - 150px),760px)}
+@media (max-width:860px){.hero-grid{grid-template-columns:1fr;min-height:0}.hero-img{justify-self:center;margin-top:24px}.hero-img img{max-height:70vh}}
+
+/* context */
+.stat{display:inline-block;padding:.14em .28em .1em;background:rgba(15,76,255,.4);border-radius:4px;font:300 clamp(48px,5.6vw,88px)/1 var(--display);letter-spacing:-.02em;color:var(--ink)}
+.stat span{color:var(--c300)}
+.anno{position:relative;margin:0}
+.anno img{width:100%;border-radius:4px}
+.pin{position:absolute;left:var(--x);top:var(--y);width:24px;height:24px;margin:-12px 0 0 -12px;border-radius:50%;background:var(--c500);color:#fff;display:grid;place-items:center;font:600 11px/1 var(--sans)}
+.parts{columns:2;column-gap:32px;margin-top:16px;font-size:14.5px;color:var(--ink-2)}
+.parts li{break-inside:avoid;padding:5px 0}
+.parts b{color:var(--c300);font-weight:600;margin-right:8px}
+@media (max-width:520px){.parts{columns:1}}
+
+/* insights */
+.ins li{display:grid;grid-template-columns:32px minmax(0,1fr) minmax(0,1fr);gap:20px;padding:20px 0;border-top:1px solid var(--line)}
+.ins li:last-child{border-bottom:1px solid var(--line)}
+.ins .n{font:600 13px/1.6 var(--sans);color:var(--c300)}
+.ins p{font-size:15.5px;color:var(--ink-2)}
+.ins p + p,.ins .to{color:var(--ink)}
+@media (max-width:700px){.ins li{grid-template-columns:28px 1fr;gap:6px 12px}.ins li > p{grid-column:2}}
+
+/* decisions */
+.dec{padding-top:56px;margin-top:56px;border-top:1px solid var(--line-2)}
+.dec:first-of-type{border-top:0;margin-top:40px;padding-top:0}
+.dec h3{font:400 clamp(26px,2.8vw,38px)/1.1 var(--display)}
+.dec h3 span{color:var(--c400);margin-right:14px}
+.dgrid{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(20px,4vw,56px);margin-top:24px}
+@media (max-width:760px){.dgrid{grid-template-columns:1fr}}
+.dgrid dt{font:600 12px/1.4 var(--sans);letter-spacing:.14em;text-transform:uppercase;color:var(--mute)}
+.dgrid dd{margin:6px 0 18px;font-size:15.5px;color:var(--ink-2)}
+.dgrid dd:last-child{margin-bottom:0}
+.choice{font-size:17px;color:var(--ink);line-height:1.55}
+.why{margin-top:16px;padding-top:16px;border-top:1px solid var(--line);font-size:15.5px;color:var(--ink-2)}
+.why + .why{border-top:0;padding-top:0;margin-top:10px}
+.flow{display:flex;flex-wrap:wrap;align-items:center;gap:8px 10px;margin-top:28px;font-size:14px;color:var(--ink-2)}
+.flow span{padding:8px 0;border-bottom:1px solid var(--line-2)}
+.flow span.new{color:var(--c300);border-color:var(--c400)}
+.flow i{font-style:normal;color:var(--mute)}
+.chat{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:32px;margin-top:28px}
+@media (max-width:760px){.chat{grid-template-columns:1fr}}
+.msg{max-width:90%;padding:10px 14px;border-radius:14px;font-size:15px;line-height:1.45}
+.msg+.msg{margin-top:8px}
+.msg.bot{background:#161B1A;color:var(--ink);border-bottom-left-radius:4px}
+.msg.me{margin-left:auto;background:var(--c500);color:#fff;border-bottom-right-radius:4px}
+.msg.sys{background:none;padding:4px 0;color:var(--mute);font-size:13.5px}
+
+/* prototype */
+.proto{margin-top:24px;border:1px solid var(--line);border-radius:4px;overflow:hidden;background:#000}
+.proto iframe{display:block;width:100%;aspect-ratio:16/9;border:0}
+.proto-bar{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;padding:12px 16px;border-top:1px solid var(--line);font-size:14px;color:var(--mute)}
+.proto-bar a{color:var(--ink);font-weight:600;text-decoration:none;border-bottom:1px solid var(--line-2)}
+.proto-bar a:hover{color:var(--c300);border-color:var(--c300)}
+
+/* outcome / reflection / credits */
+.cols{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:32px}
+@media (max-width:700px){.cols{grid-template-columns:1fr}}
+.cred dt{font:400 22px/1.2 var(--display);color:var(--ink)}
+.cred dd{margin:6px 0 0;color:var(--ink-2);font-size:15.5px}
+.cred div{padding:18px 0;border-top:1px solid var(--line)}
+.cred div:last-child{border-bottom:1px solid var(--line)}
+
+.more{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:20px;margin-top:28px}
+.more a{text-decoration:none}
+.more img{border-radius:4px;aspect-ratio:16/10;object-fit:cover;width:100%}
+.more h3{margin-top:12px;font:400 22px/1.2 var(--display)}
+.more a:hover h3{color:var(--c300)}
+@media (max-width:620px){.more{grid-template-columns:1fr}}
+.end{margin-top:clamp(88px,11vw,160px);padding:24px var(--m);border-top:1px solid var(--line);display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;font-size:13px;color:var(--mute)}
+.end a{text-decoration:none;color:var(--ink-2)}
+.end a:hover{color:var(--ink)}
+
+.back{display:inline-flex;align-items:center;gap:8px;min-height:44px;font:600 13px/1 var(--sans);letter-spacing:.14em;text-transform:uppercase;color:var(--mute);text-decoration:none}
+.back:hover{color:var(--ink)}
+.hero h1{margin-top:10px}
+.hero-img img{max-height:min(calc(100svh - 170px),640px)}
+.lede{font-size:clamp(17px,1.4vw,19px);line-height:1.6;color:var(--ink-2);max-width:64ch}
+.lede + .lede{margin-top:14px}
+/* friction / process items: picture beside words */
+.item{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(20px,4vw,56px);align-items:center;padding:clamp(32px,4vw,56px) 0;border-top:1px solid var(--line)}
+.item:last-child{border-bottom:1px solid var(--line)}
+.item .pic{display:flex;gap:12px;align-items:flex-start}
+.item .pic img{flex:1 1 0;min-width:0;border-radius:4px}
+.item .pic.phone{justify-content:center}
+.item .pic.phone img{flex:0 1 auto;max-width:min(100%,280px)}
+.item .pic.phones img{max-width:220px}
+.item .q{font:400 clamp(20px,1.9vw,27px)/1.3 var(--display);color:var(--ink)}
+.item .who{margin-top:12px;font:600 13px/1.4 var(--sans);letter-spacing:.06em;color:var(--c300)}
+.item .list{margin-top:18px}
+.item .wire{margin-bottom:18px;border-radius:4px;max-width:100%;opacity:.95}
+@media (max-width:760px){.item{grid-template-columns:minmax(0,1fr)}}
+/* phone screen strips */
+.strip{display:flex;gap:20px;overflow-x:auto;padding-bottom:10px;scroll-snap-type:x mandatory}
+.strip figure{flex:0 0 auto;width:clamp(150px,18vw,220px);margin:0;scroll-snap-align:start}
+.strip.fit{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));overflow:visible}
+.strip.fit figure{width:auto}
+@media (max-width:700px){.strip.fit{display:flex;overflow-x:auto}.strip.fit figure{width:160px}}
+.strip.wide figure{width:clamp(240px,40vw,560px)}
+.strip img{width:100%;border-radius:4px}
+.strip figcaption{margin-top:10px;font-size:14px;line-height:1.5;color:var(--mute)}
+.video{width:100%;border-radius:4px;background:#000;display:block}
+.pull{font:300 clamp(24px,2.6vw,36px)/1.3 var(--display);max-width:32ch}
+.pull cite{display:block;margin-top:14px;font:600 13px/1.4 var(--sans);font-style:normal;letter-spacing:.06em;color:var(--c300)}
+.btn{display:inline-flex;align-items:center;gap:10px;min-height:48px;padding:0 22px;border:1px solid var(--ink);color:var(--ink);text-decoration:none;font:600 14px/1 var(--sans);letter-spacing:.08em;text-transform:uppercase;border-radius:2px;transition:background .2s,color .2s}
+.btn:hover{background:var(--ink);color:var(--bg)}
+.grid2{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:20px}
+.grid2 img{width:100%;border-radius:4px}
+.mosaic{display:grid;grid-template-columns:minmax(0,3fr) minmax(0,2fr);gap:20px}
+.mosaic img{width:100%;height:100%;object-fit:cover;border-radius:4px}
+@media (max-width:700px){.grid2,.mosaic{grid-template-columns:minmax(0,1fr)}}
+.pano{overflow-x:auto;border-radius:4px}
+.pano img{height:clamp(220px,34vw,460px);width:auto;max-width:none;border-radius:4px}
+.hint{margin-top:10px;font-size:13px;color:var(--mute)}
+.contact{padding-top:clamp(96px,12vw,176px)}
+.contact h2{font:300 clamp(40px,6vw,92px)/1 var(--display);letter-spacing:-.02em}
+.contact h2 .q{margin-left:.07em}
+.contact ul{display:flex;flex-wrap:wrap;gap:12px 40px;margin-top:32px}
+.contact a{color:var(--ink-2);text-decoration:none;border-bottom:1px solid var(--line-2);padding-bottom:4px}
+.contact a:hover{color:var(--c300);border-color:var(--c300)}
+.no b{margin-right:0}.no .tot{color:#5C6461;font-weight:600;margin-right:10px}</style>
 </head>
-
 <body>
-
-  <a class="skip-link" href="#main-content">Skip to main content</a>
-  <div class="dot-grid-bg" aria-hidden="true"></div>
-
-  <!-- ============ HEADER / NAV (fixed on every breakpoint) ============ -->
-  <header class="site-header" id="top">
-    <div class="nav-pill">
-
-      <a class="logo" href="index.html" aria-label="Lavanya, back to top of page">
-        <svg class="logo-icon" viewBox="0 0 32 32" aria-hidden="true" focusable="false">
-          <img src="assets/images/logo.svg" alt="hand caricature that waves at you">
-        </svg>
-        <span class="logo-text">Lavanya</span>
-      </a>
-
-      <!-- Visible inline on desktop, hidden below 1024px -->
-      <nav class="primary-nav" aria-label="Primary">
-        <ul>
-          <li><a href="index.html#ux-design">Ux Design</a></li>
-          <li><a href="index.html#creative-lab">Creative lab</a></li>
-          <li><a href="index.html#about">About me</a></li>
-          <li><a href="index.html#contact-me">Contact me</a></li>
-        </ul>
-      </nav>
-
-      <!-- Visible below 1024px, hidden on desktop -->
-      <button type="button" class="menu-toggle" id="menu-toggle" aria-expanded="false" aria-controls="mobile-menu"
-        aria-label="Open menu">
-        <span class="hamburger-icon" aria-hidden="true">
-          <span></span><span></span><span></span>
-        </span>
-      </button>
-
+<a class="skip" href="#main">Skip to main content</a>
+<header class="top">
+  <a class="logo" href="index.html" aria-label="Lavanya Dhyani, home"><i aria-hidden="true"></i><span>Lavanya</span></a>
+  <nav aria-label="Primary"><a href="index.html#work">Work</a><a href="index.html#lab">Playground</a><a href="index.html#about">About</a><a href="index.html#contact">Contact</a></nav>
+</header>
+<main id="main">
+<section class="wrap hero" aria-labelledby="title">
+  <div class="hero-grid">
+    <div class="hero-copy">
+      <a class="back up" href="index.html#work"><span aria-hidden="true">←</span> All work</a>
+      <p class="kicker up">Samsung · Mobile OS · Self-initiated</p>
+      <h1 id="title" class="up">Software updates should ask, not assume.</h1>
+      <p class="lead up">A redesign of Samsung's auto-update flow. Today it takes over your screen and can't be undone; the redesign asks first and always leaves a way back.</p>
+      <dl class="facts up"><div><dt>Role</dt><dd>UX/UI design, research, prototyping</dd></div><div><dt>Duration</dt><dd>7 days</dd></div><div><dt>Type</dt><dd>Self-initiated, solo</dd></div></dl>
     </div>
-  </header>
-
-  <!-- ============ MOBILE / TABLET SLIDE-IN MENU ============ -->
-  <div class="mobile-menu" id="mobile-menu" role="dialog" aria-modal="true" aria-label="Site navigation"
-    aria-hidden="true">
-    <div class="mobile-menu-inner">
-      <div class="mobile-menu-header">
-        <a class="logo logo--light" href="index.html" aria-label="Lavanya, back to homepage">
-          <svg class="logo-icon" viewBox="0 0 32 32" aria-hidden="true" focusable="false">
-            <img src="assets/images/logo.svg" alt="hand caricature that waves at you">
-          </svg>
-          <span class="logo-text">Lavanya</span>
-        </a>
-        <button type="button" class="menu-close" id="menu-close" aria-label="Close menu">
-          <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
-            <path d="M5 5L19 19M19 5L5 19" stroke="currentColor" stroke-width="2" stroke-linecap="round" />
-          </svg>
-        </button>
-      </div>
-
-      <nav aria-label="Mobile">
-        <ul class="mobile-nav-list">
-          <li><a href="index.html#ux-design">Ux Design</a></li>
-          <li><a href="index.html#creative-lab">Creative lab</a></li>
-          <li><a href="index.html#about">About me</a></li>
-          <li><a href="index.html#contact-me">Contact me</a></li>
-        </ul>
-      </nav>
-    </div>
+    <figure class="hero-img up"><img src="assets/images/Samsung%20Hero%20image.png" alt="The redesigned update confirmation on a Samsung phone" width="543" height="628"></figure>
   </div>
-
-  <main id="main-content">
-
-    <!-- ===== HERO ===== -->
-    <section class="cs-hero">
-
-      <div class="cs-hero-inner">
-
-        <div class="cs-hero-text">
-          <a class="cs-back" href="index.html" aria-label="Back to portfolio">
-            <svg width="14" height="14" viewBox="0 0 14 14" aria-hidden="true" focusable="false" fill="none">
-              <path d="M9 2L4 7l5 5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"
-                stroke-linejoin="round" />
-            </svg>
-            Back
-          </a>
-          <h1 class="hero-reveal">Software updates should ask, not assume.</h1>
-          <ul class="cs-meta-list-case">
-            <li><span class="meta-label-case">Role:</span> Ux/UI Design, Research, Prototype </li>
-            <li><span class="meta-label-case">Duration:</span> 7 Days</li>
-            <li><span class="meta-label-case">Team:</span> Solo </li>
-          </ul>
-        </div>
-
-        <!-- Replace placeholder with your phone mockup PNG (transparent bg) -->
-        <div class="cs-hero-img-wrap">
-          <img src="./assets/images/Samsung Hero image.png" alt="Samsung update redesign shown on a phone"
-            loading="eager">
-        </div>
-
-      </div>
-    </section>
-
-
-
-    <!-- ===== where is the friction? ===== -->
-    <section class="friction-section">
-
-      <h2>Where is the friction?</h2>
-
-      <p class="friction-intro">
-        Samsung's auto-update notification is designed to help users stay current. <br> But in practice, it creates a
-        moment of forced urgency through an unexpected pop-up that demands immediate action, with no easy way to back
-        out once you've tapped "install now".
-        <br>
-        After interviewing some users and also doing some secondary research,
-        there were some friction points users that came up.
-      </p>
-
-      <!-- POINT 1 -->
-      <div class="friction-item">
-
-        <div class="friction-images">
-          <img src="assets/images/Where is the friction 1.PNG"
-            alt="illustration of a woman trying to book a taxi through app but accidentally clicking auto-update button instead">
-
-        </div>
-
-        <div class="friction-divider">
-          <div class="friction-dot"></div>
-        </div>
-
-        <div class="friction-content">
-
-          <blockquote class="Friction-quote">
-            "I was trying to book a cab to go home at night, and then
-            suddenly the auto-update pop-up came, making me accidentally
-            click the install button and restarting my phone"
-          </blockquote>
-
-          <p class="person-info">
-            S, 30 years old, Corporate employee
-          </p>
-
-          <ul>
-            <li>The auto-update screen comes rather abruptly without warning.</li>
-            <li>Once the update button is clicked, users are not given an option to cancel the update and have to force
-              restart their devices.</li>
-            <li>This can create frustration in time-sensitive situations.</li>
-          </ul>
-
-        </div>
-
-      </div>
-
-      <!-- POINT 2 -->
-      <div class="friction-item">
-
-        <div class="friction-images">
-          <img src="assets/images/Where is the friction 2 (1).PNG"
-            alt="Illustration of a guy confused about what the update is for and what it will change in his phone">
-
-        </div>
-
-        <div class="friction-divider">
-          <div class="friction-dot"></div>
-        </div>
-
-        <div class="friction-content">
-
-          <blockquote class="Friction-quote">
-            "I usually don't mind software updates if I am free,
-            but half the time I don't even know what I am updating for."
-          </blockquote>
-
-          <p class="person-info">
-            A, 21 years old, Student
-          </p>
-
-          <ul>
-            <li>Users felt there is lack of transparency regarding updates.</li>
-            <li>Users also have issues with storage and available space.</li>
-            <li>Users would like to know if they have enough space before updating.</li>
-          </ul>
-
-        </div>
-
-      </div>
-
-      <!-- POINT 3 -->
-      <div class="friction-item">
-
-        <div class="friction-images">
-          <img src="assets/images/where is the friction 3.PNG"
-            alt="Illustration of a person frustrated with frequent update pop-ups">
-
-        </div>
-
-        <div class="friction-divider">
-          <div class="friction-dot"></div>
-        </div>
-
-        <div class="friction-content">
-
-          <blockquote class="Friction-quote">
-            "The pop-ups are so frequent, I usually just disable them because they interrupt my work on the phone."
-          </blockquote>
-
-          <p class="person-info">
-            P, 26 years old, Freelancer
-          </p>
-
-          <ul>
-            <li>Users feel update interruptions are excessive.</li>
-            <li>Many disable auto updates completely.</li>
-            <li>Frequent prompts feel invasive and frustrating.</li>
-          </ul>
-
-        </div>
-
-      </div>
-
-    </section>
-
-    <!-- ===== CURRENT AUTO UPDATE FEATURE FLOW ===== -->
-    <section class="cs-section" aria-labelledby="flow-heading">
-      <div class="cs-inner">
-        <h2 id="flow-heading">Current Auto update feature flow</h2>
-        <p class="cs-desc">Samsung currently opens a page which gives the users a notification about Updates. </p>
-
-        <!-- Horizontal scrollable row of phone screenshots -->
-        <div class="cs-flow-row" role="list" aria-label="Current Samsung update flow screenshots">
-          <figure class="current-flow-samsung" role="listitem">
-            <img src="./assets/images/samsung_currentFlow.png" alt="1. User uses the device" loading="lazy">
-          </figure>
-        </div>
-      </div>
-    </section>
-
-    <!-- ===== USER GOALS / BUSINESS GOALS ===== -->
-    <section class="cs-section" aria-labelledby="goals-heading">
-      <div class="cs-inner">
-        <div class="cs-goals-grid">
-          <div>
-            <h2 id="goals-heading">How does this impact the users?</h2>
-
-            <ul class="cs-goal-list">
-              <li>Users feel that they <b>don't have a choice </b> when it comes to choosing their update timings as
-                this feature makes the updates feel forced.</li>
-              <li>They do not understand the <b>tech specifications </b> and feel mistrust regarding updating their
-                phones.</li>
-              <li>They feel like this feature is <b> sudden and abrupt. </b></li>
-              <li>There have been <b> comparisons with other OS systems </b>, where users have mentioned the update
-                features don't feel as invasive. </li>
-            </ul>
-          </div>
-          <div>
-            <h2>Why should the business care?</h2>
-            <p>Samsung needs users to actually install security updates and not ignore or defer them indefinitely.</p>
-            <ul class="cs-goal-list">
-              <li>Increase <b>update completion rates. </b></li>
-              <li>Reduce support queries from update confusion.</li>
-              <li><b> Retain user trust </b>with the operating system.</li>
-            </ul>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- ===== DESIGN PROCESS ===== -->
-    <section class="friction-section">
-
-      <h2>How did I bridge user and business needs?</h2>
-
-      <p class="friction-intro">
-        After identifying the friction points, I started to ideate and create a prototype for the redesign of the
-        auto-update feature. Through the process, I focused on making the update flow more transparent, giving users
-        autonomy, and easing them into the update screen.
-      </p>
-
-      <!-- POINT 1 -->
-      <div class="friction-item">
-
-        <div class="friction-images">
-          <img src="assets/images/DesignProcess_1.png"
-            alt="Prototype of redesigned auto-update screen. There is a pop-up asking for confirmation to update now or schedule for later.">
-
-        </div>
-
-        <div class="friction-divider">
-          <div class="friction-dot"></div>
-        </div>
-
-        <div class="friction-content">
-
-          <blockquote class="Friction-quote">
-            Update Transparency
-          </blockquote>
-          <ul>
-            <li>To avoid accidental updates, I decided to add a pop-up window to ask for a confirmation from the users.
-            </li>
-            <li>•This feature also can make room for giving user an estimate of how long and how much space the update
-              can take</li>
-          </ul>
-
-        </div>
-
-      </div>
-
-      <!-- POINT 2 -->
-      <div class="friction-item">
-
-        <div class="friction-images">
-          <img src="assets/images/DesignProcess_2.png"
-            alt="Illustration of a guy confused about what the update is for and what it will change in his phone">
-
-        </div>
-
-        <div class="friction-divider">
-          <div class="friction-dot"></div>
-        </div>
-
-        <div class="friction-content">
-
-          <blockquote class="Friction-quote">
-            Easing into the update Screen
-          </blockquote>
-          <ul>
-            <li>I wanted to create a transition screen/flow before the auto-update page pops up so users are not caught
-              off-guard and can be eased into the update screen. </li>
-
-          </ul>
-
-        </div>
-
-      </div>
-
-      <!-- POINT 3 -->
-      <div class="friction-item">
-
-        <div class="friction-images">
-          <img src="assets/images/DesignProcess_3.png"
-            alt="Illustration of a person frustrated with frequent update pop-ups">
-
-        </div>
-
-        <div class="friction-divider">
-          <div class="friction-dot"></div>
-        </div>
-
-        <div class="friction-content">
-
-          <blockquote class="Friction-quote">
-            Putting the Decision in Users' Hands
-          </blockquote>
-          <ul>
-            <li>I introduced an additional cancellation option, allowing users to stop the update process if the restart
-              timing was no longer convenient.</li>
-
-          </ul>
-
-        </div>
-
-      </div>
-
-      <!-- POINT 4 -->
-      <div class="friction-item">
-
-        <div class="friction-images">
-          <img src="assets/images/DesignProcess_4.png"
-            alt="Illustration of a person frustrated with frequent update pop-ups">
-
-        </div>
-
-        <div class="friction-divider">
-          <div class="friction-dot"></div>
-        </div>
-
-        <div class="friction-content">
-
-          <blockquote class="Friction-quote">
-            Making Manual updates easier
-          </blockquote>
-          <ul>
-            <li>Creating a tile for updates on the main settings screen makes it easy for users to navigate this.</li>
-            <li>Other competitor OS often have update alert on the settings page. </li>
-
-          </ul>
-
-        </div>
-
-      </div>
-
-      <video controls preload="metadata" poster="assets/images/Video thumnail V1.png" width="90%" height="50%">
-        <source src="assets/images/Samsung_ScreenFlow1.mov" type="video/mp4">
-        <track kind="captions" src="captions.vtt" srclang="en" label="English">
-
-      </video>
-    </section>
-
-    <!-- ===== USABILITY TESTING ===== -->
-    <section class="cs-section" aria-labelledby="usability-heading">
-      <div class="cs-inner">
-        <h2 id="usability-heading">What was the user feedback?</h2>
-        <p class="cs-desc">I showed these prototypes to some Samsung users to get their insights to further improve the
-          user flow. Certain points stood out while talking to the users. </p>
-
-        <blockquote class="cs-pull-quote">
-          <p>I like how I can cancel the update if i want to, however, I feel like adding animation before the
-            auto-update page doesn’t make this process feel less abrupt</p>
-          <cite>— Usability test participant</cite>
-        </blockquote>
-
-        <p class="cs-desc">Four of five participants completed the scheduling task first try. A user suggested adding
-          notification pop-up bar as a reminder: I considered this solution, however, it was also feeling distracting
-          and, from other user feedback, can often be ignored. </p>
-      </div>
-    </section>
-
-    <!-- ===== FINAL DESIGN ===== -->
-    <section class="cs-section" aria-labelledby="final-heading">
-      <div class="cs-inner">
-        <h2 id="final-heading">Final Design</h2>
-        <p class="cs-desc">The final prototype covers the full update flow: from the notification through scheduling,
-          confirmation, and the post-install summary.</p>
-
-        <video controls preload="metadata" poster="assets/images/Video thumnail V2.png" width="90%" height="50%">
-          <source src="assets/images/Samsung Update Figma recording-final.mp4" type="video/mp4">
-          <track kind="captions" src="captions.vtt" srclang="en" label="English">
-          Your browser does not support the video element.
-        </video>
-
-
-        <!-- Final screen grid (phone mockups) -->
-        <div class="cs-flow-row" role="list" aria-label="Current Samsung update flow screenshots">
-          <figure class="cs-flow-item" role="listitem">
-            <img src="./assets/images/SamsungFinal_1.png" alt="Notification on status bar" loading="lazy">
-            <figcaption>A notification highlight appears on the status bar.</figcaption>
-          </figure>
-          <figure class="cs-flow-item" role="listitem">
-            <img src="./assets/images/SamsungFinal_2.png" alt="Update page opens after notification on status bar"
-              loading="lazy">
-            <figcaption>Update page opens right after the notification.</figcaption>
-          </figure>
-          <figure class="cs-flow-item" role="listitem">
-            <img src="./assets/images/SamsungFinal_3.png" alt="Confirmation for updating" loading="lazy">
-            <figcaption>Once install button is clicked, users are asked to confirm.</figcaption>
-          </figure>
-          <figure class="cs-flow-item" role="listitem">
-            <img src="./assets/images/SamsungFinal_4.png" alt="Cancel option when update starting" loading="lazy">
-            <figcaption>During the Update, users get another opportunity to cancel the process.</figcaption>
-          </figure>
-
-        </div>
-    </section>
-
-    <!-- ===== IMPACT & REFLECTIONS ===== -->
-    <section class="cs-section" aria-labelledby="impact-heading">
-      <div class="cs-inner">
-        <div class="cs-two-col">
-          <div>
-            <h2 id="impact-heading">Impact</h2>
-            <ul class="cs-bullet-list">
-              <li>Users can make <b>informed decisions </b> instead of reacting to unexpected interruptions.</li>
-              <li>Transparency around updates <b>reduces confusion and frustration. </b></li>
-              <li>Flexible scheduling and cancellation options <b>improve perceived control. </b></li>
-              <li> The update process feels <b>collaborative rather than intrusive.</b></li>
-            </ul>
-          </div>
-          <div>
-            <h2>Reflections</h2>
-            <p>This project taught me how much friction can exist in the gap between a system's intentions and how users
-              experience it.
-              It also reinforced my belief that small interactions can have a significant impact on how users perceive a
-              product.
-              Sometimes improving an experience isn't about adding new functionality, but about making users feel
-              informed, respected, and in control.</p>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- ===== RESEARCH SCOPE ===== -->
-    <section class="cs-section" aria-labelledby="research-heading">
-      <div class="cs-inner">
-        <h2 id="research-heading">Next Steps</h2>
-        <p> This study focused primarily on mid-range Samsung Galaxy devices that were accessible to me during the
-          research process.
-          Future iterations would benefit from testing across a broader range of Samsung devices, One UI versions, and
-          user groups to validate whether these findings remain consistent across the ecosystem.</p>
-
-    </section>
-    <!-- ===== other projects ===== -->
-    <section class="my-other-projects" aria-labelledby="research-heading">
-      <div class="other-projects">
-        <h2 id="research-heading">Other projects</h2>
-        <div class="other-proj-img-container">
-          <div class="projects-thumbnails">
-            <a href=SodaShakeRace.html class="other-proj-link">
-              <img src="assets/images/sodashakerace-thumnail.png" class="other-proj-img"
-                alt="soda shake race thumbnail"> </a>
-            <figcaption> <a href=SodaShakeRace.html class="other-proj-link"> Soda Shake Race </a>
-            </figcaption>
-          </div>
-          <div class="projects-thumbnails"> <a href=Boroline.html class="other-proj-link">
-              <img src="assets/images/boroline-thumnail.png" class="other-proj-img" alt="soda shake race thumbnail"></a>
-            <figcaption> <a href=Boroline.html class="other-proj-link">Boroline </a></figcaption>
-          </div>
-        </div>
-
-
-    </section>
-    <!-- ============ Contact info ============ -->
-    <section class="contact-me" id="contact-me">
-      <div class="contact-heading">
-        <h2> Enjoyed my work? Let's chat.</h2>
-        <div class="contact-icons"></div>
-      </div>
-      <div class="contact-list">
-        <ul class="contact information">
-          <li class="contact-list"> <img class="contact-icons" src="assets\images\email-svgrepo-com.svg"
-              alt="email icon"> <a href="mailto:lavanyadhyani30@gmail.com" class="contact-links"
-              target="_blank">lavanyadhyani30@gmail.com </a></li>
-          <li class="contact-list"> <img class="contact-icons" src="assets\images\instagram-svgrepo-com.svg"
-              alt="instagram logo icon"> <a
-              href="https://www.instagram.com/turtle_sambar?utm_source=ig_web_button_share_sheet&igsh=ZDNlZDc0MzIxNw=="
-              class="contact-links" target="_blank">turtle_sambar</a></li>
-          <li class="contact-list"> <img class="contact-icons" src="assets\images\linkedin-svgrepo-com.svg"
-              alt="Linkedin logo icon"> <a href="https://www.linkedin.com/in/lavanya-dhyani-18b6351b6/"
-              class="contact-links" target="_blank">Lavanya Dhyani</a></li>
-        </ul>
-      </div>
-      <a href="https://forms.gle/J1qHpNPvdezKKwYs8" target="_blank">
-        <button class="body-button"> Contact form
-        </button> </a>
-    </section>
-
-    <p class="copyright"> The website and its work are properties of Lavanya Dhyani, 2026 &copy;</p>
-
-  </main>
-
-  <button id="backToTop" aria-label="Go to top">
-    ↑
-  </button>
-
-
-
-  <script src="./js/script.js"></script>
-  <script src="./js/slow-scroll.js"></script>
+</section>
+<section class="wrap sec" aria-labelledby="h-ctx">
+  <div class="row">
+    <div class="side"><div class="stick"><p class="no up"><b>02</b><span class="tot">/10</span>Context</p><h2 class="h2 up" id="h-ctx">The update that doesn't ask.</h2></div></div>
+    <div>
+  <p class="big up">The update page opens on its own, over whatever you're doing. Tap "Install now" and the phone restarts, with no way back.</p>
+  <figure class="shot up gap"><img src="assets/images/samsung_currentFlow.png" alt="The current flow: the home screen, the Software update page that opens by itself with Schedule install and Install now, and the Getting ready to restart notice" width="1632" height="1113" loading="lazy">
+    <figcaption><b>Samsung's current flow.</b> You're using your phone, the update page takes over, and once you tap "Install now" there's no cancel.</figcaption></figure>
+  <p class="p up gap">Updates matter: they carry security fixes, and Samsung needs people to actually install them. But the way it asks works against that. This was a self-initiated project, and I gave it a week.</p></div>
+  </div>
+</section>
+<section class="wrap sec" aria-labelledby="h-inv">
+  <div class="row">
+    <div class="side"><div class="stick"><p class="no up"><b>03</b><span class="tot">/10</span>Investigation</p><h2 class="h2 up" id="h-inv">People would rather switch it off.</h2></div></div>
+    <div>
+  <p class="lede up">I started on Samsung user forums. The most common thread wasn't about a bad update. It was people asking <b>how to turn auto-updates off completely</b>. That was the real gap: the feature was so frustrating that people chose fewer security fixes over living with it.</p>
+  <p class="lede up">That reaction has a name. <span class="law">Psychological reactance</span> is what happens when people feel a choice is being taken away from them: they push back, often by rejecting the whole thing. A forced update doesn't just annoy people, it teaches them to opt out.</p>
+  <p class="lede up">I then interviewed 3 Samsung users, found through a story I posted asking for Samsung users. From the interviews and the forum research, I built three personas.</p></div>
+  </div>
+</section>
+<section class="wrap" style="margin-top:clamp(32px,4vw,56px)"><div class="item up"><div class="pic "><img src="assets/images/Where%20is%20the%20friction%201.PNG" alt="Illustration of a woman booking a cab at night and accidentally tapping Install now when the update pop-up appears" width="2114" height="2388" loading="lazy"></div><div><p class="q">"I was trying to book a cab to go home at night, and then suddenly the auto-update pop-up came, making me accidentally click the install button and restarting my phone"</p><p class="who">Persona S, 30, corporate employee</p><ul class="list"><li>The update screen appears without warning.</li><li>Once install is tapped, there's no cancel: only a forced restart.</li><li>In a time-sensitive moment, that's more than an annoyance.</li></ul></div></div><div class="item up"><div class="pic "><img src="assets/images/Where%20is%20the%20friction%202%20%281%29.PNG" alt="Illustration of a man confused about what an update will change" width="2114" height="2388" loading="lazy"></div><div><p class="q">"I usually don't mind software updates if I am free, but half the time I don't even know what I am updating for."</p><p class="who">Persona A, 21, student</p><ul class="list"><li>No clear sense of what the update changes.</li><li>Worries about storage, and whether there's enough space.</li></ul></div></div><div class="item up"><div class="pic "><img src="assets/images/where%20is%20the%20friction%203.PNG" alt="Illustration of a person frustrated by repeated update pop-ups" width="2114" height="2388" loading="lazy"></div><div><p class="q">"The pop-ups are so frequent, I usually just disable them because they interrupt my work on the phone."</p><p class="who">Persona P, 26, freelancer</p><ul class="list"><li>The prompts feel excessive and invasive.</li><li>Turning auto-updates off feels like the only fix.</li></ul></div></div><p class="hint up">S, A and P are personas built from 3 interviews and forum research, not individual participants.</p></section>
+<section class="wrap sec" aria-labelledby="h-ins">
+  <div class="row">
+    <div class="side"><div class="stick"><p class="no up"><b>04</b><span class="tot">/10</span>Insights</p><h2 class="h2 up" id="h-ins">What it changed.</h2></div></div>
+    <div>
+  <ol class="ins">
+    <li class="up"><span class="n">01</span><p>The update page opens over whatever you're doing.</p><p>It arrives exactly where your thumb already is. By <span class="law">Fitts's law</span>, the biggest, closest target is the easiest to hit, and here that target is "Install now". Accidental installs are designed in.</p></li>
+    <li class="up"><span class="n">02</span><p>After "Install now", there's no way back.</p><p>One mistaken tap costs minutes of a dead phone. <span class="law">User control and freedom</span> asks for an emergency exit; this flow has none.</p></li>
+    <li class="up"><span class="n">03</span><p>People don't know what they're agreeing to.</p><p>Without time or storage up front, every update is a gamble. <span class="law">Visibility of system status</span>: people trust what they can see coming.</p></li>
+    <li class="up"><span class="n">04</span><p>Forum users ask how to disable updates altogether.</p><p>Forcing the choice makes people reject it. If the flow felt like their decision, they'd have less reason to opt out.</p></li>
+  </ol></div>
+  </div>
+</section>
+<section class="wrap sec" aria-labelledby="h-str">
+  <div class="row">
+    <div class="side"><div class="stick"><p class="no up"><b>05</b><span class="tot">/10</span>Strategy</p><h2 class="h2 up" id="h-str">Ask, don't assume.</h2></div></div>
+    <div>
+  <p class="big up">Give the decision back to the person, <em>and updates stop feeling like something done to them.</em></p>
+  <ul class="list up gap">
+    <li><b>Ask before acting.</b> Nothing installs on a single tap.</li>
+    <li><b>Always leave a way back.</b> Changing your mind is possible until the restart actually happens.</li>
+    <li><b>Say what it will cost.</b> Time and space, before you agree.</li>
+    <li><b>Arrive gently, and wait to be found.</b> No sudden takeover, and an easy route back to the update later.</li>
+  </ul>
+  <p class="p up gap">I started out designing only for the person holding the phone. Feedback from UX designers I know pointed at the other side: Samsung needs updates installed, and every person who disables them is a security risk. On closer look the two goals pointed the same way. A flow people don't resent is a flow they don't switch off.</p></div>
+  </div>
+</section>
+<section class="wrap sec" aria-labelledby="h-dec">
+  <div class="row">
+    <div class="side"><div class="stick"><p class="no up"><b>06</b><span class="tot">/10</span>Decision log</p><h2 class="h2 up" id="h-dec">Four calls that shaped it.</h2></div></div>
+    <div><article class="dec" aria-labelledby="d1">
+  <h3 id="d1" class="up"><span>01</span>A confirmation before anything installs</h3>
+  <div class="dgrid up">
+    <dl><dt>Problem</dt><dd>A single tap on "Install now" restarts the phone, and that tap is often an accident.</dd><dt>Considered</dt><dd>Moving or shrinking the button; a confirmation step.</dd><dt>Trade-off</dt><dd>One extra tap for people who meant to update, so nobody updates by mistake.</dd></dl>
+    <div><p class="choice">Tapping "Install now" opens a short "Do you want to update?" check, with how long the update will take and how much space it needs. Those figures come from the update itself.</p><p class="why"><span class="law">Error prevention</span>: the cheapest error is the one stopped before it happens. A second, deliberate tap separates intent from accident.</p><p class="why"><span class="law">Visibility of system status</span>: showing the time and space up front answers persona A's question before it becomes a worry.</p></div>
+  </div><div class="gap-s" style="max-width:340px"><figure class="shot up"><img src="assets/images/DesignProcess_1.png" alt="Do you want to update? confirmation over the update page" width="390" height="441" loading="lazy"><figcaption><b>Confirm first.</b></figcaption></figure></div>
+</article>
+<article class="dec" aria-labelledby="d2">
+  <h3 id="d2" class="up"><span>02</span>A way back while the phone gets ready</h3>
+  <div class="dgrid up">
+    <dl><dt>Problem</dt><dd>Even a deliberate install can come at the wrong moment, and today there's no undo.</dd><dt>Considered</dt><dd>Leaving cancellation to the scheduling screen; adding a cancel to the restart notice.</dd><dt>Trade-off</dt><dd>An update can be delayed again. I chose that over a feature people switch off.</dd></dl>
+    <div><p class="choice">While the phone is getting ready to restart, the notice now has a Cancel option.</p><p class="why"><span class="law">User control and freedom</span>: people explore more confidently when they know they can back out.</p><p class="why"><span class="law">Psychological reactance</span>: a choice you can reverse feels like your own, which is exactly what stops people from disabling updates.</p></div>
+  </div><div class="gap-s" style="max-width:340px"><figure class="shot up"><img src="assets/images/DesignProcess_3.png" alt="Getting ready to restart notice with a Cancel option" width="390" height="441" loading="lazy"><figcaption><b>Cancel, until the restart.</b></figcaption></figure></div>
+</article>
+<article class="dec" aria-labelledby="d3">
+  <h3 id="d3" class="up"><span>03</span>A gentler arrival, changed by testing</h3>
+  <div class="dgrid up">
+    <dl><dt>Problem</dt><dd>The update page takes over the screen with no warning.</dd><dt>Considered</dt><dd>A transition animation before the page; a notification; a highlight on the status bar.</dd><dt>Trade-off</dt><dd>A highlight is easier to miss than a full-screen page. I chose being noticed over taking over.</dd></dl>
+    <div><p class="choice">My first version eased in with an animation. In walkthroughs, a participant said the animation didn't make it feel any less abrupt. The final version uses a highlight on the status bar instead, so the update announces itself before it appears.</p><p class="why">I didn't use a notification, although one participant suggested it. That was my own judgement: people see so many notifications that they stop noticing them. <span class="law">Habituation</span> means a frequent signal fades into the background, and an update reminder would join the pile.</p><p class="why">A highlight on the status bar works through <span class="law">the isolation effect</span>: one element that looks different from its surroundings gets noticed, without interrupting what you're doing.</p></div>
+  </div><div class="pair gap-s"><figure class="shot up"><img src="assets/images/DesignProcess_2.png" alt="First version: a transition animation before the update page" width="390" height="441" loading="lazy"><figcaption><b>Version 1.</b> An animation before the page.</figcaption></figure><figure class="shot up lower"><img src="assets/images/SamsungFinal_1.png" alt="Final version: a highlight on the status bar before the update page" width="262" height="521" loading="lazy"><figcaption><b>Final.</b> A highlight on the status bar.</figcaption></figure></div>
+</article>
+<article class="dec" aria-labelledby="d4">
+  <h3 id="d4" class="up"><span>04</span>An update you can find again</h3>
+  <div class="dgrid up">
+    <dl><dt>Problem</dt><dd>If people postpone the update, getting back to it means digging through Settings.</dd><dt>Considered</dt><dd>Relying on reminders; a tile at the top of Settings.</dd><dt>Trade-off</dt><dd>One more item at the top of Settings while an update waits.</dd></dl>
+    <div><p class="choice">A "Software update ready" tile sits at the top of the main Settings screen until the update is installed. Scheduling stays as Samsung designed it.</p><p class="why"><span class="law">Jakob's law</span>: people expect a product to work like the others they use. Other phone systems put pending updates at the top of Settings, so that's where people look.</p><p class="why"><span class="law">Recognition over recall</span>: a visible tile means nobody has to remember where the update lives.</p></div>
+  </div><div class="gap-s" style="max-width:340px"><figure class="shot up"><img src="assets/images/DesignProcess_4.png" alt="Settings with a Software update ready tile at the top" width="390" height="441" loading="lazy"><figcaption><b>Waiting where people look.</b></figcaption></figure></div>
+</article></div>
+  </div>
+</section>
+<section class="wrap sec" aria-labelledby="h-exp">
+  <div class="row">
+    <div class="side"><div class="stick"><p class="no up"><b>07</b><span class="tot">/10</span>Experience</p><h2 class="h2 up" id="h-exp">The flow, before and after testing.</h2></div></div>
+    <div>
+  <div class="cols">
+    <figure class="shot up"><video class="video" controls preload="metadata" poster="assets/images/Video%20thumnail%20V1.png"><source src="assets/images/Samsung_ScreenFlow1.mov" type="video/mp4">Your browser does not support the video element.</video>
+      <figcaption><b>Version 1,</b> designed from the interviews. Animation, update page, confirmation, cancel.</figcaption></figure>
+    <figure class="shot up"><video class="video" controls preload="metadata" poster="assets/images/Video%20thumnail%20V2.png"><source src="assets/images/Samsung%20Update%20Figma%20recording-final.mp4" type="video/mp4">Your browser does not support the video element.</video>
+      <figcaption><b>Final version,</b> after the walkthroughs. The status bar highlight replaces the animation.</figcaption></figure>
+  </div>
+  <div class="strip fit up gap">
+    <figure><img src="assets/images/SamsungFinal_1.png" alt="Highlight on the status bar" width="262" height="521" loading="lazy"><figcaption>A highlight on the status bar.</figcaption></figure>
+    <figure><img src="assets/images/SamsungFinal_2.png" alt="Update page" width="245" height="488" loading="lazy"><figcaption>Then the update page.</figcaption></figure>
+    <figure><img src="assets/images/SamsungFinal_3.png" alt="Confirmation before updating" width="245" height="488" loading="lazy"><figcaption>Confirm, with time and space.</figcaption></figure>
+    <figure><img src="assets/images/SamsungFinal_4.png" alt="Cancel while getting ready to restart" width="245" height="488" loading="lazy"><figcaption>Cancel, until the restart.</figcaption></figure>
+  </div></div>
+  </div>
+</section>
+<section class="wrap sec" aria-labelledby="h-imp">
+  <div class="row">
+    <div class="side"><div class="stick"><p class="no up"><b>08</b><span class="tot">/10</span>Where it stands</p><h2 class="h2 up" id="h-imp">A concept, tested in walkthroughs.</h2></div></div>
+    <div>
+  <p class="big up">No usage data. <em>This is a self-initiated concept, so I can't measure update rates. What I have is how people reacted to it.</em></p>
+  <div class="cols gap">
+    <div class="up"><p class="label">How I tested</p><ul class="list gap-s"><li>Low-fidelity prototypes, walked through with the 3 people I'd interviewed</li><li>Feedback from UX designers I know</li></ul></div>
+    <div class="up"><p class="label">What it changed</p><ul class="list gap-s"><li>The animation didn't feel less abrupt, so I replaced it with a status bar highlight</li><li>Participants liked being able to cancel</li><li>Designers pushed me to weigh Samsung's need for installed updates</li></ul></div>
+  </div>
+  <blockquote class="pull up gap">I like how I can cancel the update if I want to, however, I feel like adding animation before the auto-update page doesn't make this process feel less abrupt<cite>Walkthrough participant</cite></blockquote></div>
+  </div>
+</section>
+<section class="wrap sec" aria-labelledby="h-ref">
+  <div class="row">
+    <div class="side"><div class="stick"><p class="no up"><b>09</b><span class="tot">/10</span>Reflection</p><h2 class="h2 up" id="h-ref">What I'd take forward.</h2></div></div>
+    <div>
+  <p class="big up">Sometimes the fix isn't a new feature. It's asking first.</p>
+  <div class="cols gap">
+    <div class="up"><p class="label">What I learned</p><ul class="list gap-s"><li>I designed for the user first and only later saw the business need. They turned out to point the same way, but I'd look at both from the start.</li><li>An idea that sounds calming, like an animation, still needs testing. Mine didn't work.</li></ul></div>
+    <div class="up"><p class="label">What's next</p><ul class="list gap-s"><li><b>Other devices.</b> I worked on mid-range Galaxy phones; other models and One UI versions may behave differently.</li><li><b>A post-update summary.</b> By the <span class="law">peak-end rule</span>, people remember how an experience ends, so ending on what improved could change how updates feel.</li><li><b>Repeated delays.</b> What happens when someone keeps postponing, and how to nudge gently without forcing.</li></ul></div>
+  </div></div>
+  </div>
+</section>
+<section class="wrap sec" aria-labelledby="h-cred">
+  <div class="row">
+    <div class="side"><div class="stick"><p class="no up"><b>10</b><span class="tot">/10</span>Credits</p><h2 class="h2 up" id="h-cred">Who did what.</h2></div></div>
+    <div>
+  <dl class="cred up">
+    <div><dt>Me</dt><dd>Solo, self-initiated. Forum research, interviews, personas, flows, prototypes and walkthroughs.</dd></div>
+    <div><dt>Feedback</dt><dd>The 3 people I interviewed, and UX designers I know.</dd></div>
+    <div><dt>Samsung</dt><dd>The existing update page and scheduling screen, which I kept as they are.</dd></div>
+  </dl></div>
+  </div>
+</section>
+<section class="wrap sec" aria-labelledby="h-more">
+  <p class="no"><b>→</b><span id="h-more">Other projects</span></p>
+  <div class="more"><a href="Kiosk.html"><img src="assets/images/AI%20Kiosk_Thmbnai.png" alt="" loading="lazy"><h3>MEDNET AI Kiosk</h3></a>
+<a href="SodaShakeRace.html"><img src="assets/soda.webp" alt="" loading="lazy"><h3>Soda Shake Race</h3></a></div>
+</section>
+<section class="wrap contact" aria-labelledby="h-contact">
+  <h2 id="h-contact">Enjoyed my work<span class="q">?</span> Let's chat.</h2>
+  <ul>
+    <li><a href="mailto:lavanyadhyani30@gmail.com">lavanyadhyani30@gmail.com</a></li>
+    <li><a href="https://www.linkedin.com/in/lavanya-dhyani-18b6351b6/" target="_blank" rel="noopener">LinkedIn<span class="sr"> (opens in a new tab)</span></a></li>
+    <li><a href="https://www.instagram.com/turtle_sambar" target="_blank" rel="noopener">Instagram<span class="sr"> (opens in a new tab)</span></a></li>
+    <li><a href="https://forms.gle/J1qHpNPvdezKKwYs8" target="_blank" rel="noopener">Contact form<span class="sr"> (opens in a new tab)</span></a></li>
+  </ul>
+</section>
+</main>
+<footer class="end"><span>© 2026 Lavanya Dhyani</span><a href="#main">Back to top ↑</a></footer>
+<script>
+(() => {
+  const still = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const els = [...document.querySelectorAll(".up")];
+  if (still || !("IntersectionObserver" in window)) els.forEach(e => e.classList.add("in"));
+  else { const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); } }), { rootMargin: "0px 0px -6% 0px", threshold: .08 }); els.forEach(e => io.observe(e)); }
+})();
+</script>
 </body>
-
 </html>
