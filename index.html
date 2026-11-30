@@ -982,6 +982,7 @@ body.still .head img{animation:none}
 .sk-idx button[aria-current="true"]{font-weight:700;color:var(--ld-text-primary)}
 .sk-idx button[aria-current="true"] span:first-child{font-weight:700;color:var(--c300)}
 </style>
+<script>try{if(sessionStorage.getItem("ld-seen")==="1")document.documentElement.classList.add("ld-seen")}catch(e){}</script><style>.ld-seen #loader{display:none!important}</style>
 </head>
 <body>
 <a class="ld-skip-link" href="#main">Skip to main content</a>
@@ -1181,17 +1182,14 @@ body.still .head img{animation:none}
   const pad = (n, l) => String(Math.max(0, Math.floor(n))).padStart(l, "0");
   const clock = () => { const d = new Date(); return pad(d.getHours(),2)+":"+pad(d.getMinutes(),2)+":"+pad(d.getSeconds(),2); };
 
-  <button id="backToTop" aria-label="Go to top">
-    <span>↑</span>
-</button>
-
-  <script src="js/script.js"></script>
   /* ============ LOADER ============ */
   const header = $("site-header"), main = $("main");
   header.inert = true; main.inert = true;
   const dotsWrap = $("loader-dots"), num = $("loader-num");
   const DOTS = 28; const dots = [];
   for (let i = 0; i < DOTS; i++) { const d = document.createElement("i"); dotsWrap.appendChild(d); dots.push(d); }
+  // requestAnimationFrame can stall (background tab, some browsers), so fall back to a timer
+  const nextTick = cb => { let done = false; const go = t => { if (!done) { done = true; cb(performance.now()); } }; requestAnimationFrame(go); setTimeout(go, 60); };
   const DUR = reduced ? 450 : 4700;   // loading screen runs 2s longer
   const t0 = performance.now();
   let loaded = false, closed = false;
@@ -1202,7 +1200,7 @@ body.still .head img{animation:none}
     num.textContent = pad(e * 100, 3);
     const on = Math.round(e * DOTS);
     for (let i = 0; i < DOTS; i++) { dots[i].className = i < on - 1 ? "on" : (i === on - 1 ? "hot" : ""); }
-    if (p < 1) requestAnimationFrame(loaderTick); else setTimeout(onLoaded, reduced ? 0 : 200);
+    if (p < 1) nextTick(loaderTick); else setTimeout(onLoaded, reduced ? 0 : 200);
   }
   /* loading done: swap the progress bar for the two choices */
   function onLoaded() {
@@ -1213,6 +1211,7 @@ body.still .head img{animation:none}
   }
   function closeGate(choice) {
     if (closed || !loaded) return; closed = true;
+    try { sessionStorage.setItem("ld-seen", "1"); } catch (e) {}   // loading screen shows once per visit
     const loader = $("loader");
     header.inert = false; main.inert = false;
     if (reduced) loader.hidden = true;
@@ -1228,10 +1227,8 @@ body.still .head img{animation:none}
   $("loader").tabIndex = -1; setTimeout(() => $("loader").focus({ preventScroll: true }), 50);   // focus the dialog, not the button
   document.addEventListener("keydown", e => { if (e.key === "Escape" && loaded && !closed) closeGate("plain"); });
   let seenLoader = false; try { seenLoader = sessionStorage.getItem("ld-seen") === "1"; } catch (e) {}
-  if (seenLoader) { loaded = true; $("loader").hidden = true; setTimeout(() => closeGate("plain"), 0); }
-  else requestAnimationFrame(loaderTick);
-
-   <!-- ============ contact me ============ -->
+  if (seenLoader) { loaded = true; $("loader").hidden = true; setTimeout(() => closeGate("plain"), 0); }   // returning in the same visit: skip the loading screen
+  else nextTick(loaderTick);
 
 
   /* ============ HOW I WORK: tiny halftone animations, one per principle ============ */
@@ -2411,5 +2408,6 @@ body.still .head img{animation:none}
 })();
 
 </script>
+<script>/* failsafe: never leave the loading screen up */setTimeout(function(){var l=document.getElementById("loader");if(l&&!l.hidden){l.hidden=true;["main","site-header"].forEach(function(i){var e=document.getElementById(i);if(e)e.inert=false;});}},10000);</script>
 </body>
 </html>
