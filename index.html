@@ -914,7 +914,7 @@ body.still .lab-media img{transition:none}
 .about-pic{position:relative;margin:0;aspect-ratio:691/739;border-radius:var(--ld-radius-md);overflow:hidden;background:#0E1420;border:1px solid var(--ld-border-subtle)}
 .about-pic img,.about-pic canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
 .about-pic img{object-fit:cover}
-.about-pic.js img{opacity:0}.about-pic.js.done img{opacity:1}.about-pic.done canvas{opacity:0}
+.about-pic.js{background:none;border-color:transparent}.about-pic.js img{opacity:0}.about-pic.js.done img{opacity:1}.about-pic.done canvas{opacity:0}
 @media (max-width:900px){.about-grid{grid-template-columns:1fr}.about-pic{max-width:440px}}
 
 /* ================= SKILLS: scroll-driven radar ================= */
@@ -1857,7 +1857,7 @@ body.still .head img{animation:none}
           if (v > .55 && mask[k] > .6) bright[brightN++] = k;
           if (v < .12) continue;   // empty cell: the cached dot pattern already covers it
           if (inText && v > .55) v = .55;
-          const r = mode === "camera" ? Math.max(1, Math.round(v * 4) / 4 * maxR) : Math.max(.7, v * maxR);   // camera: four snapped sizes; flower: smooth tone
+          const r = mode === "camera" ? Math.max(1, Math.round(v * 4) / 4 * maxR * .8) : Math.max(.7, v * maxR);   // camera: four snapped sizes; flower: smooth tone
           let b;
           if (inText) b = v > .3 ? "grey" : "deep";
           else if (tr > .2) {
