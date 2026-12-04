@@ -823,6 +823,7 @@ body.still .split .w > span,body.still .up{transition:none;transform:none;opacit
 .hero h1 .line{display:block}
 .hud{position:absolute;z-index:3;bottom:clamp(36px,6vh,64px);right:var(--ld-margin)}
 .hud-ctrls{display:flex;gap:8px}
+.cam-note{position:absolute;right:0;bottom:calc(100% + 10px);width:min(340px,80vw);margin:0;padding:10px 12px;background:var(--ld-bg-canvas);border:1px solid var(--ld-border-subtle);color:var(--ld-text-primary);font:400 13px/1.45 var(--ld-font-sans)}
 .pause-btn{display:inline-flex;align-items:center;gap:10px;min-height:44px;padding:0 16px;background:var(--ld-bg-canvas);color:var(--ld-text-primary);border:1px solid var(--ld-border-subtle);border-radius:2px;font:500 12px/1 var(--ld-font-sans);letter-spacing:.14em;text-transform:uppercase;cursor:pointer;transition:border-color .2s,background-color .2s}
 .pause-btn:hover{border-color:var(--ld-border-strong)}
 .pause-btn svg{width:12px;height:12px}
@@ -1027,6 +1028,7 @@ body.still .head img{animation:none}
       <h1 id="hero-heading"><span class="line">A <span class="hl">human</span> perspective</span> <span class="line">in a digital world.</span></h1>
     </div>
     <div class="hud" id="hud">
+      <p class="cam-note" id="cam-note" role="alert" hidden></p>
       <div class="hud-ctrls">
         <button type="button" class="pause-btn" id="cam-btn" aria-pressed="false"><span class="rec" aria-hidden="true"></span>Camera <span class="cam-state" id="cam-state" aria-hidden="true">Off</span></button>
         <button type="button" class="pause-btn" id="pause-btn" aria-pressed="false">
@@ -2017,7 +2019,8 @@ body.still .head img{animation:none}
       trail.fill(0); camPrev = null; camBg = null;
     }
     function stopCam() { if (stream) { stream.getTracks().forEach(t => t.stop()); stream = null; } video.srcObject = null; }
-    async function startCam() {
+    async function startCam(fromButton) {
+      if (note) note.hidden = true;
       if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) { fallback("Camera isn’t available here, so the page is animating on its own."); return; }
       camBtn.disabled = true; say("Requesting camera…");
       try {
@@ -2027,13 +2030,22 @@ body.still .head img{animation:none}
         if (!running && !userPaused) play();
       } catch (err) {
         stopCam();
+        if (fromButton) {   // the browser stays silent when the camera is blocked, so say what happened and how to fix it
+          const n = err && err.name;
+          camNote(n === "NotAllowedError" || n === "SecurityError" ? "Your browser has blocked the camera for this site. Click the icon at the left of the address bar, set Camera to Allow, then press Camera again."
+            : n === "NotReadableError" || n === "AbortError" ? "Another app is using your camera. Close it, then press Camera again."
+            : n === "NotFoundError" || n === "OverconstrainedError" ? "No camera was found on this device."
+            : "Couldn’t start the camera. Try reloading the page.");
+        }
         fallback(err && err.name === "NotAllowedError" ? "Camera access wasn’t allowed, so the page is animating on its own." : "Couldn’t start the camera, so the page is animating on its own.");
       } finally { camBtn.disabled = false; }
     }
+    const note = $("cam-note");
+    function camNote(msg) { if (!note) return; note.textContent = msg; note.hidden = false; clearTimeout(camNote.t); camNote.t = setTimeout(() => { note.hidden = true; }, 10000); }
     function fallback(msg) { CFG.seed = Math.random() * 1000; seedShapes(); setMode("generative"); say(msg); }
     camBtn.addEventListener("click", () => {
       if (mode === "camera") { stopCam(); setMode("generative"); say("Camera off. The page is animating on its own."); }
-      else startCam();
+      else startCam(true);
     });
     window.addEventListener("pagehide", stopCam);
 
