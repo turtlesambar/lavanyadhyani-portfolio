@@ -911,9 +911,11 @@ body.still .lab-media img{transition:none}
 .wordface img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0}
 .about-copy p{background:var(--ld-bg-canvas);color:var(--ld-text-secondary);max-width:60ch;padding:2px 8px;margin:0 0 16px -8px}
 .about-copy .about-big{color:var(--ld-text-primary);font-family:var(--font-display);font-weight:400;font-size:clamp(26px,2.6vw,40px);line-height:1.2;margin-bottom:var(--ld-space-24);max-width:26ch}
-.face-stack{position:relative}
-.pola{position:absolute;left:50%;top:50%;z-index:2;width:104%;height:auto;pointer-events:none;transform:translate(-50%,-50%) rotate(-4deg);filter:drop-shadow(0 22px 36px rgba(0,0,0,.6))}
-@media (max-width:900px){.about-grid{grid-template-columns:1fr}.wordface,.face-stack{max-width:440px}}
+.about-pic{position:relative;margin:0;aspect-ratio:691/739;border-radius:var(--ld-radius-md);overflow:hidden;background:#0E1420;border:1px solid var(--ld-border-subtle)}
+.about-pic img,.about-pic canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
+.about-pic img{object-fit:cover}
+.about-pic.js img{opacity:0}.about-pic.js.done img{opacity:1}.about-pic.done canvas{opacity:0}
+@media (max-width:900px){.about-grid{grid-template-columns:1fr}.about-pic{max-width:440px}}
 
 /* ================= SKILLS: scroll-driven radar ================= */
 .skills{position:relative;z-index:1;height:calc(100vh + (var(--n) - 1) * 50vh + 35vh);margin-top:var(--ld-section-md)}
@@ -1131,17 +1133,15 @@ body.still .head img{animation:none}
     <div class="inner">
       <header class="sec-head"><h2 class="ld-display split" id="about-heading">Meet the designer</h2></header>
       <div class="about-grid">
-        <div class="face-stack" id="face-stack">
-          <figure class="wordface" id="wordface">
-            <img src="assets/face.webp" alt="Lavanya smiling and winking, wearing headphones" width="305" height="326">
-            <canvas aria-hidden="true"></canvas>
-          </figure>
-          <img class="pola" src="assets/polaroid.webp" alt="Polaroid photo of Lavanya" width="357" height="372" loading="lazy">
-        </div>
+        <figure class="about-pic" id="about-pic">
+          <img src="assets/about-photo.webp" alt="Lavanya smiling and giving a thumbs up" width="691" height="739">
+          <canvas aria-hidden="true"></canvas>
+        </figure>
         <div class="about-copy">
-          <p class="about-big up">Hi! I’m Lavanya. I design intuitive digital experiences that make <span class="hl">complicated systems</span> feel a little <span class="hl">more human</span>.</p>
-          <p class="ld-body-lg up" style="--d:100ms">My work is driven by empathy and a love of play. I’m fascinated by how people feel, move and interact, and I believe great design, like great storytelling, should make people feel understood and included.</p>
-          <p class="ld-body-lg up" style="--d:180ms">I bring curiosity, collaboration and a knack for turning complex problems into simple, intuitive solutions. Always experimenting, always learning.</p>
+          <p class="about-big up">Hi! I’m Lavanya. I <span class="hl">connect the dots</span> in complicated systems so the people using them <span class="hl">don’t have&nbsp;to</span>.</p>
+          <p class="ld-body-lg up" style="--d:100ms">I’m a digital product designer who thinks in systems. Right now that means hospital software, where a single surgery touches nine different roles, and a cluttered screen costs a tired doctor time they don’t have. Before I design anything, I ask one question: is this solving a problem, or creating another one?</p>
+          <p class="ld-body-lg up" style="--d:180ms">I start with the whole journey, not the screen. Mapping it out is where I find the gaps nobody asked about: a missing step in surgery planning, a form that should be one tap away. My background in animation and storytelling helps me make complex flows easy for anyone to follow, from clinicians to developers.</p>
+          <p class="ld-body-lg up" style="--d:260ms">I care about accessibility and empathy, so the people using my work feel heard. And I believe design should have a little play in it.</p>
         </div>
       </div>
     </div>
@@ -1638,7 +1638,7 @@ body.still .head img{animation:none}
       maskStrong = new Float32Array(cols * rows); maskSoft = new Float32Array(cols * rows);
       const cr = cv.getBoundingClientRect();
       const rects = [];
-      blocks.forEach(el => { if (!el) return; el.querySelectorAll("p,h1,h2,h3,.pause-btn,.ld-button,.pr,.lab,.wordface,.contact-list li").forEach(k => { const b = k.getBoundingClientRect(); if (b.width && b.bottom > -100 && b.top < cr.bottom + 100) rects.push([b.left - cr.left, b.top - cr.top, b.right - cr.left, b.bottom - cr.top]); }); });
+      blocks.forEach(el => { if (!el) return; el.querySelectorAll("p,h1,h2,h3,.pause-btn,.ld-button,.pr,.lab,.about-pic,.contact-list li").forEach(k => { const b = k.getBoundingClientRect(); if (b.width && b.bottom > -100 && b.top < cr.bottom + 100) rects.push([b.left - cr.left, b.top - cr.top, b.right - cr.left, b.bottom - cr.top]); }); });
       const padIn = 18, fall = 60;
       for (let j = 0; j < rows; j++) for (let i = 0; i < cols; i++) {
         const x = i * cell + cell / 2, y = j * cell + cell / 2;
@@ -2349,6 +2349,54 @@ body.still .head img{animation:none}
     (document.fonts ? document.fonts.ready : Promise.resolve()).then(() => { build(); draw(performance.now()); });
   })();
 
+
+  /* ============ ABOUT: my photo arrives in a halftone swipe, once per visit to the section ============ */
+  (() => {
+    const fig = $("about-pic"); if (!fig) return;
+    if (matchMedia("(prefers-reduced-motion: reduce)").matches) return;   // the photo simply shows
+    const img = fig.querySelector("img"), cv = fig.querySelector("canvas"), ctx = cv.getContext("2d");
+    fig.classList.add("js");
+    const DUR = 1600, BLUE = "#0F4CFF";
+    let W = 0, H = 0, cell = 0, cols = 0, rows = 0, lum = null, raf = 0, t0 = 0, state = "idle";
+    function cover(c, w, h) { const iw = img.naturalWidth, ih = img.naturalHeight, s = Math.max(w / iw, h / ih); c.drawImage(img, (w - iw * s) / 2, (h - ih * s) / 2, iw * s, ih * s); }
+    function setup() {
+      const r = fig.getBoundingClientRect(), d = Math.min(2, devicePixelRatio || 1);
+      W = cv.width = Math.round(r.width * d); H = cv.height = Math.round(r.height * d);
+      cell = Math.round(10 * d); cols = Math.ceil(W / cell) + 1; rows = Math.ceil(H / cell) + 1;
+      const s = document.createElement("canvas"); s.width = cols; s.height = rows; const sx = s.getContext("2d");
+      cover(sx, cols, rows);
+      lum = new Float32Array(cols * rows).fill(.5);
+      try { const px = sx.getImageData(0, 0, cols, rows).data; for (let i = 0; i < cols * rows; i++) lum[i] = (px[i * 4] * .3 + px[i * 4 + 1] * .59 + px[i * 4 + 2] * .11) / 255; } catch (e) { /* opened from disk: even dots */ }
+    }
+    function frame(now) {
+      if (!t0) t0 = now;
+      const t = Math.min(1, (now - t0) / DUR), front = t * 1.75 - .25;   // the swipe runs from top-left to bottom-right
+      ctx.clearRect(0, 0, W, H);
+      ctx.save(); ctx.beginPath();
+      const lead = [];
+      for (let j = 0; j < rows; j++) for (let i = 0; i < cols; i++) {
+        const k = (front - ((i / cols) * .55 + (j / rows) * .45)) / .45, x = i * cell, y = j * cell;
+        if (k >= 1) { ctx.rect(x - cell / 2, y - cell / 2, cell + 1, cell + 1); continue; }
+        if (k > 0) { const r = cell * .74 * Math.min(1, k * (.3 + 1.1 * (1 - lum[j * cols + i]))); if (r > .3) { ctx.moveTo(x + r, y); ctx.arc(x, y, r, 0, 6.3); } }
+        else if (k > -.35) lead.push(x, y, cell * .22 * (1 + k / .35) * (.4 + (1 - lum[j * cols + i])));
+      }
+      ctx.clip(); cover(ctx, W, H); ctx.restore();
+      ctx.fillStyle = BLUE; ctx.beginPath();
+      for (let n = 0; n < lead.length; n += 3) { ctx.moveTo(lead[n] + lead[n + 2], lead[n + 1]); ctx.arc(lead[n], lead[n + 1], lead[n + 2], 0, 6.3); }
+      ctx.fill();
+      if (t < 1) raf = requestAnimationFrame(frame); else { fig.classList.add("done"); state = "done"; }
+    }
+    function play() {
+      if (!img.complete || !img.naturalWidth) { img.addEventListener("load", play, { once: true }); return; }
+      setup(); t0 = 0; cancelAnimationFrame(raf); raf = requestAnimationFrame(frame);
+    }
+    function reset() { cancelAnimationFrame(raf); fig.classList.remove("done"); if (W) ctx.clearRect(0, 0, W, H); state = "idle"; }
+    if (!("IntersectionObserver" in window)) { fig.classList.add("done"); return; }
+    new IntersectionObserver(es => es.forEach(e => {
+      if (!e.isIntersecting) { reset(); return; }                     // left completely: next visit swipes in again
+      if (e.intersectionRatio >= .4 && state === "idle") { state = "run"; play(); }
+    }), { threshold: [0, .4] }).observe(fig);
+  })();
 
   /* ============ SKILLS: the radar turns with the scroll ============
      Each axis shows a skill and what it means; no separate list.
