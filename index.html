@@ -911,6 +911,7 @@ body.still .lab-media img{transition:none}
 .wordface canvas{display:block;width:100%;height:100%}
 .wordface img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0}
 .about-copy p{background:var(--ld-bg-canvas);color:var(--ld-text-secondary);max-width:60ch;padding:2px 8px;margin:0 0 16px -8px}
+.about-copy .wh{color:var(--ld-text-primary)}
 .about-copy .about-big{color:var(--ld-text-primary);font-family:var(--font-display);font-weight:400;font-size:clamp(26px,2.6vw,40px);line-height:1.2;margin-bottom:var(--ld-space-24);max-width:26ch}
 .about-pic{position:relative;margin:0;aspect-ratio:691/739;border-radius:var(--ld-radius-md);overflow:hidden;background:#0E1420;border:1px solid var(--ld-border-subtle)}
 .about-pic img,.about-pic canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
@@ -937,7 +938,7 @@ body.still .lab-media img{transition:none}
 .radar .ln{font-family:var(--ld-font-sans);font-weight:600;fill:#F2F4F2}
 .radar .ld2{font-family:var(--ld-font-sans);font-weight:400;fill:#9AA3A0}
 /* skill pictures: greyscale cut-outs with a white edge, drifting in towards the middle of a circle */
-.sk-pics{position:absolute;left:50%;top:50%;width:min(22%,178px);aspect-ratio:1;transform:translate(-50%,-50%);border-radius:50%;overflow:hidden;pointer-events:none;background:rgba(5,6,6,.55);box-shadow:0 0 0 1px rgba(127,162,255,.45);opacity:0;transition:opacity .4s}
+.sk-pics{position:absolute;left:50%;top:50%;width:min(34%,290px);aspect-ratio:1;transform:translate(-50%,-50%);pointer-events:none;opacity:0;transition:opacity .4s}
 .sk-pics.has{opacity:1}
 .sk-pics .pg{position:absolute;inset:0;visibility:hidden}
 .sk-pics .pg.on{visibility:visible}
@@ -945,8 +946,10 @@ body.still .lab-media img{transition:none}
 .sk-pics img{position:absolute;left:var(--x);top:var(--y);width:var(--w);height:auto;opacity:0;transform:translate(-50%,-50%) translate(var(--fx),var(--fy)) rotate(calc(var(--r) * 2.5)) scale(.92);transition:transform 1.6s cubic-bezier(.16,.8,.24,1),opacity .7s ease}
 .sk-pics.live .pg.on img{opacity:1;transform:translate(-50%,-50%) rotate(var(--r))}
 @keyframes skfloat{from{transform:translate(-1.5%,1%)}to{transform:translate(1.5%,-1.5%)}}
+.sk-pics .fl.bob{animation:skbob 2.8s ease-in-out infinite alternate}
+@keyframes skbob{from{transform:translate(-1%,2%)}to{transform:translate(1%,-4%)}}
 body.still .sk-pics .fl{animation:none}
-@media (prefers-reduced-motion:reduce){.sk-pics img{transition:opacity .4s}.sk-pics .fl{animation:none}}
+@media (prefers-reduced-motion:reduce){.sk-pics img{transition:opacity .4s}.sk-pics .fl,.sk-pics .fl.bob{animation:none}}
 @media (max-width:820px){
   .sk-stage{grid-template-columns:1fr;grid-template-rows:auto 1fr;align-items:start;padding-top:84px}
   .sk-name{min-height:0;font-size:34px}
@@ -998,6 +1001,8 @@ body.still .sk-pics .fl{animation:none}
 .sk-idx button:hover{color:var(--ld-text-primary)}
 .sk-idx button[aria-current="true"]{font-weight:700;color:var(--ld-text-primary)}
 .sk-idx button[aria-current="true"] span:first-child{font-weight:700;color:var(--c300)}
+.sk-cur{display:none}
+@media (max-width:820px){.sk-cur{display:block;margin:28px 0 0;text-align:center;font-family:var(--font-display);font-weight:400;font-size:26px;line-height:1.2;color:var(--ld-text-primary)}}
 </style>
 <script>try{if(sessionStorage.getItem("ld-seen")==="1")document.documentElement.classList.add("ld-seen")}catch(e){}</script><style>.ld-seen #loader{display:none!important}</style>
 </head>
@@ -1151,9 +1156,9 @@ body.still .sk-pics .fl{animation:none}
         </figure>
         <div class="about-copy">
           <p class="about-big up">Hi! I’m Lavanya. I <span class="hl">connect the dots</span> in complicated systems so the people using them <span class="hl">don’t have&nbsp;to</span>.</p>
-          <p class="ld-body-lg up" style="--d:100ms">I’m a digital product designer who thinks in systems. Right now that means hospital software, where a single surgery touches nine different roles, and a cluttered screen costs a tired doctor time they don’t have. Before I design anything, I ask one question: is this solving a problem, or creating another one?</p>
-          <p class="ld-body-lg up" style="--d:180ms">I start with the whole journey, not the screen. Mapping it out is where I find the gaps nobody asked about: a missing step in surgery planning, a form that should be one tap away. My background in animation and storytelling helps me make complex flows easy for anyone to follow, from clinicians to developers.</p>
-          <p class="ld-body-lg up" style="--d:260ms">I care about accessibility and empathy, so the people using my work feel heard. And I believe design should have a little play in it.</p>
+          <p class="ld-body-lg up" style="--d:100ms">I’m a digital product <span class="wh">designer who thinks in systems.</span> Right now that means hospital software, where a single surgery touches nine different roles, and a cluttered screen costs a tired doctor time they don’t have. Before I design anything, I ask one question: <span class="wh">is this solving a problem, or creating another one?</span></p>
+          <p class="ld-body-lg up" style="--d:180ms">I start with the whole journey, not the screen. Mapping it out is where <span class="wh">I find the gaps nobody asked about</span>: a missing step in surgery planning, a form that should be one tap away. My background in animation and storytelling helps me make complex flows easy for anyone to follow, from clinicians to developers.</p>
+          <p class="ld-body-lg up" style="--d:260ms"><span class="wh">I care about accessibility and empathy,</span> so the people using my work feel heard. And I believe design should have a little play in it.</p>
         </div>
       </div>
     </div>
@@ -1164,6 +1169,7 @@ body.still .sk-pics .fl{animation:none}
       <div class="sk-left">
         <h2 class="ld-display sk-name" id="sk-name">Skills</h2>
         <ul class="sk-idx" id="sk-idx" aria-label="Skill groups"></ul>
+        <p class="sk-cur" id="sk-cur" aria-hidden="true"></p>
       </div>
       <div class="sk-chart">
         <svg class="radar" id="radar" role="img" aria-labelledby="sk-desc"></svg>
@@ -2428,11 +2434,11 @@ body.still .sk-pics .fl{animation:none}
     const NS = "http://www.w3.org/2000/svg";
     const G = [
       { name: "Core UX", pics: [["assets/skills/ux-notebook.webp", 44, 42, 82, -7, -60, -20], ["assets/skills/ux-keyboard.webp", 54, 73, 76, 5, 60, 25]], s: [["User research", "Talking to people before pushing pixels", .9], ["Interaction design", "How a product responds to a touch", .85], ["Visual design", "Hierarchy, type and colour that guide", .8], ["Wireframing & prototyping", "Figma, Framer, real code + vibe coding", .9]] },
-      { name: "Product thinking", head: "assets/heads/head-2.png", s: [["Problem framing", "Finding the problem behind the brief", .85], ["Journey mapping", "The whole path, every actor", .9], ["Usability testing", "Validate before you polish", .75], ["Accessibility (WCAG)", "Accessible by default", .8], ["Conversational & AI UX", "Kiosks, assistants, honest AI", .85], ["Design systems", "Components that scale", .7]] },
-      { name: "Design domains", head: "assets/heads/head-3.png", s: [["Healthcare", "Patient flows, front desks, kiosks", .9], ["Game UX/UI", "Fun you can learn in seconds", .8], ["OS features", "Settings, updates and control", .75], ["Mobile apps", "Thumb-first, glanceable", .8], ["E-commerce", "Brand meets checkout", .7]] },
-      { name: "Motion & story", head: "assets/heads/head-4.png", s: [["Motion graphics", "Micro-interactions and game feel", .9], ["Storyboarding", "Sketching journeys frame by frame", .85], ["Narrative design", "Every interface tells a story", .8]] },
-      { name: "Tools", head: "assets/heads/head-5.png", s: [["Figma", "Design, components, prototypes", .95], ["Adobe suite", "Illustration, motion, craft", .85], ["Framer", "High-fidelity motion prototypes", .7], ["HTML / CSS", "Real code + vibe coding", .65]] },
-      { name: "What ties it together", head: "assets/heads/head-6.png", s: [["Empathy", "The human behind the screen", .95], ["Curiosity", "Always asking what if?", .9], ["Play", "Making it feel alive", .9]] }
+      { name: "Product thinking", pics: [["assets/skills/pt-thinker.webp", 53, 58, 58, -3, -55, 10], ["assets/skills/pt-bulb.webp", 45, 9, 22, -10, 10, -60, 1]], s: [["Problem framing", "Finding the problem behind the brief", .85], ["Journey mapping", "The whole path, every actor", .9], ["Usability testing", "Validate before you polish", .75], ["Accessibility (WCAG)", "Accessible by default", .8], ["Conversational & AI UX", "Kiosks, assistants, honest AI", .85], ["Design systems", "Components that scale", .7]] },
+      { name: "Design domains", pics: [["assets/skills/dd-kiosk.webp", 71, 47, 26, 5, 60, -15], ["assets/skills/dd-laptop.webp", 45, 64, 66, -4, 0, 55], ["assets/skills/dd-phone.webp", 27, 19, 17, -14, -60, -30, 1]], s: [["Healthcare", "Patient flows, front desks, kiosks", .9], ["Game UX/UI", "Fun you can learn in seconds", .8], ["OS features", "Settings, updates and control", .75], ["Mobile apps", "Thumb-first, glanceable", .8], ["E-commerce", "Brand meets checkout", .7]] },
+      { name: "Motion & story", pics: [["assets/skills/ms-typewriter.webp", 64, 52, 35, 4, 55, 45], ["assets/skills/ms-clapper.webp", 30, 52, 30, -9, -60, -30, 1]], s: [["Motion graphics", "Micro-interactions and game feel", .9], ["Storyboarding", "Sketching journeys frame by frame", .85], ["Narrative design", "Every interface tells a story", .8]] },
+      { name: "Tools", pics: [["assets/skills/tl-wrench.webp", 51, 50, 50, 8, 20, 60]], s: [["Figma", "Design, components, prototypes", .95], ["Adobe suite", "Illustration, motion, craft", .85], ["A.I", "Claude, Google Stitch, Figma MCP, Codex", .7], ["HTML / CSS", "Real code + vibe coding", .65]] },
+      { name: "What ties it together", pics: [["assets/skills/wt-robot.webp", 28, 57, 48, 0, -90, 0], ["assets/skills/wt-human.webp", 74, 56, 48, 0, 90, 0]], s: [["Empathy", "The human behind the screen", .95], ["Curiosity", "Always asking what if?", .9], ["Play", "Making it feel alive", .9]] }
     ];
     const N = G.length, svg = $("radar"), nameEl = $("sk-name"), desc = $("sk-desc"), idx = $("sk-idx"), heads = $("heads");
     const el = (tag, attrs, parent) => { const n = document.createElementNS(NS, tag); for (const k in attrs) n.setAttribute(k, attrs[k]); parent.appendChild(n); return n; };
@@ -2440,7 +2446,7 @@ body.still .sk-pics .fl{animation:none}
     const imgs = G.map(g => {
       const d = document.createElement("div"); d.className = "pg";
       (g.pics || []).forEach((p, k) => {
-        const s = document.createElement("span"); s.className = "fl"; s.style.animationDelay = (-k * 2.6) + "s";
+        const s = document.createElement("span"); s.className = "fl" + (p[7] ? " bob" : ""); s.style.animationDelay = (-k * 2.6) + "s";   // p[7]: this one bobs on its own
         const im = document.createElement("img"); im.src = p[0]; im.alt = ""; im.decoding = "async";
         im.style.cssText = `--x:${p[1]}%;--y:${p[2]}%;--w:${p[3]}%;--r:${p[4]}deg;--fx:${p[5]}%;--fy:${p[6]}%;transition-delay:${k * 140}ms`;
         s.appendChild(im); d.appendChild(s);
@@ -2455,6 +2461,9 @@ body.still .sk-pics .fl{animation:none}
       const box = svg.parentElement.getBoundingClientRect(), small = box.width < 600;
       VW = small ? 380 : 900; VH = small ? 560 : 640; RAD = small ? 82 : 190; FS = small ? 13.5 : 15; FS2 = small ? 11.5 : 13; WRAP = small ? 13 : 28; NWRAP = small ? 13 : 40;
       svg.setAttribute("viewBox", `0 0 ${VW} ${VH}`);
+      // pictures keep one size relative to the diamond on every screen
+      const sb = svg.getBoundingClientRect(), sc = Math.min(sb.width / VW, sb.height / VH);
+      if (sc > 0) heads.style.width = Math.round(2 * RAD * sc * .76) + "px";
     }
     function wrap(t, n) { const out = []; let line = ""; t.split(" ").forEach(w => { if ((line + " " + w).trim().length > n && line) { out.push(line); line = w; } else line = (line + " " + w).trim(); }); if (line) out.push(line); return out; }
     function pt(i, n, v) { const a = -Math.PI / 2 + i * 2 * Math.PI / n; return [VW / 2 + Math.cos(a) * RAD * v, VH / 2 + Math.sin(a) * RAD * v]; }
@@ -2476,6 +2485,7 @@ body.still .sk-pics .fl{animation:none}
     function show(i) {
       if (i === cur) return; cur = i; const g = G[i];
       desc.textContent = g.name + ". " + g.s.map(s => s[0] + ": " + s[1]).join(". ") + ".";
+      const cu = $("sk-cur"); if (cu) cu.textContent = g.name;   // tablets and phones only show numbers, so name the group above the chart
       btns.forEach((b, j) => b.setAttribute("aria-current", j === i ? "true" : "false"));
       imgs.forEach((im, j) => im.classList.toggle("on", j === i)); heads.classList.toggle("has", !!(g.pics && g.pics.length));
       cancelAnimationFrame(anim);
