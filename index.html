@@ -836,15 +836,15 @@ body.still .rec,body.still .osd .blink,body.still #cam-btn[aria-pressed="true"] 
 @media (max-width:820px){.hero-copy{max-width:calc(100vw - 2 * var(--ld-margin));top:100px}.hud{bottom:18px;left:var(--ld-margin);right:var(--ld-margin)}.hud-ctrls{justify-content:space-between}}
 
 /* ================= BEHIND THE SCREEN: five principle cards (v2 layout) ================= */
-.principles{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:16px}
-.pr{display:flex;flex-direction:column;padding:12px 12px 22px;background:var(--ld-bg-surface);border:1px solid var(--ld-border-subtle);border-radius:var(--ld-radius-md);transition:border-color .25s}
-.pr:hover{border-color:var(--ld-border-strong)}
-.pr-cv{display:block;width:100%;aspect-ratio:4/3;border-radius:var(--ld-radius-sm);background:var(--ld-bg-subtle)}
+.principles{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;justify-content:center;gap:16px}
+.principles>.pr{flex:0 0 calc((100% - 64px)/5);min-width:0}
+.pr{display:flex;flex-direction:column;padding:12px 12px 22px;background:#080A0A;border-radius:var(--ld-radius-md)}
+.pr-cv{display:block;width:100%;aspect-ratio:4/3;border-radius:var(--ld-radius-sm);background:#080A0A}
 .pr h3{margin:18px 0 8px;font:400 clamp(19px,1.5vw,22px)/1.2 var(--font-display)}
 .pr p{margin:0;font-size:var(--ld-type-body-sm-size);line-height:1.55;color:var(--ld-text-secondary)}
-@media (max-width:1200px){.principles{grid-template-columns:repeat(3,minmax(0,1fr))}}
-@media (max-width:760px){.principles{grid-template-columns:1fr 1fr}}
-@media (max-width:520px){.principles{grid-template-columns:1fr}.pr-cv{aspect-ratio:16/9}}
+@media (max-width:1200px){.principles>.pr{flex-basis:calc((100% - 32px)/3)}}
+@media (max-width:760px){.principles>.pr{flex-basis:calc((100% - 16px)/2)}}
+@media (max-width:520px){.principles>.pr{flex-basis:100%}.pr-cv{aspect-ratio:16/9}}
 
 /* ================= SELECTED WORK: flat cobalt, curved scroll carousel ================= */
 .ux{position:relative;z-index:1;margin-top:var(--ld-section-md);background:#050606;color:var(--ld-text-primary);height:calc(100vh + (var(--n) - 1) * 55vh + 35vh)}
@@ -1310,7 +1310,7 @@ body.still .sk-pics .fl{animation:none}
     }
     function paint(it, t) {
       const { ctx, w, h, fn } = it; if (!w) return;
-      ctx.fillStyle = "#0D1110"; ctx.fillRect(0, 0, w, h);
+      ctx.fillStyle = "#080A0A"; ctx.fillRect(0, 0, w, h);
       const fw = Math.min(w, h * 4 / 3), fh = fw * 3 / 4, ox = (w - fw) / 2, oy = (h - fh) / 2;
       const cell = Math.max(6, Math.round(fw / 34)), cols = Math.ceil(w / cell), rows = Math.ceil(h / cell), maxR = cell * .46;
       const bk = { d: [], b1: [], b2: [], b3: [], m: [] };

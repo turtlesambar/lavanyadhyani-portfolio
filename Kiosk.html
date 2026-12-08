@@ -216,7 +216,7 @@ td.go{color:var(--ink)}
 <!-- 02 CONTEXT -->
 <section class="wrap sec" id="context" aria-labelledby="h-context">
   <div class="row">
-    <div class="side"><div class="stick"><p class="no up"><b>02</b><span class="tot">/10</span>Context</p><h2 class="h2 up" id="h-context">One counter, every patient.</h2></div></div>
+    <div class="side"><div class="stick"><p class="no up"><b>02</b><span class="tot">/11</span>Context</p><h2 class="h2 up" id="h-context">One counter, every patient.</h2></div></div>
     <div>
       <p class="stat up">1,500<span>+</span></p>
       <p class="big up gap-s">outpatients a day at one client hospital. Most of them start at the same counter.</p>
@@ -256,24 +256,41 @@ td.go{color:var(--ink)}
   </div>
 </section>
 
-<!-- 03 INVESTIGATION -->
+<!-- 03 PROTOTYPE -->
+<section class="wrap sec" id="prototype" aria-labelledby="h-proto">
+  <div class="row">
+    <div class="side"><div class="stick"><p class="no up"><b>03</b><span class="tot">/11</span>Prototype</p><h2 class="h2 up" id="h-proto">Try it before you read about it.</h2></div></div>
+    <div>
+      <p class="p up">This is the working prototype: face scan, voice answers, booking and payment, as a patient would meet them. The rest of this page is how I got here.</p>
+      <p class="p up gap-s">Flows in Figma, then a high-fidelity HTML prototype built with Claude Code, so we could test these far earlier than a click-through allows. The voice and sounds are mine, for prototyping only.</p>
+      <div class="gap-s">
+      <div class="proto up">
+        <iframe data-src="Kiosk-prototype.html" title="Interactive MEDNET kiosk prototype" loading="lazy" allow="camera; microphone; autoplay; fullscreen"></iframe>
+        <div class="proto-bar"><span>Four journeys. To restart, press and hold the clock.</span><a href="Kiosk-prototype.html" target="_blank" rel="noopener">Open full screen<span class="sr"> (opens in a new tab)</span> ↗</a></div>
+      </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 04 INVESTIGATION -->
 <section class="wrap sec" id="investigation" aria-labelledby="h-inv">
   <div class="row">
-    <div class="side"><div class="stick"><p class="no up"><b>03</b><span class="tot">/10</span>Investigation</p><h2 class="h2 up" id="h-inv">I called the bot like a patient would.</h2></div></div>
+    <div class="side"><div class="stick"><p class="no up"><b>04</b><span class="tot">/11</span>Investigation</p><h2 class="h2 up" id="h-inv">I called the bot like a patient would.</h2></div></div>
     <div>
       <p class="p up">The problem came from client conversations and a third-party overview of hospital receptions: long queues, impatient people. I didn't observe a reception myself. My research looked at what the kiosk would be built on, and what similar products get right.</p>
-      <p class="p up">Conversive's phone booking bot expected callers to already know their department, doctor and time, in English. Each failure became a rule.</p>
+      <p class="p up">Conversive's phone booking bot expected callers to already know their department, doctor and time, in English. I called it as a patient who didn't, and turned every failure into a rule for the kiosk.</p>
       <div class="tscroll up gap-s">
         <table>
-          <thead><tr><th scope="col">On the phone bot</th><th scope="col">Rule for the kiosk</th></tr></thead>
+          <thead><tr><th scope="col">What I tried</th><th scope="col">What the bot did</th><th scope="col">What the kiosk does</th></tr></thead>
           <tbody>
-            <tr><td>Couldn't choose a doctor by symptom</td><td class="go">Start from symptoms: "Help me choose"</td></tr>
-            <tr><td>Didn't understand "whenever works"</td><td class="go">Accept natural answers like "tomorrow at half past ten"</td></tr>
-            <tr><td>Couldn't ask for the earliest slot</td><td class="go">Offer the closest free time</td></tr>
-            <tr><td>No language choice</td><td class="go">Language is the first question</td></tr>
-            <tr><td>Repeated the whole question when interrupted</td><td class="go">Ask again, shorter</td></tr>
-            <tr><td>Offered a callback, not a person</td><td class="go">"Call a staff member" is always there</td></tr>
-            <tr><td>No confirmation</td><td class="go">Printed token, plus WhatsApp and SMS</td></tr>
+            <tr><th scope="row">Described my back pain instead of naming a department</th><td>Needed the department name first</td><td class="go">Starts from symptoms and suggests a department and doctors</td></tr>
+            <tr><th scope="row">Said “whenever works”</th><td>Didn’t understand it</td><td class="go">Understands natural answers like “tomorrow at half past ten”</td></tr>
+            <tr><th scope="row">Asked for the earliest slot</th><td>Had no way to find it</td><td class="go">Offers the closest free time first</td></tr>
+            <tr><th scope="row">Looked for another language</th><td>Only spoke English</td><td class="go">Asks which language you want, before anything else</td></tr>
+            <tr><th scope="row">Interrupted it mid-question</th><td>Repeated the whole question</td><td class="go">Asks again, in fewer words</td></tr>
+            <tr><th scope="row">Asked for a person</th><td>Offered a callback</td><td class="go">Always shows “Call a staff member”</td></tr>
+            <tr><th scope="row">Finished booking</th><td>Gave no confirmation</td><td class="go">Prints a token and sends the details on WhatsApp and SMS</td></tr>
           </tbody>
         </table>
       </div>
@@ -494,10 +511,10 @@ td.go{color:var(--ink)}
   </div>
 </section>
 
-<!-- 04 INSIGHTS -->
+<!-- 05 INSIGHTS -->
 <section class="wrap sec" id="insights" aria-labelledby="h-ins">
   <div class="row">
-    <div class="side"><div class="stick"><p class="no up"><b>04</b><span class="tot">/10</span>Insights</p><h2 class="h2 up" id="h-ins">What it changed.</h2></div></div>
+    <div class="side"><div class="stick"><p class="no up"><b>05</b><span class="tot">/11</span>Insights</p><h2 class="h2 up" id="h-ins">What it changed.</h2></div></div>
     <div>
       <ol class="ins">
         <li class="up"><span class="n">01</span><p>The bot needed a department before it could book.</p><p>Patients know what hurts, not which department treats it.</p></li>
@@ -510,10 +527,10 @@ td.go{color:var(--ink)}
   </div>
 </section>
 
-<!-- 05 STRATEGY -->
+<!-- 06 STRATEGY -->
 <section class="wrap sec" id="strategy" aria-labelledby="h-str">
   <div class="row">
-    <div class="side"><div class="stick"><p class="no up"><b>05</b><span class="tot">/10</span>Strategy</p><h2 class="h2 up" id="h-str">Principles, and the psychology behind them.</h2></div></div>
+    <div class="side"><div class="stick"><p class="no up"><b>06</b><span class="tot">/11</span>Strategy</p><h2 class="h2 up" id="h-str">Principles, and the psychology behind them.</h2></div></div>
     <div>
       <p class="big up">The fastest question is the one you never ask. <em>The kiosk fills in what it can and asks you to confirm.</em></p>
       <div class="tscroll up gap">
@@ -873,10 +890,10 @@ td.go{color:var(--ink)}
   </div>
 </section>
 
-<!-- 06 DECISIONS -->
+<!-- 07 DECISIONS -->
 <section class="wrap sec" id="decisions" aria-labelledby="h-dec">
   <div class="row">
-    <div class="side"><div class="stick"><p class="no up"><b>06</b><span class="tot">/10</span>Decision log</p><h2 class="h2 up" id="h-dec">Four calls that shaped it.</h2></div></div>
+    <div class="side"><div class="stick"><p class="no up"><b>07</b><span class="tot">/11</span>Decision log</p><h2 class="h2 up" id="h-dec">Four calls that shaped it.</h2></div></div>
     <div>
 
       <article class="dec" aria-labelledby="d1">
@@ -982,10 +999,10 @@ td.go{color:var(--ink)}
   </div>
 </section>
 
-<!-- 07 EXPERIENCE -->
+<!-- 08 EXPERIENCE -->
 <section class="wrap sec" id="experience" aria-labelledby="h-exp">
   <div class="row">
-    <div class="side"><div class="stick"><p class="no up"><b>07</b><span class="tot">/10</span>Experience</p><h2 class="h2 up" id="h-exp">Walk up, check in, walk away.</h2></div></div>
+    <div class="side"><div class="stick"><p class="no up"><b>08</b><span class="tot">/11</span>Experience</p><h2 class="h2 up" id="h-exp">Walk up, check in, walk away.</h2></div></div>
     <div>
       <h3 class="h3 up">Finding the right doctor</h3>
       <p class="p up gap-s">Start from what hurts. Med-co suggests a department and its doctors; choosing one yourself is always an option.</p>
@@ -1020,20 +1037,14 @@ td.go{color:var(--ink)}
         </table>
       </div>
 
-      <h3 class="h3 gap up" id="prototype">Try it</h3>
-      <p class="p up gap-s">Flows in Figma, then a high-fidelity HTML prototype built with Claude Code, so we could test the face scan, voice answers and booking far earlier than a click-through allows. The voice and sounds are mine, for prototyping only.</p>
-      <div class="proto up">
-        <iframe data-src="Kiosk-prototype.html" title="Interactive MEDNET kiosk prototype" loading="lazy" allow="camera; microphone; autoplay; fullscreen"></iframe>
-        <div class="proto-bar"><span>Four journeys. To restart, press and hold the clock.</span><a href="Kiosk-prototype.html" target="_blank" rel="noopener">Open full screen<span class="sr"> (opens in a new tab)</span> ↗</a></div>
-      </div>
     </div>
   </div>
 </section>
 
-<!-- 08 WHERE IT STANDS -->
+<!-- 09 WHERE IT STANDS -->
 <section class="wrap sec" id="impact" aria-labelledby="h-imp">
   <div class="row">
-    <div class="side"><div class="stick"><p class="no up"><b>08</b><span class="tot">/10</span>Where it stands</p><h2 class="h2 up" id="h-imp">Still being built.</h2></div></div>
+    <div class="side"><div class="stick"><p class="no up"><b>09</b><span class="tot">/11</span>Where it stands</p><h2 class="h2 up" id="h-imp">Still being built.</h2></div></div>
     <div>
       <p class="big up">No validated outcomes yet. <em>The kiosk hasn't been tested with patients, so there are no numbers here.</em></p>
       <div class="cols gap">
@@ -1045,10 +1056,10 @@ td.go{color:var(--ink)}
   </div>
 </section>
 
-<!-- 09 REFLECTION -->
+<!-- 10 REFLECTION -->
 <section class="wrap sec" id="reflection" aria-labelledby="h-ref">
   <div class="row">
-    <div class="side"><div class="stick"><p class="no up"><b>09</b><span class="tot">/10</span>Reflection</p><h2 class="h2 up" id="h-ref">What I'd take forward.</h2></div></div>
+    <div class="side"><div class="stick"><p class="no up"><b>10</b><span class="tot">/11</span>Reflection</p><h2 class="h2 up" id="h-ref">What I'd take forward.</h2></div></div>
     <div>
       <p class="big up">Designing a conversation is mostly designing for the moments it goes wrong.</p>
       <div class="cols gap">
@@ -1059,10 +1070,10 @@ td.go{color:var(--ink)}
   </div>
 </section>
 
-<!-- 10 CREDITS -->
+<!-- 11 CREDITS -->
 <section class="wrap sec" id="credits" aria-labelledby="h-cred">
   <div class="row">
-    <div class="side"><div class="stick"><p class="no up"><b>10</b><span class="tot">/10</span>Credits</p><h2 class="h2 up" id="h-cred">Who did what.</h2></div></div>
+    <div class="side"><div class="stick"><p class="no up"><b>11</b><span class="tot">/11</span>Credits</p><h2 class="h2 up" id="h-cred">Who did what.</h2></div></div>
     <dl class="cred up">
       <div><dt>Me</dt><dd>User flows, Med-co's conversation, every screen, the Figma and HTML prototypes, and the prototype voice and sounds.</dd></div>
       <div><dt>MEDNET</dt><dd>Siddharth Nakade, project lead and founder. Mukta Deshpande, QA lead. Subodh Bopche, development lead. Connecting the kiosk to MEDNET's software.</dd></div>
